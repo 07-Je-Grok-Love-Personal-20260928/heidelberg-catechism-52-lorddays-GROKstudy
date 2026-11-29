@@ -328,9 +328,16 @@ addEventListener('load',()=>setTimeout(schedPL,300),{once:true});
   const place=anchor=>{
     if(mobile()){
       const vv=window.visualViewport, vh=vv?vv.height:innerHeight, pad=vvPad();
+      const limit=(vv?vv.offsetTop+vv.height:innerHeight);
       pop.style.left='0px'; pop.style.right='0px'; pop.style.top='auto';
+      pop.style.maxHeight=Math.max(160, Math.min(vh*0.7, 560, limit-8))+'px';
+      const dock=()=>{
+        const r=pop.getBoundingClientRect(), over=r.bottom-limit, cur=parseFloat(pop.style.bottom)||pad;
+        if(Math.abs(over)>1) pop.style.bottom=Math.max(0, cur+over)+'px';
+      };
       pop.style.bottom=pad+'px';
-      pop.style.maxHeight=Math.max(160, Math.min(vh*0.7, 560))+'px';
+      dock();
+      requestAnimationFrame(dock);
       return
     }
     const r=anchor.getBoundingClientRect(), w=pop.offsetWidth||360, h=pop.offsetHeight||160;

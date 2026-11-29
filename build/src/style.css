@@ -873,7 +873,7 @@ html.scr.glass .topbar,html.scr #srefpop,html.scr .toast{backdrop-filter:none!im
 .film-fr{display:none;margin:0;text-align:center;padding:10px 8px 4px}
 .film-fr.on{display:block;animation:sref-in .35s var(--ease,ease)}
 .film-ico{font-size:42px;display:block;margin-bottom:8px;line-height:1}
-.film-fr h3{margin:0 0 8px;font-size:26px}
+.film-fr h3,.film-title{margin:0 0 8px;font-size:26px;font-weight:700;font-family:var(--serif)}
 .film-fr p{margin:0 auto;max-width:36em;font-size:17px;line-height:1.7}
 .film-fr small{display:block;margin-top:10px;color:var(--muted)}
 .film-ctrl{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
@@ -900,7 +900,7 @@ html.scr.glass .topbar,html.scr #srefpop,html.scr .toast{backdrop-filter:none!im
 }
 @keyframes ordo-run{from{offset-distance:0%}to{offset-distance:100%}}
 @media (max-width:700px){
-  .film-fr h3{font-size:22px}.film-stage{min-height:220px}
+  .film-fr h3,.film-title{font-size:22px}.film-stage{min-height:220px}
 }
 @media (prefers-reduced-motion:reduce){
   .film-fr.on{animation:none}

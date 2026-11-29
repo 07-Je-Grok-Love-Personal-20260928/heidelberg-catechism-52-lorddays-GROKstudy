@@ -44,7 +44,7 @@ def film():
         ('⚖️','只因基督称义','在上帝面前被称为义，只因基督的完全补偿，不是因我里面的善。','主日 23 · 第60问'),
         ('🌿','感恩是果子','好行为不出自赚取，而出自已经被买赎的心。十诫与祷告是感谢的道路。','主日 32 · 第86问'),
     ]
-    body=''.join(f'<figure class="film-fr{" on" if i==0 else ""}" data-i="{i}"><span class="film-ico">{ico}</span><h3>{t}</h3><p>{esc(p)}</p><small>{s}</small></figure>' for i,(ico,t,p,s) in enumerate(frames))
+    body=''.join(f'<figure class="film-fr{" on" if i==0 else ""}" data-i="{i}"><span class="film-ico">{ico}</span><p class="film-title">{t}</p><p>{esc(p)}</p><small>{s}</small></figure>' for i,(ico,t,p,s) in enumerate(frames))
     dots=''.join(f'<button type="button" class="film-dot{" on" if i==0 else ""}" data-i="{i}" aria-label="第{i+1}幕"></button>' for i in range(len(frames)))
     return f'<div class="film" data-film aria-label="唯一的安慰：五幕讲解"><div class="film-stage">{body}</div><div class="film-ctrl"><button type="button" class="film-play" aria-label="播放或暂停">▶</button><div class="film-dots">{dots}</div><span class="film-cap">自动循环 · 点按切幕</span></div></div>'
 
