@@ -1,0 +1,65 @@
+{
+  "profile": "mobile 375x812 DPR3, 3 reps, local 8780 ?nosw&cv0",
+  "load_note": "box load ~14 during the run",
+  "median_fps": {
+    "index": 59.8,
+    "memory": 59.3,
+    "maps": 47.8,
+    "essence": 59.8
+  },
+  "runs": {
+    "index": {
+      "fps": [
+        59.5,
+        59.8,
+        59.8
+      ],
+      "cpu6": [
+        712,
+        681,
+        662
+      ]
+    },
+    "memory": {
+      "fps": [
+        59.3,
+        58.9,
+        59.3
+      ],
+      "cpu6": [
+        1575,
+        1614,
+        1623
+      ]
+    },
+    "maps": {
+      "fps": [
+        47.8,
+        48.6,
+        47.4
+      ],
+      "cpu6": [
+        2469,
+        2341,
+        2444
+      ]
+    },
+    "essence": {
+      "fps": [
+        59.8,
+        59.8,
+        59.8
+      ],
+      "cpu6": [
+        799,
+        714,
+        722
+      ]
+    }
+  },
+  "v11_median": {
+    "index": 59.8,
+    "memory": 59.8,
+    "maps": 58.3
+  }
+}
