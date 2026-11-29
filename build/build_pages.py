@@ -41,7 +41,7 @@ idx=f'''<section class="hero reveal"><div class="tags"><span class="chip i">🇩
 <h1>《海德堡要理问答》<br>52 主日全景深度解析</h1>
 <p class="lead">从<mark>整本圣经</mark>与<mark>圣约神学</mark>的高度俯瞰，再逐主日深入<mark>真实背景、逻辑、难点与应用</mark>，并与比利时信条、多特信经交叉对照。</p>
 <div class="kpi"><div><b>52</b>主日</div><div><b>129</b>问答</div><div><b>37</b>比利时信条</div><div><b>4</b>多特信经·项</div><div><b>3</b>普世信经</div><div><b>57</b>篇延伸证道</div></div>
-<div class="btns" style="margin-top:20px"><a class="btn pri" href="ld/01.html">🚀 从主日1开始</a><a class="btn" href="bible.html">🌍 先看整本圣经</a><a class="btn" href="history.html">🗺️ 历史与地图</a><a class="btn" href="memory.html">🧠 速记中心</a></div></section>'''
+<div class="btns" style="margin-top:20px"><a class="btn pri" href="ld/01.html">🚀 从主日1开始</a><a class="btn" href="essence.html">💎 本质核心</a><a class="btn" href="bible.html">🌍 先看整本圣经</a><a class="btn" href="history.html">🗺️ 历史与地图</a><a class="btn" href="memory.html">🧠 速记中心</a></div></section>'''
 idx+=sec('legend','🎨','图例：颜色记忆法 + 笔记标记（全站统一）',f'''<div class="grid g2"><div class="card reveal"><h3 id="lg-color">🌈 四色 = 四部分</h3>{legend}<p style="margin-top:10px">{hh(3,"ess-mn","💎","一句话记住全书")}一句话记住全书：<span class="mn" style="display:inline-block;padding:4px 12px;font-size:20px">1 安慰 → 3 罪 → 27 恩 → 21 谢</span></p><p class="small muted">主日数：引言 1 + 愁苦 3 + 得救 27 + 感恩 21 = 52；“得救”27 个主日 = 中保 2（5–6）+ 信心与使徒信经 16（7–22）+ 称义 2（23–24）+ 圣言·圣礼·钥匙 7（25–31）。</p></div>
 <div class="card reveal"><h3 id="lg-marks">🖍️ 笔记标记</h3>{legend_html(False)}<p class="small muted" style="margin:8px 0 0">三层含义与示例见 <a href="memory.html#marks">速记中心 · 标记图例</a>。</p><h3 id="lg-theme" style="margin-top:14px">🎨 十套配色（自动保存）</h3><div class="thstrip">{theme_buttons()}</div></div></div>''')
 idx+=sec('essence','💎','全书精华：一个论题 · 三个部分',f'''{callout('core','核心','《海德堡要理问答》的总论题是<span class="mk-k">“唯一的安慰”</span>：“或生或死，我的身体和灵魂都<span class="mk-b">不属于我自己</span>，而属于我信实的救主耶稣基督”（第1问）。全书按<span class="mk-u">罪（愁苦）→ 恩（得救）→ 谢（感恩）</span>展开，大致对应罗马书 1:18–3:20 / 3:21–11 章 / 12–16 章的次序。')}
@@ -60,16 +60,17 @@ idx+=sec('three','🏛️','三大支柱：信经 · 十诫 · 主祷文','''<di
 <p class="muted small">此外，圣言与圣礼（主日 25–31）把“信”连于教会生活：讲道、洗礼、圣餐、天国钥匙。古代教会的教理问答传统即以“信经—十诫—主祷文”为三大纲，海德堡继承而以“安慰”统摄。</p>''')
 idx+=sec('all52','📅','52 主日一览（颜色＝所属部分）',f'<p class="muted small">✅ 绿框＝已学完（存于本机）。悬停看口诀；论题与分组见 <a href="lorddays.html">52 主日总览</a>。</p>{ldgrid_mini()}')
 idx+=sec('path','🛤️','建议学习路径','''<div class="grid g4">
-<a class="card lift reveal" href="bible.html"><h3>① 🌍 整体</h3><p class="muted">圣经神学、圣约神学、多视角</p></a>
-<a class="card lift reveal" href="history.html"><h3>② 🗺️ 背景</h3><p class="muted">时间线、故事线、地图、文化</p></a>
-<a class="card lift reveal" href="lorddays.html"><h3>③ 🔍 逐主日</h3><p class="muted">原文、逻辑链、难点、应用</p></a>
-<a class="card lift reveal" href="compare.html"><h3>④ ⚖️ 对比</h3><p class="muted">三项联合信条与三大信经</p></a>
-<a class="card lift reveal" href="memory.html"><h3>⑤ 🧠 记忆</h3><p class="muted">口诀、129 张卡片、测验</p></a>
-<a class="card lift reveal" href="texts/hc.html"><h3>⑥ 📜 背诵</h3><p class="muted">干净阅读版 + 背诵模式</p></a></div>''')
+<a class="card lift reveal" href="essence.html"><h3>① 💎 本质</h3><p class="muted">一项认信、一条圣约、一种救恩</p></a>
+<a class="card lift reveal" href="bible.html"><h3>② 🌍 整体</h3><p class="muted">圣经神学、圣约神学、多视角</p></a>
+<a class="card lift reveal" href="history.html"><h3>③ 🗺️ 背景</h3><p class="muted">时间线、故事线、地图、文化</p></a>
+<a class="card lift reveal" href="lorddays.html"><h3>④ 🔍 逐主日</h3><p class="muted">原文、逻辑链、难点、应用</p></a>
+<a class="card lift reveal" href="compare.html"><h3>⑤ ⚖️ 对比</h3><p class="muted">三项联合信条与三大信经</p></a>
+<a class="card lift reveal" href="memory.html"><h3>⑥ 🧠 记忆</h3><p class="muted">口诀、129 张卡片、测验</p></a>
+<a class="card lift reveal" href="texts/hc.html"><h3>⑦ 📜 背诵</h3><p class="muted">干净阅读版 + 背诵模式</p></a></div>''')
 note_src('本站全部信条与信经原文一字不改引自 ccifellowship.org《中国改革宗敬拜手册》。')
 page('index.html','首页',idx,'海德堡要理问答52主日深度解析：圣经神学、圣约神学、历史地理、三项联合信条原文与对比')
 # ---------------- BIBLE
-bib=f'''<section class="hero reveal"><span class="chip i">🌍 跳出局部 · 先看整体</span><h1>整本圣经 × 圣约神学 × 多视角</h1><p class="lead">在进入 129 个问答之前，先站到救赎历史的山顶：要理问答的每一问，都是圣经大故事中的一个坐标。</p></section>'''
+bib=f'''<section class="hero reveal"><span class="chip i">🌍 跳出局部 · 先看整体</span><h1>整本圣经 × 圣约神学 × 多视角</h1><p class="lead">在进入 129 个问答之前，先站到救赎历史的山顶：要理问答的每一问，都是圣经大故事中的一个坐标。</p><div class="btns"><a class="btn pri" href="essence.html">💎 先读本质核心</a><a class="btn" href="geo-bible.html#m-cov">📜 圣约之路地图</a></div></section>'''
 bib+=sec('story','📖','一、圣经的大故事（Biblical Theology）',f'''<div class="card reveal mm">{svgs.drama()}</div><div class="grid g2" style="margin-top:16px">
 <div class="card pan big reveal"><h3>🌅 创造：神的国度与形像</h3><p>神从无中藉圣言创造万有，造人有他的形像（第6问），在乐园中与人相交。人被赋予“治理”的使命，以敬拜和顺服反映神的荣耀。<b class="key">要理问答：主日3、9、10。</b></p></div>
 <div class="card pan err reveal"><h3>🍎 堕落：背约与咒诅</h3><p>亚当作为全人类的盟约元首背叛（第7问），罪责与败坏传给众人。律法如镜子照出这一现实（主日2）。神的公义必须对罪施行刑罚（主日4）。</p></div>

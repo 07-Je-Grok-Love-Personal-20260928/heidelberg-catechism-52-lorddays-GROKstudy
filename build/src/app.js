@@ -321,11 +321,18 @@ addEventListener('load',()=>setTimeout(schedPL,300),{once:true});
   const close=()=>{
     pop.classList.remove('open'); pop.hidden=true; pop.innerHTML='';
     if(cur){cur.setAttribute('aria-expanded','false'); cur=null}
-    if(onScroll){removeEventListener('scroll',onScroll,true); onScroll=null}
+    if(onScroll){removeEventListener('scroll',onScroll,true); try{visualViewport&&(visualViewport.removeEventListener('resize',onScroll),visualViewport.removeEventListener('scroll',onScroll))}catch(e){} onScroll=null}
   };
   let ignoreScroll=0;
+  const vvPad=()=>{const vv=window.visualViewport; if(!vv) return 0; return Math.max(0, Math.round(innerHeight-(vv.offsetTop+vv.height)))};
   const place=anchor=>{
-    if(mobile()){pop.style.left=''; pop.style.top=''; pop.style.bottom=''; return}
+    if(mobile()){
+      const vv=window.visualViewport, vh=vv?vv.height:innerHeight, pad=vvPad();
+      pop.style.left='0px'; pop.style.right='0px'; pop.style.top='auto';
+      pop.style.bottom=pad+'px';
+      pop.style.maxHeight=Math.max(160, Math.min(vh*0.7, 560))+'px';
+      return
+    }
     const r=anchor.getBoundingClientRect(), w=pop.offsetWidth||360, h=pop.offsetHeight||160;
     let l=Math.min(Math.max(12, r.left), Math.max(12, innerWidth-w-12));
     let t=r.bottom+8;
@@ -349,6 +356,7 @@ addEventListener('load',()=>setTimeout(schedPL,300),{once:true});
     pop.innerHTML='<div class="sref-hd"><span id="sref-title">'+(bits.map(b=>b.label).join('；')||'经文')+'</span><span class="sref-ed">和合本修订版</span><button type="button" class="sref-x" aria-label="关闭">×</button></div><div class="sref-body"><p class="sref-load">载入中…</p></div>';
     place(el);
     if(!mobile()){onScroll=()=>{if(performance.now()<ignoreScroll)return; close()}; addEventListener('scroll',onScroll,{passive:true,capture:true})}
+    else if(window.visualViewport){onScroll=()=>place(el); visualViewport.addEventListener('resize',onScroll); visualViewport.addEventListener('scroll',onScroll)}
     const chunks=[];
     for(const b of bits){
       const data=await load(b.book);
@@ -375,6 +383,22 @@ addEventListener('load',()=>setTimeout(schedPL,300),{once:true});
     if(e.key==='Escape' && pop.classList.contains('open')){close(); cur&&cur.focus(); return}
     if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('sref')){e.preventDefault(); open(e.target)}
   });
+ })();
+
+ 
+ /* ---------- v12.1: film explainer (paused while scrolling / reduced motion) ---------- */
+ (function(){
+  const root=document.querySelector('[data-film]'); if(!root) return;
+  const fr=[...root.querySelectorAll('.film-fr')], dots=[...root.querySelectorAll('.film-dot')];
+  const play=root.querySelector('.film-play'); if(!fr.length) return;
+  let i=0, on=true, t=0;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show=n=>{i=(n+fr.length)%fr.length; fr.forEach((e,k)=>e.classList.toggle('on',k===i)); dots.forEach((e,k)=>e.classList.toggle('on',k===i))};
+  const tick=()=>{if(!on||document.documentElement.classList.contains('scr')||reduce) return; show(i+1)};
+  const arm=()=>{clearInterval(t); if(on&&!reduce) t=setInterval(tick,3800)};
+  play&&play.addEventListener('click',()=>{on=!on; play.textContent=on?'❚❚':'▶'; arm()});
+  dots.forEach(d=>d.addEventListener('click',()=>{show(+d.dataset.i); arm()}));
+  if(!reduce){play&&(play.textContent='❚❚'); arm()}
  })();
 
  window.hcReady=true;

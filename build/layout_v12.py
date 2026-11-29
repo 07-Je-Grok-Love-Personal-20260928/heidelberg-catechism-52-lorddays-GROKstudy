@@ -5,8 +5,8 @@ import asyncio,sys,json,os,time
 from playwright.async_api import async_playwright
 BASE=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:8780/'
 if not BASE.endswith('/'): BASE+='/'
-ALL=['maps.html','geo-bible.html','marks.html','index.html','bible.html','history.html','lorddays.html','compare.html','memory.html','sources.html','search.html','changelog.html','texts/index.html','texts/hc.html','texts/hc-1.html','texts/hc-2.html','texts/hc-3.html','texts/hc-4.html','texts/hc-5.html','texts/hc-all.html','texts/bc.html','texts/cd.html','texts/creeds.html']+[f'ld/{n:02d}.html' for n in range(1,53)]
-HEAVY=os.environ.get('HEAVY','maps.html,geo-bible.html,history.html,lorddays.html,memory.html,texts/hc-all.html,compare.html,texts/bc.html,texts/cd.html,index.html').split(',')
+ALL=['essence.html','maps.html','geo-bible.html','marks.html','index.html','bible.html','history.html','lorddays.html','compare.html','memory.html','sources.html','search.html','changelog.html','texts/index.html','texts/hc.html','texts/hc-1.html','texts/hc-2.html','texts/hc-3.html','texts/hc-4.html','texts/hc-5.html','texts/hc-all.html','texts/bc.html','texts/cd.html','texts/creeds.html']+[f'ld/{n:02d}.html' for n in range(1,53)]
+HEAVY=os.environ.get('HEAVY','essence.html,maps.html,geo-bible.html,history.html,lorddays.html,memory.html,texts/hc-all.html,compare.html,texts/bc.html,texts/cd.html,index.html').split(',')
 widths=[int(x) for x in (sys.argv[2].split(',') if len(sys.argv)>2 else '360,375,414,768,1024,1280,1440,1920').split(',') if x]
 OUT=os.environ.get('OUT','/workspace/hc52-20261020/build/layout_v12_result.json')
 Q=os.environ.get('Q','?cv0&nosw&maptest=local')

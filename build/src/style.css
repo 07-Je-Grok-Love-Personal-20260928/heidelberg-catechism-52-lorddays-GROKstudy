@@ -8,13 +8,13 @@
  color-scheme:dark;
  --focus:#7cb6ff;--sel:#3b4f8f;--bg:#0b1020;--bg2:#10182f;--card:#131c36;--card2:#19244a;--bd:#2a3762;--hi:#223060;--fg:#e9edf8;--muted:#a6b1cf;
  --intro:#a78bfa;--misery:#fb7185;--deliv:#60a5fa;--grat:#34d399;--gold:#fbbf24;--hard:#fb923c;--key:#facc15;--teal:#2dd4bf;--ink:#0b1020;
- --sky1:#3b2a7a;--sky2:#123a6b;--sh:0 2px 8px rgba(0,0,0,.25);
+ --sky1:#4a2f96;--sky2:#0f4a82;--sh:0 2px 8px rgba(0,0,0,.25);
  --mk-hl:rgba(250,204,21,.34);--mk-hl2:rgba(167,139,250,.28);--mk-bold:#fcd34d;--mk-def:#7cb6ff;--mk-hard:#fb923c;--mk-con:#fb7185;--mk-warn:#ff8a9b;--mk-ref:#5eead4;--mk-grace:#4ade80;
 }
 html[data-theme=dawn]{color-scheme:light;
  --focus:#1d4ed8;--sel:#f6d9a6;--bg:#f6f1e7;--bg2:#efe7d7;--card:#fffdf8;--card2:#fbf6ec;--bd:#e0d4bd;--hi:#ffffff;--fg:#2b2418;--muted:#675a44;
  --intro:#6d28d9;--misery:#be123c;--deliv:#1d4ed8;--grat:#036b4c;--gold:#925305;--hard:#b13a0a;--key:#925305;--teal:#0d6b64;--ink:#ffffff;
- --sky1:#f3d9b1;--sky2:#e9d8f3;--sh:0 2px 8px rgba(90,70,30,.08);
+ --sky1:#f6c98a;--sky2:#e3c8f6;--sh:0 2px 8px rgba(90,70,30,.08);
  --mk-hl:#fde68a;--mk-hl2:#ede9fe;--mk-bold:#9a3412;--mk-def:#1d4ed8;--mk-hard:#a8390a;--mk-con:#be123c;--mk-warn:#b91c1c;--mk-ref:#0d6b64;--mk-grace:#036b4c}
 html[data-theme=forest]{color-scheme:dark;
  --focus:#6ee7b7;--sel:#1f5c44;--bg:#08160f;--bg2:#0d2018;--card:#11281e;--card2:#163226;--bd:#24493a;--hi:#1d4032;--fg:#e4f3ea;--muted:#9fc3b1;
@@ -67,7 +67,7 @@ img{max-width:100%;height:auto}
 .sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict;background:radial-gradient(60vmax 50vmax at 0% 0%,var(--sky1),transparent 70%),radial-gradient(60vmax 50vmax at 100% 100%,var(--sky2),transparent 70%),var(--bg)}
 .sky i{display:none}
 /* v7: ONE composited layer carries both "clouds" (two gradients on one element); paused while scrolling / hidden */
-html.anim .sky i{display:block;position:absolute;left:-6vw;top:-6vh;width:112vw;height:112vh;opacity:.58;will-change:transform;pointer-events:none;
+html.anim .sky i{display:block;position:absolute;left:-6vw;top:-6vh;width:112vw;height:112vh;opacity:.64;will-change:transform;pointer-events:none;
  background:radial-gradient(38vmax 32vmax at 18% 16%,var(--sky1),transparent 70%),radial-gradient(40vmax 32vmax at 84% 86%,var(--sky2),transparent 70%);
  animation:drift 60s cubic-bezier(.45,.05,.55,.95) infinite alternate}
 html .sky.paused i{animation-play-state:paused} /* v9.1: must out-rank html.anim .sky i */
@@ -345,8 +345,10 @@ body.nosup .reading sup,body.nosup .qa sup{display:none}
 #srefpop .sref-vn{color:var(--accent);font-size:12px;font-weight:700;margin-right:4px;font-family:var(--font)}
 #srefpop .sref-err,#srefpop .sref-load{color:var(--muted);font-size:14px}
 @media (max-width:1024px){
-  #srefpop{left:0!important;right:0!important;top:auto!important;bottom:0;width:100%;max-width:100%;max-height:min(70vh,560px);overflow:auto;
-    border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+  #srefpop{left:0!important;right:0!important;top:auto!important;bottom:0;width:100%;max-width:100%;
+    max-height:min(70svh,70dvh,70vh,560px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;
+    border-radius:20px 20px 0 0;padding:16px 16px max(16px, env(safe-area-inset-bottom,0px));
+    transform:none}
 }
 @media (prefers-reduced-motion:no-preference){
   #srefpop.open{animation:sref-in .22s var(--ease,ease)}
@@ -860,3 +862,47 @@ svg.cmap.ex .ann{font-size:11px;fill:var(--fg)}
 .mcard:has(.lmsrc.open),.mpair:has(.lmsrc.open){contain:none;overflow:visible;z-index:8;position:relative}
 .lmsrc.open .lmspop{z-index:50}
 
+
+/* v12.1: drop expensive filters while scrolling; keep popover in the visual viewport */
+html.scr.glass .topbar,html.scr #srefpop,html.scr .toast{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#srefpop{contain:layout style;max-height:min(70vh,560px);overflow:auto}
+
+/* v12.1 visuals: film explainer, 3FU orbs, ordo */
+.film{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:18px 18px 14px;overflow:hidden;position:relative}
+.film-stage{position:relative;min-height:200px}
+.film-fr{display:none;margin:0;text-align:center;padding:10px 8px 4px}
+.film-fr.on{display:block;animation:sref-in .35s var(--ease,ease)}
+.film-ico{font-size:42px;display:block;margin-bottom:8px;line-height:1}
+.film-fr h3{margin:0 0 8px;font-size:26px}
+.film-fr p{margin:0 auto;max-width:36em;font-size:17px;line-height:1.7}
+.film-fr small{display:block;margin-top:10px;color:var(--muted)}
+.film-ctrl{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.film-play{width:36px;height:36px;border:0;border-radius:11px;background:var(--deliv);color:var(--ink);font-weight:800;cursor:pointer}
+.film-dots{display:flex;gap:6px;flex:1}
+.film-dot{width:10px;height:10px;border:0;border-radius:99px;background:var(--bd);cursor:pointer;padding:0}
+.film-dot.on{background:var(--deliv);transform:scale(1.2)}
+.film-cap{color:var(--muted);font-size:12px}
+.diag-3fu{width:100%;height:auto;max-width:640px;margin:0 auto;display:block}
+.diag-3fu .orb{transform-origin:center;transform-box:fill-box}
+@media (prefers-reduced-motion:no-preference){
+  html.anim:not(.scr) .diag-3fu .orb.a{animation:orb-a 9s ease-in-out infinite alternate}
+  html.anim:not(.scr) .diag-3fu .orb.b{animation:orb-b 11s ease-in-out infinite alternate}
+  html.anim:not(.scr) .diag-3fu .orb.c{animation:orb-c 10s ease-in-out infinite alternate}
+}
+@keyframes orb-a{from{transform:translateY(0)}to{transform:translateY(6px)}}
+@keyframes orb-b{from{transform:translateX(0)}to{transform:translateX(-5px)}}
+@keyframes orb-c{from{transform:translateX(0)}to{transform:translateX(5px)}}
+.diag-ordo{display:block;max-width:100%}
+.ordo-dot{fill:var(--deliv)}
+@media (prefers-reduced-motion:no-preference){
+  html.anim:not(.scr) .ordo-dot{offset-path:path("M80 48 H840");animation:ordo-run 7s var(--ease,ease) infinite}
+  html.anim:not(.scr) .ordo-step{animation:sref-in .45s var(--ease,ease) both;animation-delay:var(--d,0s)}
+}
+@keyframes ordo-run{from{offset-distance:0%}to{offset-distance:100%}}
+@media (max-width:700px){
+  .film-fr h3{font-size:22px}.film-stage{min-height:220px}
+}
+@media (prefers-reduced-motion:reduce){
+  .film-fr.on{animation:none}
+  .diag-3fu .orb,.ordo-dot,.ordo-step{animation:none!important}
+}
