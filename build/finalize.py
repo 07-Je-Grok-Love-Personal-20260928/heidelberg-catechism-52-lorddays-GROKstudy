@@ -43,4 +43,6 @@ self.addEventListener("fetch",e=>{{const r=e.request;if(r.method!=="GET")return;
   try{{return await net}}catch(err){{if(r.mode==="navigate"){{const o=await c.match("index.html");if(o)return o}}throw err}}}}))}});
 '''
 open(os.path.join(SITE,'sw.js'),'w').write(sw)
+import fetch_rcuv
+fetch_rcuv.main()
 print('inlined css into',n,'pages ·',len(css),'bytes · sw',ver)

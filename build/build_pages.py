@@ -39,7 +39,7 @@ def ldgrid(pre=''):
 legend='<div class="tags" style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip i">💜 引言（紫）</span><span class="chip m">💔 罪与愁苦（红）</span><span class="chip d">✝️ 得救（蓝）</span><span class="chip g">🌿 感恩（绿）</span><span class="chip" style="border-color:var(--hard)">⚠️ 难点（橙色斜纹）</span><span class="chip" style="border-color:var(--key)">🔑 重点（黄色高亮）</span></div>'
 idx=f'''<section class="hero reveal"><div class="tags"><span class="chip i">🇩🇪 Heidelberg · 1563</span><span class="chip d">⛪ 欧陆改革宗 · 三项联合信条</span><span class="chip g">🧠 速记 · 背诵 · 测验</span></div>
 <h1>《海德堡要理问答》<br>52 主日全景深度解析</h1>
-<p class="lead">从<mark>整本圣经</mark>与<mark>圣约神学</mark>的高度俯瞰，再逐主日深入<mark>真实背景、逻辑、难点与应用</mark>。全部信条与信经原文<b class="key">一字不改</b>引自 ccifellowship.org《中国改革宗敬拜手册》，并与比利时信条、多特信经交叉对照。</p>
+<p class="lead">从<mark>整本圣经</mark>与<mark>圣约神学</mark>的高度俯瞰，再逐主日深入<mark>真实背景、逻辑、难点与应用</mark>，并与比利时信条、多特信经交叉对照。</p>
 <div class="kpi"><div><b>52</b>主日</div><div><b>129</b>问答</div><div><b>37</b>比利时信条</div><div><b>4</b>多特信经·项</div><div><b>3</b>普世信经</div><div><b>57</b>篇延伸证道</div></div>
 <div class="btns" style="margin-top:20px"><a class="btn pri" href="ld/01.html">🚀 从主日1开始</a><a class="btn" href="bible.html">🌍 先看整本圣经</a><a class="btn" href="history.html">🗺️ 历史与地图</a><a class="btn" href="memory.html">🧠 速记中心</a></div></section>'''
 idx+=sec('legend','🎨','图例：颜色记忆法 + 笔记标记（全站统一）',f'''<div class="grid g2"><div class="card reveal"><h3 id="lg-color">🌈 四色 = 四部分</h3>{legend}<p style="margin-top:10px">{hh(3,"ess-mn","💎","一句话记住全书")}一句话记住全书：<span class="mn" style="display:inline-block;padding:4px 12px;font-size:20px">1 安慰 → 3 罪 → 27 恩 → 21 谢</span></p><p class="small muted">主日数：引言 1 + 愁苦 3 + 得救 27 + 感恩 21 = 52；“得救”27 个主日 = 中保 2（5–6）+ 信心与使徒信经 16（7–22）+ 称义 2（23–24）+ 圣言·圣礼·钥匙 7（25–31）。</p></div>
@@ -66,6 +66,7 @@ idx+=sec('path','🛤️','建议学习路径','''<div class="grid g4">
 <a class="card lift reveal" href="compare.html"><h3>④ ⚖️ 对比</h3><p class="muted">三项联合信条与三大信经</p></a>
 <a class="card lift reveal" href="memory.html"><h3>⑤ 🧠 记忆</h3><p class="muted">口诀、129 张卡片、测验</p></a>
 <a class="card lift reveal" href="texts/hc.html"><h3>⑥ 📜 背诵</h3><p class="muted">干净阅读版 + 背诵模式</p></a></div>''')
+note_src('本站全部信条与信经原文一字不改引自 ccifellowship.org《中国改革宗敬拜手册》。')
 page('index.html','首页',idx,'海德堡要理问答52主日深度解析：圣经神学、圣约神学、历史地理、三项联合信条原文与对比')
 # ---------------- BIBLE
 bib=f'''<section class="hero reveal"><span class="chip i">🌍 跳出局部 · 先看整体</span><h1>整本圣经 × 圣约神学 × 多视角</h1><p class="lead">在进入 129 个问答之前，先站到救赎历史的山顶：要理问答的每一问，都是圣经大故事中的一个坐标。</p></section>'''
@@ -137,7 +138,8 @@ _tot=_co.Counter(b for n in E7 for i in range(3) for b in _books(E7[n]['ch'][i][
 _otn=sum(c for b,c in _tot.items() if b in _OT); _ntn=sum(c for b,c in _tot.items() if b not in _OT)
 bib+=sec('chainstat','🧬','圣约链统计：52 个“应许 → 成全 → 今天”从哪里来',f'''<p class="muted">每个主日页面都有一条三环“圣约链”（旧约应许 → 在基督里成全 → 今天的教会与我）。下面统计这 52 条链所引用的书卷（每主日每卷只计一次），看整本圣经如何汇聚到要理问答。</p>
 <div class="grid g2"><div class="card reveal"><h3>📜 旧约应许：前 10 卷</h3>{_bars(_ot,'var(--intro)')}</div><div class="card reveal"><h3>✝️ 基督成全：前 10 卷</h3>{_bars(_nt,'var(--misery)')}</div></div>
-<div class="card reveal" style="margin-top:14px"><h3>⚖️ 全部引用：旧约 {_otn} 次 · 新约 {_ntn} 次</h3><div class="ostrip" role="img" aria-label="旧约 {_otn} 新约 {_ntn}"><span style="flex:{_otn};background:var(--intro)">旧约 {_otn}</span><span style="flex:{_ntn};background:var(--grat)">新约 {_ntn}</span></div><p class="small muted" style="margin:8px 0 0">书卷缩写依和合本。统计为本站学习笔记的引用，并非要理问答原文的经文脚注。</p></div>''')
+<div class="card reveal" style="margin-top:14px"><h3>⚖️ 全部引用：旧约 {_otn} 次 · 新约 {_ntn} 次</h3><div class="ostrip" role="img" aria-label="旧约 {_otn} 新约 {_ntn}"><span style="flex:{_otn};background:var(--intro)">旧约 {_otn}</span><span style="flex:{_ntn};background:var(--grat)">新约 {_ntn}</span></div></div>''')
+note_src('本页书卷缩写依和合本。经文引用次数统计为本站学习笔记的引用，并非要理问答原文的经文脚注。')
 page('bible.html','圣经神学与圣约神学',bib,'从整本圣经与圣约神学看海德堡要理问答')
 # ---------------- LORDDAYS
 lds=f'''<section class="hero reveal"><span class="chip">📅 52 主日 · 129 问</span><h1>52 主日总览</h1><p class="lead">已学完 <b id="progressCount" class="key">0</b> / 52</p><div style="height:10px;border-radius:10px;background:var(--card2);overflow:hidden"><div id="progressBar" style="height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--intro),var(--deliv),var(--grat));transition:transform 1s"></div></div>
@@ -165,7 +167,8 @@ def term_bars():
 lds+=sec('terms','📊','核心词分布：22 个教义词在全书各部分的出现次数',term_bars())
 lds+=sec('heat','🔥','交叉引用热力图：哪些主日与其他信条联系最密',f'<div class="card reveal"><div class="chart mm">{xheat()}</div><p class="small muted" style="margin:6px 0 0">颜色越深＝本站为该主日列出的对照越多（比利时信条条数 / 多特信经段落 / 威斯敏斯特问数）；点击格子进入主日。</p></div>')
 _qr=''.join(f'<tr><td><a href="ld/{n:02d}.html">{LDI[n]} {n}</a></td><td><span class="chip {part(n)[0]}" style="font-size:11px">{part(n)[1]}</span> {esc(E7[n]["q"])}</td>'+''.join(f'<td class="small">{esc(E7[n]["ch"][i][1])}</td>' for i in range(3))+'</tr>' for n in range(1,53))
-lds+=sec('qchain','❓','52 个问题 · 圣约链一览',hh(2,'qc-how','🧬','怎么读这张表')+hh(3,'qc-cols','📑','五栏：主日 · 问题 · 应许 · 成全 · 今天')+f'<p class="muted small">每个主日回答一个问题；右边三栏是该主日“圣约链”的经文：📜 旧约应许 → ✝️ 在基督里成全 → ⛪ 今天的教会与我（本站学习笔记）。</p><div class="tbl qct"><table><thead><tr><th>主日</th><th>本主日回答的问题</th><th>📜 应许</th><th>✝️ 成全</th><th>⛪ 今天</th></tr></thead><tbody>{_qr}</tbody></table></div>')
+lds+=sec('qchain','❓','52 个问题 · 圣约链一览',hh(2,'qc-how','🧬','怎么读这张表')+hh(3,'qc-cols','📑','五栏：主日 · 问题 · 应许 · 成全 · 今天')+f'<p class="muted small">每个主日回答一个问题；右边三栏是该主日“圣约链”的经文：📜 旧约应许 → ✝️ 在基督里成全 → ⛪ 今天的教会与我。</p><div class="tbl qct"><table><thead><tr><th>主日</th><th>本主日回答的问题</th><th>📜 应许</th><th>✝️ 成全</th><th>⛪ 今天</th></tr></thead><tbody>{_qr}</tbody></table></div>')
 lds+=sec('table','📊','总表：结构与信条对照',f'<div class="tbl"><table><thead><tr><th>主日</th><th>问答</th><th>部分</th><th>子目</th><th>比利时信条</th><th>多特</th><th>WSC</th></tr></thead><tbody>{rows}</tbody></table></div>')
+note_src('本页「圣约链」三栏为本站学习笔记，用以帮助记忆与对照圣经，并非要理问答原文的结构。')
 page('lorddays.html','52主日总览',lds,'海德堡要理问答52主日总览')
 print('pages part1 done')

@@ -87,5 +87,6 @@ src+=sec('verbatim','✅','一、原文“一字不差”的保证方法',hh(2,'
 src+=sec('links','🌐','二、参考网站',hh(2,'src-cci','📖','原文来源与欧陆改革宗参考')+hh(3,'src-list','🔗','本站引用的主要站点')+'<div class="card reveal"><ul class="clean">'+''.join(f'<li>🔗 <a href="{u}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t,u in links)+'</ul></div>')
 src+=sec('credits','🖼️','三、图片致谢（Wikimedia Commons）',f'<div class="card reveal"><ul class="clean">{cr}</ul><p class="small muted">地图引擎 MapLibre GL JS 4.7.1（BSD-3-Clause，站内自托管，见 assets/vendor/maplibre-LICENSE.txt）；站内底图与示意图地形 Natural Earth（公有领域）；在线瓦片 © Esri（World Street Map / World Imagery）、© CARTO、© OpenStreetMap contributors（依次回退）；流程图 Mermaid（构建时预渲染）。</p></div>')
 src+=sec('deploy','🚀','四、部署与源码',f'<div class="card reveal"><p>源码仓库：<a href="https://github.com/07-Je-Grok-Love-Personal-20260928/{REPO}">github.com/07-Je-Grok-Love-Personal-20260928/{REPO}</a></p><p>版本 {VERSION} · 构建日期 {DATE}</p></div>')
+note_src('本页上文已详列原文抓取与逐字校验方法、参考网站、图片致谢与地图版权。')
 page('sources.html','资料与致谢',src,'资料来源')
 print('pages part2 done')

@@ -302,6 +302,71 @@ addEventListener('load',()=>setTimeout(schedPL,300),{once:true});
   const pf=e=>{const a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||a.origin!==location.origin||a.hasAttribute('download'))return;const u=a.href.split('#')[0];if(got.has(u))return;got.add(u);
    if(navigator.serviceWorker&&navigator.serviceWorker.controller)fetch(u,{credentials:'same-origin'}).catch(()=>{});else{const l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l)}};
   document.addEventListener('pointerover',pf,{passive:true});document.addEventListener('touchstart',pf,{passive:true});document.addEventListener('focusin',pf)}
+
+ /* ---------- v12: RCUV (和合本修订版) scripture popover ---------- */
+ (function(){
+  const pop=$('#srefpop'); if(!pop) return;
+  const cache={};
+  const load=book=>{
+    if(!cache[book]) cache[book]=fetch(ROOT+'assets/data/rcuv/'+encodeURIComponent(book)+'.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+    return cache[book];
+  };
+  const parse=ref=>(ref||'').split('|').filter(Boolean).map(bit=>{
+    const p=bit.split('.'), book=p[0], chap=+p[1];
+    let vs=null;
+    if(p[2]){vs=[]; p[2].split(',').forEach(seg=>{const m=seg.split('-'); if(m.length===2){for(let i=+m[0];i<=+m[1];i++) vs.push(i)} else if(seg) vs.push(+seg)})}
+    return {book,chap,vs,label:book+'\u00a0'+chap+(vs?(':'+p[2]):'章')};
+  });
+  let cur=null, onScroll=null;
+  const close=()=>{
+    pop.classList.remove('open'); pop.hidden=true; pop.innerHTML='';
+    if(cur){cur.setAttribute('aria-expanded','false'); cur=null}
+    if(onScroll){removeEventListener('scroll',onScroll,true); onScroll=null}
+  };
+  const place=anchor=>{
+    if(mobile()){pop.style.left=''; pop.style.top=''; return}
+    const r=anchor.getBoundingClientRect(), w=pop.offsetWidth||360, h=pop.offsetHeight||160;
+    let l=Math.min(Math.max(12, r.left), innerWidth-w-12), t=r.bottom+8;
+    if(t+h>innerHeight-12) t=Math.max(12, r.top-h-8);
+    pop.style.left=l+'px'; pop.style.top=t+'px';
+  };
+  const open=async el=>{
+    if(cur===el){close(); return}
+    close();
+    cur=el; el.setAttribute('aria-expanded','true');
+    const bits=parse(el.dataset.ref);
+    pop.hidden=false; pop.classList.add('open');
+    pop.innerHTML='<div class="sref-hd"><span id="sref-title">'+(bits.map(b=>b.label).join('；')||'经文')+'</span><span class="sref-ed">和合本修订版</span><button type="button" class="sref-x" aria-label="关闭">×</button></div><div class="sref-body"><p class="sref-load">载入中…</p></div>';
+    place(el);
+    if(!mobile()){onScroll=()=>close(); addEventListener('scroll',onScroll,{passive:true,capture:true})}
+    const chunks=[];
+    for(const b of bits){
+      const data=await load(b.book);
+      const chap=(data||{})[String(b.chap)]||{};
+      const nums=b.vs && b.vs.length ? b.vs : Object.keys(chap).map(Number).sort((a,c)=>a-c);
+      const html=nums.map(v=>{
+        const tx=chap[String(v)];
+        return tx ? '<p><sup class="sref-vn">'+v+'</sup>'+tx+'</p>' : '<p class="sref-err">'+b.book+' '+b.chap+':'+v+' 暂无经文。</p>';
+      }).join('');
+      chunks.push('<h3 class="sref-ref">'+b.label+'</h3>'+html);
+    }
+    if(cur!==el) return;
+    const body=pop.querySelector('.sref-body');
+    if(body) body.innerHTML=chunks.join('')||'<p class="sref-err">未能载入经文。</p>';
+    place(el);
+  };
+  document.addEventListener('click',e=>{
+    if(e.target.closest('.sref-x')){e.preventDefault(); close(); return}
+    const a=e.target.closest('.sref');
+    if(a){e.preventDefault(); open(a); return}
+    if(pop.classList.contains('open') && !e.target.closest('#srefpop')) close();
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && pop.classList.contains('open')){close(); cur&&cur.focus(); return}
+    if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('sref')){e.preventDefault(); open(e.target)}
+  });
+ })();
+
  window.hcReady=true;
  });
 });

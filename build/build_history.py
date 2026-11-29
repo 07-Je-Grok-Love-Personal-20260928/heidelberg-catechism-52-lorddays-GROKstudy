@@ -8,7 +8,7 @@ people=[('frederick.jpg','腓德烈三世（虔诚者）Frederick III','1515–1
 ('hc1563.jpg','1563 年初版书影','Heidelberger Katechismus','德文初版，正式名称为《教理问答或基督教教导》，用于普法尔茨的教会和学校。'),
 ('dort.jpg','多特大会 Synod of Dort','1618–1619 · 多德雷赫特','回应抗辩派，采纳多特信经，确认三项联合信条的地位。'),
 ('castle.jpg','海德堡城堡与内卡河谷','Heidelberg · Kurpfalz','选帝侯宫廷所在地，莱茵—内卡地区的政治与学术中心。')]
-pp='<div class="grid g2">'+''.join(f'<div class="card person reveal lift"><img src="assets/img/{i[:-4]}-192.webp" srcset="assets/img/{i[:-4]}-192.webp 192w, assets/img/{i[:-4]}-640.webp 640w" sizes="(max-width:420px) 92vw, 96px" alt="{esc(t)}" width="96" height="120" loading="lazy" decoding="async"><div><h3 style="margin:0">{esc(t)}</h3><div class="small muted">{esc(s)}</div><p style="margin:.4em 0 0">{esc(d)}</p></div></div>' for i,t,s,d in people)+'</div><p class="small muted">图片来自 Wikimedia Commons（公有领域；城堡夜景 CC BY 4.0, Schlurcher），见 <a href="sources.html#credits">资料与致谢</a>。</p>'
+pp='<div class="grid g2">'+''.join(f'<div class="card person reveal lift"><img src="assets/img/{i[:-4]}-192.webp" srcset="assets/img/{i[:-4]}-192.webp 192w, assets/img/{i[:-4]}-640.webp 640w" sizes="(max-width:420px) 92vw, 96px" alt="{esc(t)}" width="96" height="120" loading="lazy" decoding="async"><div><h3 style="margin:0">{esc(t)}</h3><div class="small muted">{esc(s)}</div><p style="margin:.4em 0 0">{esc(d)}</p></div></div>' for i,t,s,d in people)+'</div>'
 his=f'''<section class="hero reveal"><span class="chip d">🗺️ 时间线 · 故事线 · 地理 · 文化</span><h1>真实的历史舞台</h1><p class="lead">一部要理问答，诞生于莱茵—内卡河谷的选帝侯宫廷；一部信条，写于南尼德兰的逼迫与火刑之下；一部信经，定于荷兰共和国的国际大会。三条线最终在多德雷赫特汇合。</p></section>'''
 lanes=[('📜 海德堡要理问答','var(--deliv)',[('1559','海德堡圣餐争论'),('1559–61','腓德烈三世研读圣经，选择改革宗'),('1562','乌尔西努等起草'),('1563','海德堡要理问答 · 52 主日')]),
 ('🛡️ 比利时信条','var(--intro)',[('1561','德布利在南尼德兰写成信条'),('1566','安特卫普会议修订；达斯努斯荷兰文译要理问答'),('1571','埃姆登总会：采纳 BC + HC')]),
@@ -46,4 +46,5 @@ his+=sec('geo','🗺️','地理：概念图 + 实时地图 + 地点卡片（与
 his+=sec('people','👥','四、人物与图像',pp)
 his+=sec('culture','🏞️','区域文化：六个舞台',regions_html())
 his+='<script>window.hcFly=function(i){window.hcHL&&hcHL("hist","p"+i,1)};window.hcMapEra=function(e){document.querySelectorAll("svg.cmap[data-cm=hist] .pm").forEach(function(g){g.classList.toggle("dim",e!=="all"&&g.dataset.era!==e)});dispatchEvent(new CustomEvent("hcera",{detail:{map:"hist",era:e}}))}</script>'+BM.MAPJS('')
+note_src('人物与历史照片来自 <a href="sources.html#credits">Wikimedia Commons</a>（公有领域；城堡夜景 CC BY 4.0, Schlurcher）。')
 page('history.html','历史、地理与文化',his,'海德堡要理问答的时间线、故事线、地图与文化背景',head='')

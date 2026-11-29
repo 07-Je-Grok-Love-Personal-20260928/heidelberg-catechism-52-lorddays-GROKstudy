@@ -49,6 +49,7 @@ def build():
       +sec('co','🧱','八种区块：一眼知道这段是什么',f'<div class="grid g2">{cos}</div>')
       +sec('stat','📊','全站标记分布',f'<div class="card reveal"><h3 id="stat-bars">各类标记数量（{pages} 个页面合计）</h3>{chart(tot)}</div>')
       +sec('how','🧠','三遍读法：用标记来记忆',how+rules))
+    note_src('本页说明的标记规则中：信条原文只加样式标签、文字一字不改，并由逐字校验保证 0 差异。')
     page('marks.html','笔记标记系统',body,'海德堡要理问答学习站的笔记标记系统：图例、含义、用法与全站分布')
     print('marks.html',total,'marks')
 if __name__=='__main__': build()

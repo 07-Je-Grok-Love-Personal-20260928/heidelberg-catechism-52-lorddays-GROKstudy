@@ -109,12 +109,14 @@ def build():
     hero=f'''<section class="hero reveal hero-map"><span class="chip d">🗺️ 历史 · 地图 · 文化</span><h1>历史地图集：要理问答走过的路</h1><p class="lead">历史地图，一条主线：<b>改教的水流</b>在海德堡汇合 → 写成<span class="mk-k">安慰之书</span> → 被<b>难民</b>带往北方 → 在<b>多特</b>成为合一信条。每张地图都配有一幅<b>概念示意图</b>（动画路线）和一幅<b>实时交互地图</b>（全球可用，离线可退回）。</p><div class="kpi">{kpi}</div></section>'''
     ov=sec('m-overview','🧭','导览：地图与故事线',callout('core','一句话','**谁写的**（作者路线）→ **从哪里来**（改教传播）→ **在什么处境写成**（1563 普法尔茨）→ **怎样传开**（难民之路）→ **怎样被确认**（多特大会）。')+atlas_cards(MD.MAPS)+f'<div class="card reveal" style="margin-top:14px">{hh(2,"ov-lanes","📊","各图年代跨度（点击跳转）")}<div class="chart mm">{lanes_chart(MD.MAPS)}</div></div>')
     order=['ref','uo','hd1563','pal','tyw','mig','dort','trans','today']
-    body=hero+ov+''.join(map_section(MD.BY[k]) for k in order)+SRCNOTE+f'<div class="pager"><a href="history.html">⬅ 🗺️ 历史地理（时间线 · 人物 · 文化）</a><a class="r" href="geo-bible.html">📖 圣经地理 ➡</a></div>'+MAPJS('')
+    body=hero+ov+''.join(map_section(MD.BY[k]) for k in order)+f'<div class="pager"><a href="history.html">⬅ 🗺️ 历史地理（时间线 · 人物 · 文化）</a><a class="r" href="geo-bible.html">📖 圣经地理 ➡</a></div>'+MAPJS('')
+    note_src(SRCNOTE)
     page('maps.html','历史地图集',body,'海德堡要理问答历史地图集：1563 普法尔茨、宗教改革传播、乌尔西努与俄利维亚努、难民之路、多特大会代表')
     hb=f'''<section class="hero reveal hero-map"><span class="chip g">📖 圣经地理 · 圣约历史</span><h1>圣经地理：恩典之约走过的路</h1><p class="lead">要理问答的教义不是抽象的观念，而是神在<b>真实的时间与地点</b>中的作为：呼召亚伯拉罕、带领以色列出埃及、差遣保罗把福音传到罗马。四张地图：<span class="mk-k">约的记号</span>、<span class="mk-k">救赎在先、律法在后</span>、<span class="mk-k">福音的地点</span>、<span class="mk-k">基督藉道招聚教会</span>。</p></section>'''
     rows=''.join(f'<tr><td>{m["ico"]} <a href="#m-{m["id"]}">{esc(m["short"])}</a></td><td>{"、".join(ldlink(n,"") for n,_ in m["lds"])}</td><td>{esc(m["hook"])}</td></tr>' for m in B)
     ov2=sec('m-bov','🧭','导览：地图 × 主日',callout('core','原则','**先看整本圣经的救恩史，再看局部地点**：每个地点都服务于“神与他的百姓立约”这条主线。')+f'<div class="tbl"><table><thead><tr><th>地图</th><th>相关主日</th><th>记忆钩</th></tr></thead><tbody>{rows}</tbody></table></div>')
-    bb=hb+ov2+''.join(map_section(m) for m in B)+SRCNOTE+'<div class="pager"><a href="bible.html">⬅ 📖 圣经神学与圣约</a><a class="r" href="maps.html">🗺️ 历史地图集 ➡</a></div>'+MAPJS('')
+    bb=hb+ov2+''.join(map_section(m) for m in B)+'<div class="pager"><a href="bible.html">⬅ 📖 圣经神学与圣约</a><a class="r" href="maps.html">🗺️ 历史地图集 ➡</a></div>'+MAPJS('')
+    note_src(SRCNOTE)
     page('geo-bible.html','圣经地理',bb,'与海德堡要理问答相关的圣经地理：亚伯拉罕、出埃及、保罗旅程')
     print('maps pages done',sum(len(mapsvg.concept(m)) for m in MD.MAPS)//1024,'KB svg')
 def ld_block(n):

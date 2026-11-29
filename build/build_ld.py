@@ -71,7 +71,7 @@ def ld_page(ld):
         qt=re.sub(r'^\d+[．.]\s*问：','',q['q'])
         if i: chain.append('<span class="arr">➜</span>')
         chain.append(f'<div class="node" style="--c:{c}"><b>Q{qnum(q)}</b> {esc(qt)}</div>')
-    s1=sec('text','📜','原文：中文《海德堡要理问答》',f'<p class="src">逐字引自 <a href="{ld["url"]}" target="_blank" rel="noopener">ccifellowship.org · 主日{n}</a>；上标＝经文出处。</p><details class="mklgd card" style="margin:0 0 12px;padding:8px 12px"><summary class="small">🖍️ 本主日笔记标记（数字＝本页出现次数）· 全部 / 仅核心 / 关（M）</summary>'+legend_html(False)+f'</details><div class="card reveal nolv" style="margin-bottom:12px"><b class="small muted">🔗 问题推进</b><div class="chain" style="margin-top:6px">{"".join(chain)}</div></div>'+''.join(qa_html(q,c,lv=2) for q in ld['qas']))
+    s1=sec('text','📜','原文：中文《海德堡要理问答》',f'<details class="mklgd card" style="margin:0 0 12px;padding:8px 12px"><summary class="small">🖍️ 本主日笔记标记（数字＝本页出现次数）· 全部 / 仅核心 / 关（M）</summary>'+legend_html(False)+f'</details><div class="card reveal nolv" style="margin-bottom:12px"><b class="small muted">🔗 问题推进</b><div class="chain" style="margin-top:6px">{"".join(chain)}</div></div>'+''.join(qa_html(q,c,lv=2) for q in ld['qas']))
     # 3. whole
     act=ld_act(n)
     acts=''.join(f'<span class="act{" on" if k==act else ""}">{i} {t}</span>' for k,i,t in ACTS)
@@ -82,7 +82,7 @@ def ld_page(ld):
     PC={'big':'big','cov':'cov','story':'core','christ':'xref'}
     wc=''.join(f'<div class="card pan {PC[k]} reveal">{hh(2,i,ic,t)}<p>{K(F[k])}</p></div>' for k,i,ic,t in W if F[k])
     CH=[('📜','旧约 · 应许与预表','var(--intro)'),('✝️','基督 · 成全','var(--misery)'),('⛪','今天 · 教会与我','var(--grat)')]
-    cch='<div class="card reveal">'+hh(2,'w-chain','🧬','圣约链：应许 → 成全 → 今天')+'<ol class="cch">'+''.join(f'<li style="--c:{cc};--i:{i}">{hh(3,f"w-ch{i}",ic,lab)}<span class="ct">{K(t)}</span><span class="cr">📖 {esc(r)}</span></li>' for i,((ic,lab,cc),(t,r)) in enumerate(zip(CH,e7['ch'])))+'</ol><p class="small muted" style="margin:8px 0 0">同一位立约的神：旧约的应许在基督里成为“是的”，今天藉圣言与圣礼临到教会（林后1:20）。本站学习笔记。</p></div>'
+    cch='<div class="card reveal">'+hh(2,'w-chain','🧬','圣约链：应许 → 成全 → 今天')+'<ol class="cch">'+''.join(f'<li style="--c:{cc};--i:{i}">{hh(3,f"w-ch{i}",ic,lab)}<span class="ct">{K(t)}</span><span class="cr">📖 {esc(r)}</span></li>' for i,((ic,lab,cc),(t,r)) in enumerate(zip(CH,e7['ch'])))+'</ol><p class="small muted" style="margin:8px 0 0">同一位立约的神：旧约的应许在基督里成为“是的”，今天藉圣言与圣礼临到教会（林后1:20）。</p></div>'
     s2=sec('whole','🌍','整体：圣经神学 · 圣约神学 · 基督中心',cch+'<div style="height:14px"></div>'+zoom+f'<div style="height:14px"></div><div class="grid g2">{wc}</div>')
     # 4. local
     lc=[]
@@ -96,18 +96,18 @@ def ld_page(ld):
         xs.append(hh(2,'x-bc','🛡️','比利时信条'))
         for k in no['bc']:
             art=BC[k]; body=''.join(f'<p>{x}</p>' for x in art['paras'])
-            xs.append(f'<details class="card" id="xbc{k}" style="margin:8px 0"><summary style="cursor:pointer">{hh(3,"xbc"+str(k)+"h","🛡️","比利时信条 "+art["title"])}</summary><div class="reading" style="font-size:16px;line-height:1.95;margin-top:8px">{body}</div><p class="src">原文：<a href="{art["url"]}" target="_blank" rel="noopener">{art["url"]}</a> · <a href="../texts/bc.html#bc{k}">在本站阅读版中打开</a></p></details>')
+            xs.append(f'<details class="card" id="xbc{k}" style="margin:8px 0"><summary style="cursor:pointer">{hh(3,"xbc"+str(k)+"h","🛡️","比利时信条 "+art["title"])}</summary><div class="reading" style="font-size:16px;line-height:1.95;margin-top:8px">{body}</div><p class="src"><a href="../texts/bc.html#bc{k}">📜 在本站阅读版打开</a></p></details>')
     cds=[]
     for s in no['cd']:
         sec_,st_,arts=parse_cd(s)
         for art in arts:
             body=''.join(f'<p>{x}</p>' for x in art['paras'])
-            cds.append(f'<details class="card" id="xcd{sec_}-{art["n"]}" style="margin:8px 0"><summary style="cursor:pointer">{hh(3,"xcd"+str(sec_)+"-"+str(art["n"])+"h","🌷","多特信经 "+st_+" · "+art["title"])}</summary><div class="reading" style="font-size:16px;line-height:1.95;margin-top:8px">{body}</div><p class="src">原文：<a href="{art["url"]}" target="_blank" rel="noopener">{art["url"]}</a></p></details>')
+            cds.append(f'<details class="card" id="xcd{sec_}-{art["n"]}" style="margin:8px 0"><summary style="cursor:pointer">{hh(3,"xcd"+str(sec_)+"-"+str(art["n"])+"h","🌷","多特信经 "+st_+" · "+art["title"])}</summary><div class="reading" style="font-size:16px;line-height:1.95;margin-top:8px">{body}</div><p class="src"><a href="{art["url"]}" target="_blank" rel="noopener">📜 原文</a></p></details>')
     if cds: xs.append(hh(2,'x-cd','🌷','多特信经')+''.join(cds))
     if no['wsc']:
-        w=hh(2,'x-wsc','🏴','威斯敏斯特小要理问答')+'<p>长老会改革宗对照：'+'、'.join(f'第{x}问' for x in no['wsc'])+'（英文原文见 <a href="https://opc.org/sc.html" target="_blank" rel="noopener">opc.org/sc.html</a>）</p>'
+        w=hh(2,'x-wsc','🏴','威斯敏斯特小要理问答')+'<p>长老会改革宗对照：'+'、'.join(f'第{x}问' for x in no['wsc'])+'</p>'
         for x in no['wsc']:
-            if x in WSC_EN: w+=f'<blockquote class="small" style="margin:6px 0;padding:8px 12px;border-left:3px solid var(--gold);background:var(--card2);border-radius:8px" lang="en">{esc(WSC_EN[x])}<br><span class="muted">— Westminster Shorter Catechism, opc.org</span></blockquote>'
+            if x in WSC_EN: w+=f'<blockquote class="small" style="margin:6px 0;padding:8px 12px;border-left:3px solid var(--gold);background:var(--card2);border-radius:8px" lang="en">{esc(WSC_EN[x])}<br><span class="muted">— Westminster Shorter Catechism</span></blockquote>'
         xs.append(w)
     s4=sec('xref','🧩','交叉对照：三项联合信条 + 威斯敏斯特',f'<div class="card pan xref reveal">{"".join(xs) or "<p class=muted>本主日内容主要在要理问答中独立展开。</p>"}</div>')
     # 6. application tabs
@@ -127,11 +127,19 @@ def ld_page(ld):
     s6=sec('memo','🧠','记忆：卡片 · 排序 · 填空 · 小测',f'''{hh(2,"m-cards","🃏","翻转卡片")}<div class="grid">{cards}</div>{sortq}{cloze}
 {hh(2,"m-quiz","🎯","小测验")}<div class="card quiz reveal" data-ans="{qz[2]}" data-id="ld{n}"><p><b>{esc(qz[0])}</b></p>{opts}<p class="res key"></p></div>''')
     sers=[s for s in SER if s['ld']==n]
-    s7=sec('more','🎧','延伸：ccifellowship.org 要理问答证道',f'<div class="card reveal"><ul class="clean">{"".join(f"<li>🗣️ <a href=\"{s["url"]}\" target=\"_blank\" rel=\"noopener\">{esc(s["title"])}</a></li>" for s in sers)}</ul><p class="small muted">证道作者 Clarence Stam（加拿大改革宗教会牧师），中文译本由 ccifellowship.org 提供。</p></div>')
+    s7=sec('more','🎧','延伸：ccifellowship.org 要理问答证道',f'<div class="card reveal"><ul class="clean">{"".join(f"<li>🗣️ <a href=\"{s["url"]}\" target=\"_blank\" rel=\"noopener\">{esc(s["title"])}</a></li>" for s in sers)}</ul></div>')
     prev=f'<a id="prevLd" href="{n-1:02d}.html">⬅ {esc(ld_label(n-1))}</a>' if n>1 else '<a href="../lorddays.html">⬅ 52主日总览</a>'
     nxt=f'<a id="nextLd" class="r" href="{n+1:02d}.html">{esc(ld_label(n+1))} ➡</a>' if n<52 else '<a class="r" href="../memory.html">🧠 去速记中心 ➡</a>'
     body=hero+s0+s1+s2+s3+s4+ld_block(n)+s5+s6+s7+f'<div class="pager">{prev}{nxt}</div>'
-    page(f'ld/{n:02d}.html',f'主日{n} {no["t"]}',body,desc=f'海德堡要理问答主日{n}：{no["t"]}——{no["k"]}')
+    note_src(f'本页要理问答原文逐字引自 <a href="{ld["url"]}" target="_blank" rel="noopener">ccifellowship.org · 主日{n}</a>；问答中的上标为原书经文出处。')
+    note_src('本页「圣约链」三栏（旧约应许 → 在基督里成全 → 今天的教会与我）为本站学习笔记，用以帮助记忆与对照圣经，并非要理问答原文的结构。')
+    if no.get('bc') or no.get('cd'):
+        note_src('本页交叉引用的比利时信条、多特信经条文逐字引自 ccifellowship.org；各条保留本站阅读版或原文链接。')
+    if no.get('wsc'):
+        note_src('威斯敏斯特小要理问答英文引文取自正统长老会 <a href="https://opc.org/sc.html" target="_blank" rel="noopener">opc.org/sc.html</a>，仅作长老会改革宗对照，不是欧陆改革宗的认信标准。')
+    if sers:
+        note_src('延伸证道作者 Clarence Stam（加拿大改革宗教会牧师），中文译本由 ccifellowship.org 提供。')
+        page(f'ld/{n:02d}.html',f'主日{n} {no["t"]}',body,desc=f'海德堡要理问答主日{n}：{no["t"]}——{no["k"]}')
 for ld in D['hc']: ld_page(ld)
 print('LD pages done')
 print("distill dropped sentences:",DSTAT[1],"/",DSTAT[0])

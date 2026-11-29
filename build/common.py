@@ -6,7 +6,7 @@ D=json.load(open(os.path.join(ROOT,'data.json')))
 SER=json.load(open(os.path.join(ROOT,'sermons.json')))
 from notes1 import N as _a; from notes2 import N as _b; from notes3 import N as _c
 N={**_a,**_b,**_c}
-VERSION='v11'; DATE='2026-11-14'
+VERSION='v12'; DATE='2026-11-29'
 REPO='heidelberg-catechism-52-lorddays-GROKstudy'
 CCI='https://ccifellowship.org'
 def esc(s): return html.escape(s,quote=True)
@@ -198,8 +198,9 @@ def themeify(html):
     html=html.replace(' filter="url(#gl)"','')
     return _TAG.sub(_fix_tag,html)
 def post(body):
+    from refs import link_srefs
     soup=BeautifulSoup(body,'html.parser')
-    number(soup); automark(soup)
+    number(soup); automark(soup); link_srefs(soup)
     return str(soup)
 LEGEND_ITEMS=[('<span class="mk-p">人物</span>','人物'),('<span class="mk-l">地点</span>','地点'),('<span class="mk-t">1563年</span>','年代'),('<span class="mk-k">高亮</span>','核心词句'),('<span class="mk-b">粗体金</span>','重点'),('<span class="mk-u">蓝实线</span>','定义 / 术语'),('<span class="mk-w">橙波浪</span>','难点'),('<span class="mk-d">红虚线</span>','对比 / 错误立场'),('<span class="mk-r">红字</span>','警示'),('<span class="mk-ref">罗8:28</span>','经文')]
 MKLV=[('① 核心层 · 先背这里',[('mk-k','荧光底 + 粗体','核心词句（答案主干，背诵首选）')]),
@@ -353,10 +354,40 @@ def build_toc(html_):
         return ''.join(out)
     return '<ul>'+r(root['kids'])+'</ul>'
 
+
+# Per-page source / provenance notes, flushed into a bottom section by page().
+_PAGE_SRC=[]
+def note_src(*parts):
+    """Queue HTML fragments (usually <p> or bare text) for this page's 资料来源与说明."""
+    for x in parts:
+        if not x: continue
+        _PAGE_SRC.append(x)
+
+def src_section(pre):
+    items=_PAGE_SRC[:]
+    _PAGE_SRC.clear()
+    lis=''.join(
+        x if str(x).lstrip().startswith('<li') else f'<li>{x}</li>'
+        for x in items
+    )
+    extra=f'<ul class="clean src-list">{lis}</ul>' if lis else ''
+    common=(
+        f'<div class="src-common"><p>📚 信条、信经原文一字不改地引自 '
+        f'<a href="{CCI}/books/book-of-praise" target="_blank" rel="noopener">基督教华人网络团契 ccifellowship.org《中国改革宗敬拜手册》(2015)</a>'
+        f'，版权归原出版委员会所有，此处仅作学习引用并逐条注明出处。解读、图表、圣约链、口诀与分组为本站原创学习笔记（未经神学家审阅），持守欧陆改革宗三项联合信条与三大普世信经。</p>'
+        f'<p class="small muted">详见 <a href="{pre}sources.html">资料与说明</a> · '
+        f'<a href="{pre}changelog.html">版本 {VERSION} · {DATE}</a> · '
+        f'<a href="https://github.com/07-Je-Grok-Love-Personal-20260928/{REPO}">GitHub 源码</a></p></div>'
+    )
+    inner=f'<div class="card reveal srcbox"><details class="srcdetails"><summary>📂 展开本页资料来源、版权与说明</summary>{extra}{common}</details></div>'
+    return sec('srcnotes','📚','资料来源与说明',inner)
+
+
 def page(path,title,body,desc='',head=''):
     depth=path.count('/'); pre='../'*depth
     sect=path.split('/')[0] if '/' in path else path
     def on(h): return h==path or (h=='texts/index.html' and path.startswith('texts/')) or (h=='lorddays.html' and path.startswith('ld/'))
+    body=body+src_section(pre)
     navh=''.join(f'<a href="{pre}{h}" class="{"on" if on(h) else ""}" title="{t}"><span>{i}</span><span class="lb">{t}</span></a>' for h,i,t in NAV)
     body=themeify(post(body)); tochtml=build_toc(body)
     doc=f'''<!doctype html><html lang="zh-Hans" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -368,9 +399,10 @@ def page(path,title,body,desc='',head=''):
 <div class="progress"></div><div class="backdrop"></div>
 <div class="layout"><aside class="side" id="side"><div class="scroll"><input id="tocSearch" class="tocsearch" placeholder="🔍 过滤目录…" aria-label="过滤目录"><h4>📑 本页目录</h4><div class="tocbar"><button id="tocExpand" title="全部展开">⊞ 全部展开</button><button id="tocCollapse" title="全部折叠">⊟ 全部折叠</button></div><nav id="toc" class="toc" aria-label="本页目录">{tochtml}</nav><hr style="border:none;border-top:1px solid var(--bd);margin:14px 0">{gnav(pre,path)}<hr style="border:none;border-top:1px solid var(--bd);margin:14px 0"><h4>🖍️ 标记图例</h4><div class="legend-mini">{''.join(f'<span>{a}</span>' for a,b in LEGEND_ITEMS)}</div></div><div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度" tabindex="0" title="拖动调整宽度（双击恢复默认）"></div></aside>
 <main id="main"><div class="wrap">{body}
-<footer class="foot">📚 信条、信经原文一字不改地引自 <a href="{CCI}/books/book-of-praise">基督教华人网络团契 ccifellowship.org《中国改革宗敬拜手册》(2015)</a>，版权归原出版委员会所有，此处仅作学习引用并逐条注明出处。解读部分为本站原创学习笔记（未经神学家审阅），持守欧陆改革宗三项联合信条。· <a href="{pre}sources.html">资料与说明</a> · <a href="{pre}changelog.html">版本 {VERSION} · {DATE}</a> · <a href="https://github.com/07-Je-Grok-Love-Personal-20260928/{REPO}">GitHub 源码</a></footer>
+<footer class="foot"><a href="#srcnotes">📚 资料来源与说明</a> · <a href="{pre}sources.html">资料中心</a> · <a href="{pre}changelog.html">版本 {VERSION} · {DATE}</a> · <a href="https://github.com/07-Je-Grok-Love-Personal-20260928/{REPO}">GitHub 源码</a></footer>
 </div></main></div>
 <nav class="fab navc" id="navc" aria-label="快捷导航"><div class="nv-items" id="nvItems"><button type="button" class="nb" data-nv="back" title="后退 ( [ )" aria-label="后退">←</button><button type="button" class="nb" data-nv="fwd" title="前进 ( ] )" aria-label="前进">→</button><a class="nb" href="{pre}index.html" data-nv="home" title="主页 (H)" aria-label="主页">⌂</a><button type="button" class="nb" id="topBtn" data-nv="top" title="到顶部 (G)" aria-label="到顶部">↑</button><button type="button" class="nb" data-nv="bottom" title="到底部 (Shift+G)" aria-label="到底部">↓</button><button type="button" class="nb" data-nv="help" title="快捷键 (?)" aria-label="快捷键说明">⌨</button></div><button type="button" class="nb nv-tg" id="nvTg" aria-expanded="false" aria-controls="nvItems" title="快捷导航 (N)" aria-label="快捷导航">🧭</button></nav>
+<div id="srefpop" role="dialog" aria-modal="true" aria-labelledby="sref-title" hidden></div>
 <script src="{pre}assets/js/app.js" defer data-root="{pre}"></script></body></html>'''
     fp=os.path.join(SITE,path); os.makedirs(os.path.dirname(fp),exist_ok=True)
     open(fp,'w').write(doc)
