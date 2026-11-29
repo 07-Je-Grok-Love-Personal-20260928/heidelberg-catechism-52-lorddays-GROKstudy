@@ -323,11 +323,14 @@ addEventListener('load',()=>setTimeout(schedPL,300),{once:true});
     if(cur){cur.setAttribute('aria-expanded','false'); cur=null}
     if(onScroll){removeEventListener('scroll',onScroll,true); onScroll=null}
   };
+  let ignoreScroll=0;
   const place=anchor=>{
-    if(mobile()){pop.style.left=''; pop.style.top=''; return}
+    if(mobile()){pop.style.left=''; pop.style.top=''; pop.style.bottom=''; return}
     const r=anchor.getBoundingClientRect(), w=pop.offsetWidth||360, h=pop.offsetHeight||160;
-    let l=Math.min(Math.max(12, r.left), innerWidth-w-12), t=r.bottom+8;
-    if(t+h>innerHeight-12) t=Math.max(12, r.top-h-8);
+    let l=Math.min(Math.max(12, r.left), Math.max(12, innerWidth-w-12));
+    let t=r.bottom+8;
+    if(t+h>innerHeight-12 || r.top<0 || r.bottom>innerHeight) t=r.top-h-8;
+    t=Math.min(Math.max(12, t), Math.max(12, innerHeight-h-12));
     pop.style.left=l+'px'; pop.style.top=t+'px';
   };
   const open=async el=>{
@@ -336,9 +339,16 @@ addEventListener('load',()=>setTimeout(schedPL,300),{once:true});
     cur=el; el.setAttribute('aria-expanded','true');
     const bits=parse(el.dataset.ref);
     pop.hidden=false; pop.classList.add('open');
+    {
+      const ar=el.getBoundingClientRect();
+      if(ar.bottom<48 || ar.top>innerHeight-48){
+        ignoreScroll=performance.now()+700;
+        try{el.scrollIntoView({block:'nearest',behavior:'instant'})}catch(e){}
+      }
+    }
     pop.innerHTML='<div class="sref-hd"><span id="sref-title">'+(bits.map(b=>b.label).join('；')||'经文')+'</span><span class="sref-ed">和合本修订版</span><button type="button" class="sref-x" aria-label="关闭">×</button></div><div class="sref-body"><p class="sref-load">载入中…</p></div>';
     place(el);
-    if(!mobile()){onScroll=()=>close(); addEventListener('scroll',onScroll,{passive:true,capture:true})}
+    if(!mobile()){onScroll=()=>{if(performance.now()<ignoreScroll)return; close()}; addEventListener('scroll',onScroll,{passive:true,capture:true})}
     const chunks=[];
     for(const b of bits){
       const data=await load(b.book);
@@ -346,9 +356,9 @@ addEventListener('load',()=>setTimeout(schedPL,300),{once:true});
       const nums=b.vs && b.vs.length ? b.vs : Object.keys(chap).map(Number).sort((a,c)=>a-c);
       const html=nums.map(v=>{
         const tx=chap[String(v)];
-        return tx ? '<p><sup class="sref-vn">'+v+'</sup>'+tx+'</p>' : '<p class="sref-err">'+b.book+' '+b.chap+':'+v+' 暂无经文。</p>';
+        return tx ? '<p><sup class="sref-vn">'+v+'</sup>'+tx+'</p>' : '<p class="sref-err">'+b.book+' '+b.chap+':'+v+' 在和合本修订版无独立经文（或并于邻近经节）。</p>';
       }).join('');
-      chunks.push('<h3 class="sref-ref">'+b.label+'</h3>'+html);
+      chunks.push((bits.length>1?'<h3 class="sref-ref">'+b.label+'</h3>':'')+html);
     }
     if(cur!==el) return;
     const body=pop.querySelector('.sref-body');
