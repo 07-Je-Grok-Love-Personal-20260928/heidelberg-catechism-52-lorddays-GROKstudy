@@ -38,6 +38,7 @@ v2changes=['📱 手机端圣约神学流程图改为竖排“盟约阶梯”，
 V10=[('GitHub Pages','https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/'),('Surge','https://heidelberg-catechism-52-lorddays-20261114-v10-grokstudy.surge.sh'),('Netlify','https://heidelberg-catechism-52-lorddays-20261114-v10-grokstudy.netlify.app')]
 V11=[('GitHub Pages','https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/'),('Surge','https://heidelberg-catechism-52-lorddays-20261114-v11-grokstudy.surge.sh'),('Netlify','https://heidelberg-catechism-52-lorddays-20261114-v11-grokstudy.netlify.app')]
 V12=[('GitHub Pages','https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/'),('Surge','https://heidelberg-catechism-52-lorddays-20261129-v12-grokstudy.surge.sh'),('Netlify','https://heidelberg-catechism-52-lorddays-20261129-v12-grokstudy.netlify.app')]
+V12_1=[('GitHub Pages','https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/'),('Surge','https://heidelberg-catechism-52-lorddays-20261129-v12-1-grokstudy.surge.sh'),('Netlify','https://heidelberg-catechism-52-lorddays-20261129-v12-1-grokstudy.netlify.app')]
 V9=[('GitHub Pages','https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/'),('Surge','https://heidelberg-catechism-52-lorddays-20261024-v9-grokstudy.surge.sh'),('Netlify','https://heidelberg-catechism-52-lorddays-20261024-v9-grokstudy.netlify.app')]
 V8=[('GitHub Pages（与 v10 同一地址，现显示最新版）','https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/'),('Surge','https://heidelberg-catechism-52-lorddays-20261023-v8-grokstudy.surge.sh'),('Netlify','https://heidelberg-catechism-52-lorddays-20261023-v8-grokstudy.netlify.app')]
 V7=[('GitHub Pages（与 v10 同一地址，现显示最新版）','https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/'),('Surge','https://heidelberg-catechism-52-lorddays-20261023-v7-grokstudy.surge.sh'),('Netlify','https://heidelberg-catechism-52-lorddays-20261023-v7-grokstudy.netlify.app')]
@@ -72,6 +73,13 @@ v5changes=['⏳ 历史时间线扩充到 36 个事件，分为五个时期（背
 '⚖️ 对比页新增：“三个处境 → 三份文件”问题—文件—回答流程（说明为什么是三份而不是一份）；可点击的三圆维恩图（独有重点 / 两两共同 / 共同核心）；“抗辩派五条 vs 多特 vs 海德堡 vs 比利时”对照表。',
 '🎧 连续朗读播放器：主日页与原文阅读版一键“连续朗读”，底部播放条支持 上一段 / 播放暂停 / 下一段 / 语速 / 进度，当前朗读的问答高亮并自动滚动到视野内（使用浏览器自带语音，效果取决于系统中文语音）。',
 '✅ 校验：原文逐字 0 差异；全部页面 375 / 768 / 1024 / 1440 无溢出；Playwright 测试（新增地图飞行、时期筛选、朗读播放器、缩放与罗盘测试）；v4 → v5 性能对比见 README。']
+v12_1changes=[
+'🗺️ 新增 3 组「示意图 + 实时地图」：① 三大普世信经地理（耶路撒冷、尼西亚、君士坦丁堡、迦克墩、亚历山太、罗马；6 地、3 线、3 个文化区域）；② 比利时信条之路（蒙斯、图尔奈、瓦朗谢讷、安特卫普、布鲁塞尔、韦瑟尔、埃姆登、多德雷赫特；8 地、3 线、3 区）；③ 圣约之路（吾珥、哈兰、示剑、别是巴、西奈、锡安、巴比伦、伯利恒；8 地、4 线、3 区）。历史页新增 2 个文化区域：地中海普世教会、圣约地理。地图总数由 13 增至 16。',
+'💎 新页 essence.html「本质核心」八个模块：一项认信、圣经大故事、圣约神学、救恩次序、律法三重功用、蒙恩管道、记忆骨架；含五幕讲解（类视频）、三项联合信条交叠示意图、救恩次序示意、3 张流程图。新经文出处自动接入和合本修订版浮层。首页学习路径增「本质」入口。',
+'✨ 配色：夜色与黎明的天空渐变更鲜明，云层略提高透明度；滚动时关闭顶栏与浮层的 backdrop-filter，减轻合成负担。',
+'📱 修正手机经文抽屉可能超出视口底部约 18–24px：改用 svh/dvh 限制高度，并用 visualViewport 计算底部内边距。',
+'✅ 校验：原文逐字 2,712 块 + 53 条金句 0 差异；和合本引语 0 差异；十套主题 WCAG AA（FAILS 0）。布局矩阵与流畅度见发布后补记。',
+]
 v12changes=[
 '📚 资料来源说明全部下移：逐页检查后，把凡属“出自网页 / 文档、逐字引自、本站学习笔记、图片致谢、地图数据来源、证道译本、威斯敏斯特英文出处”的说明，统一收进每页最底部、可折叠的「资料来源与说明」栏目（亦为该页目录最后一项）。75 个页面均已加上；共移入 271 条页内专属说明，并把原页脚长版权声明并入该栏。中途说明残留 0 处。',
 '📖 全站经文出处可点：如（罗9:11）、9:11-13、多处并列、以及“诗23章”等，点击弹出毛玻璃浮层，显示「和合本修订版」（FHL version=rcuv，源站标注和合本2010）；再点同一出处、点空白、按 Esc 或点关闭即收起。桌面定位在视口内，手机为底部抽屉，键盘可操作，不撑开版面。经文按书卷懒加载。扫描到 2,285 个节次键，成功对应 2,283；未对应 2 处为版本分节差异：林后13:14（修订版并入13:13）、路23:17（修订版无此独立节）。正文里已有的和合本引文仍保持 ccifellowship / 和合本原文，不做替换。',
@@ -143,7 +151,8 @@ v6changes=['⚡ 流畅度重做（针对“页面有些卡顿”）：几乎移�
 '✅ 校验：原文逐字 0 差异（2094 段 + 53 条金句）；4 个宽度无溢出；Playwright 测试；6× CPU 降速 + 手机仿真滚动帧率与 Lighthouse 的 v5 → v6 对比见 README。']
 lnk=lambda L:''.join(f'<li>{esc(t)}：<a href="{u}" target="_blank" rel="noopener">{u}</a></li>' for t,u in L)
 ch=f'''<section class="hero reveal"><span class="chip g">🆕 版本记录</span><h1>更新记录 Changelog</h1><p class="lead">当前版本：<b class="key">{VERSION}</b> · {DATE}</p></section>'''
-ch+=sec('v12','🚀',f'v12 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v12changes)}</ul><h3>🌐 v12 部署（新域名；保留 v11 / v10 站点）</h3>{hh(3,"v12-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V12)}<li>Release：<a href="{REL}v12">{REL}v12</a></li></ul></div>')
+ch+=sec('v12.1','🚀',f'v12.1 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v12_1changes)}</ul><h3>🌐 v12.1 部署（新域名；保留 v12 / v11 / v10 站点）</h3>{hh(3,"v121-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V12_1)}<li>Release：<a href="{REL}v12.1">{REL}v12.1</a></li></ul></div>')
+ch+=sec('v12','📦',f'v12 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v12changes)}</ul><h3>🌐 v12 部署（新域名；保留 v11 / v10 站点）</h3>{hh(3,"v12-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V12)}<li>Release：<a href="{REL}v12">{REL}v12</a></li></ul></div>')
 ch+=sec('v11','📦','v11 · 2026-11-14',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v11changes)}</ul><h3>🌐 v11 部署（新域名；保留 v10 / v10.1 站点）</h3>{hh(3,"v11-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V11)}<li>Release：<a href="{REL}v11">{REL}v11</a></li></ul></div>')
 ch+=sec('v10.1','📦','v10.1 · 2026-11-14',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v10_1changes)}</ul><h3>🌐 v10.1 部署（沿用 v10 域名）</h3>{hh(3,"v101-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V10)}<li>Release：<a href="{REL}v10.1">{REL}v10.1</a></li></ul></div>')
 ch+=sec('v10','📦','v10 · 2026-11-14',f'<div class="card pan why reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v10changes)}</ul><h3>🌐 v10 部署（保留；v10.1 覆盖同域名，tag v10 未移动）</h3><ul class="clean">{lnk(V10)}<li>Release：<a href="{REL}v10">{REL}v10</a></li></ul></div>')
@@ -158,5 +167,5 @@ ch+=sec('v2','📦','v2 · 2026-10-20',f'<div class="card pan why reveal"><ul cl
 ch+=sec('v1','📦','v1 · 2026-10-20',f'<div class="card pan why reveal"><ul class="clean"><li>首版：52 主日深度解析页、四部全文阅读/背诵版、圣经与圣约、历史地理（时间线、地图）、信条对比、速记中心、资料页。</li><li>全部原文由程序从 ccifellowship.org 抓取并逐字校验。</li></ul><h3>🌐 v1 部署（保留不动）</h3><ul class="clean">{lnk(V1)}<li>Release：<a href="{REL}v1">{REL}v1</a></li></ul></div>')
 ch+=sec('repo','📂','源码',f'<div class="card reveal"><p><a href="https://github.com/07-Je-Grok-Love-Personal-20260928/{REPO}">github.com/07-Je-Grok-Love-Personal-20260928/{REPO}</a></p></div>')
 page('changelog.html','更新记录',ch,'版本更新记录')
-json.dump(dict(V12=V12,changes_v12=v12changes,V11=V11,changes_v11=v11changes,V10=V10,changes_v10=v10changes,changes_v10_1=v10_1changes,V9=V9,changes_v9=v9changes,V8=V8,changes_v8=v8changes,V1=V1,V2=V2,V3=V3,V4=V4,V5=V5,V6=V6,V7=V7,changes_v7=v7changes,changes_v6=v6changes,changes=v2changes,changes_v3=v3changes,changes_v4=v4changes,changes_v5=v5changes),open(ROOT+'/build/versions.json','w'),ensure_ascii=False,indent=1)
+json.dump(dict(V12_1=V12_1,changes_v12_1=v12_1changes,V12=V12,changes_v12=v12changes,V11=V11,changes_v11=v11changes,V10=V10,changes_v10=v10changes,changes_v10_1=v10_1changes,V9=V9,changes_v9=v9changes,V8=V8,changes_v8=v8changes,V1=V1,V2=V2,V3=V3,V4=V4,V5=V5,V6=V6,V7=V7,changes_v7=v7changes,changes_v6=v6changes,changes=v2changes,changes_v3=v3changes,changes_v4=v4changes,changes_v5=v5changes),open(ROOT+'/build/versions.json','w'),ensure_ascii=False,indent=1)
 print('v3 pages done', len(idx))
