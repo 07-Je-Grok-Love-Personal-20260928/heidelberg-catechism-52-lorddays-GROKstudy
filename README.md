@@ -19,7 +19,7 @@
 - 🗺️ 把原来很长的地图总页拆成短的总览页和 7 个专题分页，每页大约 2–3 组「概念示意图 + 实时地图」：普法尔茨与海德堡、普世信经与大公会议、改教传播与两位作者、尼德兰 / 比利时信条与多特、译本之路与今日认信、圣约之路、福音地理与保罗旅程。总览页用视觉卡片网格进入各专题，本身不挂载实时地图。旧锚点 maps.html#m-creeds 等会自动跳到对应分页。导航、构建时三级目录、每页底部资料说明、sitemap、Service Worker 预缓存和交叉链接一并更新。
 - ⚡ 实时地图改为：靠近视口约 300ms 且滚动空闲后再挂载（不再等滚动结束后 1–2 秒）。各专题页把第一组实时地图放在首屏附近，宽屏仍是示意图在左、实时图在右。
 - 📊 手机流畅度（375×812、DPR 3，三次中位数，?nosw&cv0）：地图总览 59.8（v12.2 单页长地图为 56.2，目标 ≥57）；圣经地理总览 59.7；maps-creeds 59.5、maps-pfalz 59.2、maps-reformation 59.5、maps-netherland 59.3、maps-spread 59.3、geo-covenant 59.1、geo-gospel 59.5。首页 59.8、速记 59.6（与 v12.2 持平），本质核心 59.8（v12.2 为 58.8）。各专题三次中偶有一次低于 57（例如 pfalz 第三次 54.7），中位数均达标。
-- 📚 资料来源说明仍全部放在每页最底部「资料来源与说明」（亦为目录最后一项）。原文逐字 2,712 块 + 53 条金句 0 差异；RCUV 浮层 2,290 个节次键，成功 2,288（未对应 2 处仍为林后13:14、路23:17 的版本分节差异）；十套主题 WCAG AA（FAILS 0）。布局矩阵与 Lighthouse 见发布后补记。
+- 📚 资料来源说明仍全部放在每页最底部「资料来源与说明」（亦为目录最后一项）。原文逐字 2,712 块 + 53 条金句 0 差异；RCUV 浮层 2,290 个节次键，成功 2,288（未对应 2 处仍为林后13:14、路23:17 的版本分节差异）；十套主题 WCAG AA（FAILS 0）。布局矩阵（EXPAND + 点击 + 经文浮层，目录最小 / 最大宽度）：83 页 × 8 宽 × night+dawn（1,328）+ 18 个重页（含地图总览与全部专题）× 其余 8 套主题 × 8 宽（1,152）+ 目录最小 / 最大各 83 页 × 8 宽 × night（各 664），合计 3,808 次，0 溢出、0 非设计重叠（用时 819 秒；intended 浮动层 2,239 次；浮层成功打开 2,220 / 3,808）。Lighthouse 性能（本机 8780，1 次）：index 98、memory 97、essence 95（与 v12.2 持平）；地图总览 94（v12.2 单页为 81）、圣经地理总览 99；专题页因约 300ms 即挂载实时地图，分数为 maps-creeds 71、maps-pfalz 79、maps-reformation 86、maps-netherland 71、maps-spread 87、geo-covenant 46（LCP 偏长）、geo-gospel 74，未到 90。
 - 🌐 发布到新的 v12.3 域名：Surge heidelberg-catechism-52-lorddays-20261205-v12-3-grokstudy.surge.sh；新建同名 Netlify 站点；GitHub Pages 更新为 v12.3。v12.2 / v12.1 / v12 / v11 / v10 的 Surge 与 Netlify 保留；既有 tag 不移动。
 
 ## 🆕 更新说明（v12.2 · 2026-12-05）
@@ -440,7 +440,7 @@ python3 build/v9_test.py URL OUTDIR     # v9 主题 / 标记 / 滚动测试
 python3 build/v10_test.py URL OUTDIR    # v10 底图选择器 / 新地图（若有）
 python3 build/cpuf.py "URL_A|URL_B" desktop2x pages 1   # 不受抢占影响的帧率估算
 surge site heidelberg-catechism-52-lorddays-20261205-v12-3-grokstudy.surge.sh
-netlify deploy --prod --dir site --site <v12.3-site-id>
+netlify deploy --prod --dir site --site e6ee81c9-6a24-46fc-91d7-7eb65b2bccb0
 ```
 
 ## 🗂️ 版本历史

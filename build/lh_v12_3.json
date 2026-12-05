@@ -1,0 +1,98 @@
+{
+ "maps.html": {
+  "score": 94,
+  "fcp": 2409,
+  "lcp": 2496,
+  "tbt": 0,
+  "cls": 0,
+  "si": 2892
+ },
+ "maps-creeds.html": {
+  "score": 71,
+  "fcp": 1400,
+  "lcp": 2180,
+  "tbt": 1738,
+  "cls": 0.007,
+  "si": 1973
+ },
+ "maps-pfalz.html": {
+  "score": 79,
+  "fcp": 2093,
+  "lcp": 2254,
+  "tbt": 720,
+  "cls": 0.007,
+  "si": 2093
+ },
+ "maps-reformation.html": {
+  "score": 86,
+  "fcp": 1952,
+  "lcp": 2104,
+  "tbt": 453,
+  "cls": 0.007,
+  "si": 1952
+ },
+ "maps-netherland.html": {
+  "score": 71,
+  "fcp": 2277,
+  "lcp": 2404,
+  "tbt": 1261,
+  "cls": 0,
+  "si": 2277
+ },
+ "maps-spread.html": {
+  "score": 87,
+  "fcp": 2096,
+  "lcp": 2104,
+  "tbt": 394,
+  "cls": 0.007,
+  "si": 2096
+ },
+ "geo-bible.html": {
+  "score": 99,
+  "fcp": 1640,
+  "lcp": 1753,
+  "tbt": 13,
+  "cls": 0,
+  "si": 1640
+ },
+ "geo-covenant.html": {
+  "score": 46,
+  "fcp": 2259,
+  "lcp": 8641,
+  "tbt": 1364,
+  "cls": 0.007,
+  "si": 3814
+ },
+ "geo-gospel.html": {
+  "score": 74,
+  "fcp": 1943,
+  "lcp": 2104,
+  "tbt": 1185,
+  "cls": 0,
+  "si": 1943
+ },
+ "index.html": {
+  "score": 98,
+  "fcp": 1917,
+  "lcp": 1944,
+  "tbt": 0,
+  "cls": 0,
+  "si": 1917
+ },
+ "memory.html": {
+  "score": 97,
+  "fcp": 2156,
+  "lcp": 2198,
+  "tbt": 2,
+  "cls": 0,
+  "si": 2156
+ },
+ "essence.html": {
+  "score": 95,
+  "fcp": 2420,
+  "lcp": 2420,
+  "tbt": 0,
+  "cls": 0,
+  "si": 2420
+ }
+}
