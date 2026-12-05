@@ -1,0 +1,29 @@
+{
+  "total": 3136,
+  "real": 0,
+  "intended": 1778,
+  "parts": {
+    "default": 1216,
+    "heavy": 704,
+    "tocmin": 608,
+    "tocmax": 608
+  },
+  "pop": {
+    "tries": 3136,
+    "opened": 2211,
+    "none": 925
+  },
+  "sec": 701.9,
+  "findings": [],
+  "base": "http://127.0.0.1:8780/",
+  "widths": [
+    360,
+    375,
+    414,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ]
+}
