@@ -110,10 +110,10 @@ def acts_matrix():
     return f'<div class="tbl actm reveal"><table><thead>{head}</thead><tbody>{rows}</tbody></table></div><p class="small muted">每个主日按其主要重心归入一幕（学习分类，并非唯一的划分）：例如主日19（再来审判）与主日22（复活永生）指向“完成”，主日9–10（创造与护理）属于“创造”，第三部感恩（32–52）是蒙恩者的“回应”。点击芯片即进入该主日；同样的映射也出现在每个主日页的“六级缩放”中。</p>'
 bib+=sec('acts','🧩','52 主日 × 圣经大戏：教义主题矩阵',acts_matrix())
 bib+=sec('covenant','🤝','二、圣约神学（Covenant Theology）','<div class="cov-desktop">'+cov+'</div>'+LAD+f'''<div class="grid g2" style="margin-top:16px">
-<div class="card pan cov reveal"><h3>📌 海德堡要理问答本身的“盟约”语言</h3><ul class="clean"><li>第74问：婴孩“与父母同属于神的圣约和教会”——“割礼已被洗礼所取代”。</li><li>第82问：不信者领圣餐是“亵渎神的圣约”。</li><li>第103问：安息日聚会“与会众一同求告与我们立约的神”。</li><li>主日1 的“属于”（belonging）本身就是盟约关系的语言。</li></ul><p class="small muted">（引语出自本站所引 ccifellowship.org 原文。）</p></div>
+<div class="card pan cov reveal"><h3>📌 海德堡要理问答本身的“盟约”语言</h3><ul class="clean"><li>第74问：婴孩“与父母同属于神的圣约和教会”——“割礼已被洗礼所取代”。</li><li>第82问：不信者领圣餐是“亵渎神的圣约”。</li><li>第103问：安息日聚会“与会众一同求告与我们立约的神”。</li><li>主日1 的“属于”（belonging）本身就是盟约关系的语言。</li></ul></div>
 <div class="card pan why reveal"><h3>🧑‍🏫 历史：乌尔西努与俄利维亚努是盟约神学的先驱</h3><p>乌尔西努在为海德堡做准备的《大要理问答》（Catechesis maior，1562）中已用“自然之约/创造之约”与“恩典之约”的框架；俄利维亚努后来著《论神与选民之间恩典之约的本质》（De substantia foederis gratuiti, 1585）。因此，海德堡虽然没有系统展开盟约教义，却是在盟约神学的土壤中写成的。</p></div>
 <div class="card pan hard reveal"><h3>⚠️ 欧陆改革宗内部的细微差异（难点）</h3><p>威斯敏斯特信仰告白第7章明言“行为之约”（WSC第12问称“生命之约”）。欧陆改革宗各宗派在用语上有差别：一些加拿大改革宗（CanRC）神学家偏好“创造之约/恩宠之约”的说法；美国更正改革宗（PRCA）强调盟约是神与选民之间的“团契关系”，不以“条件”视之；URCNA 等则多接受“行为之约—恩典之约”的传统表述。三者都承认：亚当是全人类的元首、救恩唯独出于恩典、基督是恩典之约唯一的中保。</p></div>
-<div class="card reveal"><h3>🏴 威斯敏斯特对照（英文原文，opc.org）</h3><blockquote lang="en" class="small" style="border-left:3px solid var(--gold);padding-left:10px">{esc(WSC_EN[12])}</blockquote><blockquote lang="en" class="small" style="border-left:3px solid var(--gold);padding-left:10px">{esc(WSC_EN[20])}</blockquote><p class="small muted">来源：<a href="https://opc.org/sc.html" target="_blank" rel="noopener">The Orthodox Presbyterian Church · Shorter Catechism</a></p></div></div>''')
+<div class="card reveal"><h3>🏴 威斯敏斯特对照（英文原文，opc.org）</h3><blockquote lang="en" class="small" style="border-left:3px solid var(--gold);padding-left:10px">{esc(WSC_EN[12])}</blockquote><blockquote lang="en" class="small" style="border-left:3px solid var(--gold);padding-left:10px">{esc(WSC_EN[20])}</blockquote></div></div>''')
 angles=[('🏛️','历史视角','1563 年普法尔茨的政治与信仰处境：在路德宗、罗马教与改革宗之间寻求圣经的合一。','history.html'),
 ('🧱','系统神学视角','神论、人论、基督论、救恩论、教会论、圣礼论、末世论、伦理学——全部在 129 问中出现。','compare.html#matrix'),
 ('📖','圣经神学视角','从乐园到新天新地的救赎历史线（第19问）。','#story'),
@@ -141,6 +141,8 @@ bib+=sec('chainstat','🧬','圣约链统计：52 个“应许 → 成全 → �
 <div class="grid g2"><div class="card reveal"><h3>📜 旧约应许：前 10 卷</h3>{_bars(_ot,'var(--intro)')}</div><div class="card reveal"><h3>✝️ 基督成全：前 10 卷</h3>{_bars(_nt,'var(--misery)')}</div></div>
 <div class="card reveal" style="margin-top:14px"><h3>⚖️ 全部引用：旧约 {_otn} 次 · 新约 {_ntn} 次</h3><div class="ostrip" role="img" aria-label="旧约 {_otn} 新约 {_ntn}"><span style="flex:{_otn};background:var(--intro)">旧约 {_otn}</span><span style="flex:{_ntn};background:var(--grat)">新约 {_ntn}</span></div></div>''')
 note_src('本页书卷缩写依和合本。经文引用次数统计为本站学习笔记的引用，并非要理问答原文的经文脚注。')
+note_src('本页「海德堡要理问答本身的“盟约”语言」所列第74、82、103问引语，一字不改出自本站所引 ccifellowship.org《中国改革宗敬拜手册》原文。')
+note_src('本页威斯敏斯特小要理问答第12、20问英文原文引自 <a href="https://opc.org/sc.html" target="_blank" rel="noopener">The Orthodox Presbyterian Church · Shorter Catechism</a>。')
 page('bible.html','圣经神学与圣约神学',bib,'从整本圣经与圣约神学看海德堡要理问答')
 # ---------------- LORDDAYS
 lds=f'''<section class="hero reveal"><span class="chip">📅 52 主日 · 129 问</span><h1>52 主日总览</h1><p class="lead">已学完 <b id="progressCount" class="key">0</b> / 52</p><div style="height:10px;border-radius:10px;background:var(--card2);overflow:hidden"><div id="progressBar" style="height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--intro),var(--deliv),var(--grat));transition:transform 1s"></div></div>

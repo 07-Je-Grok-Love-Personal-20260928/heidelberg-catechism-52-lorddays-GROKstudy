@@ -184,6 +184,11 @@ def build():
 
     body+=sec('memo','🧠','八、带走的记忆骨架',
         '''<div class="card reveal"><p class="mn">一项认信（3FU + 三大信经）· 一条圣约（一约多施行）· 一种救恩（圣灵施行基督）· 两条管道（圣道与圣礼）· 三重律法（镜子、约束、准则）</p>
+<ol class="core ess-check" style="margin-top:14px">
+<li>我是否属于我的信实救主耶稣基督？（主日1 · 第1问）</li>
+<li>这安慰是否来自圣灵藉圣道与圣礼把基督施行给我？（主日25 · 第65问）</li>
+<li>我是否把感恩的好行为当成了赚取或保持救恩的根？（主日32 · 第86问）——要理问答说：好行为是果子，不是根。</li>
+</ol>
 <div class="grid g3" style="margin-top:12px">
 <a class="card lift" href="texts/index.html"><h3>📜 回原文</h3><p class="muted">一字不差的三项联合信条与三大信经</p></a>
 <a class="card lift" href="compare.html"><h3>⚖️ 去对照</h3><p class="muted">三份文件如何咬合，而非互相替代</p></a>

@@ -1,7 +1,9 @@
 /* v8 · map.js — self-hosted MapLibre GL live maps with a no-blank fallback chain.
    Layers (bottom→top): ① site-hosted Natural Earth vector base (always present, works offline / anywhere the site loads)
    ② online raster: Esri → CARTO → OSM (first reachable wins; auto-switch on tile errors) ③ regions / routes / HTML markers.
-   No WebGL or engine failure → the build-time SVG illustration stays visible. At most 3 live maps exist at once. */
+   No WebGL or engine failure → the build-time SVG illustration stays visible.
+   v12.2: at most 2 live WebGL maps; offscreen maps are unmounted (SVG fallback stays);
+   the MapLibre render loop is paused for the whole scroll gesture. */
 (()=>{
 const S=document.currentScript,ROOT=(S&&S.dataset.root)||'',Q=location.search,D=document,R=D.documentElement;
 const boxes=[...D.querySelectorAll('.lmap[data-map]')];if(!boxes.length)return;
@@ -85,7 +87,7 @@ function build(box){
   if(!live.has(box))return;
   const[x0,y0,x1,y1]=def.bbox;
   const m=new gl.Map({container:inner,style:{version:8,sources:{base:{type:'geojson',data:base,attribution:NE}},layers:baseLayers()},
-   bounds:[[x0,y0],[x1,y1]],fitBoundsOptions:{padding:18},attributionControl:{compact:true},cooperativeGestures:true,dragRotate:false,pitchWithRotate:false,maxZoom:15,minZoom:1,renderWorldCopies:false,fadeDuration:0,
+   bounds:[[x0,y0],[x1,y1]],fitBoundsOptions:{padding:18},attributionControl:{compact:true},cooperativeGestures:true,dragRotate:false,pitchWithRotate:false,maxZoom:15,minZoom:1,renderWorldCopies:false,fadeDuration:0,trackResize:false,
    locale:{'CooperativeGesturesHandler.WindowsHelpText':'按住 Ctrl 并滚动滚轮以缩放地图','CooperativeGesturesHandler.MacHelpText':'按住 ⌘ 并滚动以缩放地图','CooperativeGesturesHandler.MobileHelpText':'请用双指移动地图','NavigationControl.ZoomIn':'放大','NavigationControl.ZoomOut':'缩小','AttributionControl.ToggleAttribution':'地图来源'}});
   st.m=m;st.base=base;m.touchZoomRotate.disableRotation();m.addControl(new gl.NavigationControl({showCompass:false}),'top-right');m.addControl(new gl.ScaleControl({unit:'metric'}),'bottom-left');
   m.on('error',e=>{if(e&&e.sourceId==='ras'){st.errs++;if(st.errs>=8&&st.oks<2)rasFail(st)}});
@@ -153,17 +155,19 @@ async function setMode(st,mode){st.mode=mode;syncBar(st);if(!st.m)return;
  status(st.box,'🎨 站内底图已就绪 · 正在连接在线底图…','local');const p=await pickProv();if(!(st.mode==='auto'||st.mode===mode)||!st.m)return;
  if(p){applyBasemap(st,p);status(st.box,'🗺️ 在线底图：'+p.name+'（失败时自动回退）','raster:'+p.id)}else{toNE(st,()=>{setRas(st,null);status(st.box,'🎨 在线底图不可达 → 站内主题底图（Natural Earth，离线可用）','local')})}}
 function applyAll(mode){setPref(mode);live.forEach(st=>setMode(st,mode));D.querySelectorAll('.lmbar').forEach(b=>{const box=b.previousElementSibling;if(!live.has(box)){b.dataset.mode=mode}})}
-function drop(box){const st=live.get(box);if(!st)return;try{st.m&&st.m.remove()}catch(e){}live.delete(box);$('.lm-in',box).innerHTML='';box.classList.remove('ok','fail');status(box,'🗺️ 已暂停以节省内存，滚动回来即重新加载','idle')}
-/* --- lazy create, keep ≤3 alive (least-recently-visible dropped) --- */
-/* v8 perf: never construct a WebGL map while the page is scrolling — wait until scrolling settles (450 ms), then build one map per idle slot */
-let lastSc=0,tq=0;addEventListener('scroll',()=>{lastSc=performance.now()},{passive:true});
+function drop(box){const st=live.get(box);if(!st)return;try{st.m&&st.m.remove()}catch(e){}live.delete(box);const inn=$('.lm-in',box);if(inn)inn.innerHTML='';box.classList.remove('ok','fail');status(box,'🗺️ 已暂停以节省内存，滚动回来即重新加载','idle')}
+/* v12.2: ≤2 live WebGL maps; unmount as soon as a map leaves view; pause the render loop for the whole scroll. */
+const MAX_LIVE=2;
+let lastSc=0,tq=0,scrolling=false,reapT=0;
 const ric=window.requestIdleCallback||(f=>setTimeout(f,60));
-function queue(){if(tq)return;tq=setTimeout(pump,120)}
-function pump(){tq=0;const wait=450-(performance.now()-lastSc);if(wait>0){tq=setTimeout(pump,wait+20);return}
- const b=useOrder.slice().reverse().find(x=>vis.has(x)&&!live.has(x));if(!b)return;ric(()=>{if(performance.now()-lastSc<400){queue();return}if(vis.has(b)&&!live.has(b))build(b);queue()},{timeout:1200})}
+function pauseAll(){live.forEach(st=>{if(st.m&&!st.paused){try{st.m.stop()}catch(e){}st.paused=1}})}
+function resumeVisible(){live.forEach((st,box)=>{if(!vis.has(box)||!st.m||!st.paused)return;try{st.m.start();st.m.resize()}catch(e){}st.paused=0})}
+function reap(){[...live.keys()].filter(b=>!vis.has(b)).forEach(drop);while(live.size>MAX_LIVE){const old=useOrder.find(b=>live.has(b)&&!vis.has(b))||useOrder.find(b=>live.has(b));if(!old)break;drop(old)}}
+addEventListener('scroll',()=>{lastSc=performance.now();if(!scrolling){scrolling=true;pauseAll()}clearTimeout(reapT);reapT=setTimeout(()=>{scrolling=false;reap();resumeVisible();queue()},180)},{passive:true});
+function queue(){if(tq)return;tq=setTimeout(pump,80)}
+function pump(){tq=0;if(scrolling||performance.now()-lastSc<400){tq=setTimeout(pump,140);return}reap();if(live.size>=MAX_LIVE)return;const b=useOrder.slice().reverse().find(x=>vis.has(x)&&!live.has(x));if(!b)return;ric(()=>{if(scrolling||performance.now()-lastSc<400){queue();return}if(vis.has(b)&&!live.has(b)&&live.size<MAX_LIVE)build(b);if(live.size<MAX_LIVE&&[...vis].some(x=>!live.has(x)))queue()},{timeout:800})}
 const vis=new Set();
-const io=new IntersectionObserver(es=>{es.forEach(e=>{const b=e.target;if(e.isIntersecting){vis.add(b);useOrder=useOrder.filter(x=>x!==b);useOrder.push(b);if(!live.has(b))queue(b)}else vis.delete(b)});
- while(live.size>3){const old=useOrder.find(b=>live.has(b)&&!vis.has(b));if(!old)break;useOrder=useOrder.filter(x=>x!==old);drop(old)}},{rootMargin:'250px 0px'});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{const b=e.target;if(e.isIntersecting){vis.add(b);useOrder=useOrder.filter(x=>x!==b);useOrder.push(b);if(!live.has(b))queue();else resumeVisible()}else{vis.delete(b);if(!scrolling){clearTimeout(b._hcDrop);b._hcDrop=setTimeout(()=>{if(!vis.has(b)&&live.has(b))drop(b)},200)}}});if(!scrolling)reap()},{rootMargin:'80px 0px'});
 boxes.forEach(b=>io.observe(b));
 const stOf=id=>[...live.values()].find(s=>s.id===id);
 /* --- controls & cross-talk with the concept map --- */
