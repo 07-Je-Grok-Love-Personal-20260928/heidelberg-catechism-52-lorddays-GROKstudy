@@ -93,7 +93,7 @@ def build():
     hero='''<section class="hero reveal"><div class="tags"><span class="chip i">💎 本质核心</span><span class="chip d">欧陆改革宗 · 三项联合信条</span><span class="chip g">圣经神学 · 圣约神学</span></div>
 <h1>一项认信 · 一条圣约 · 一种救恩</h1>
 <p class="lead">不增加枝节，只把要理问答已经说清的事说透：教会公开认什么，圣经的故事怎样走完，圣灵怎样把基督施行在人身上。</p>
-<div class="btns" style="margin-top:16px"><a class="btn pri" href="#film">🎬 五幕记住安慰</a><a class="btn" href="maps.html#m-creeds">⛪ 信经地理</a><a class="btn" href="geo-bible.html#m-cov">📜 圣约之路</a><a class="btn" href="maps.html#m-belgic">🛡️ 比利时信条之路</a></div></section>'''
+<div class="btns" style="margin-top:16px"><a class="btn pri" href="#film">🎬 五幕记住安慰</a><a class="btn" href="maps-creeds.html#m-creeds">⛪ 信经地理</a><a class="btn" href="geo-covenant.html#m-cov">📜 圣约之路</a><a class="btn" href="maps-netherland.html#m-belgic">🛡️ 比利时信条之路</a></div></section>'''
 
     body=hero
     body+=sec('film','🎬','一、三十秒记住：唯一的安慰（五幕讲解）',
@@ -106,11 +106,11 @@ def build():
         +'<div class="grid g2"><div class="card reveal mm">'+svg_3fu()+'<p class="small muted" style="margin:8px 0 0">三圈交叠处才是「我们认」：不是三套彼此竞争的信仰。</p></div>'
         +'<div class="card reveal">'+hh(3,'one-div','🗂️','各自的职分')
         +'''<ul class="clean">
-<li>🛡️ <b>比利时信条</b>：教会向世界公开「我们信」——条款式告白，写于逼迫之下，见 <a href="maps.html#m-belgic">比利时信条之路</a>。</li>
+<li>🛡️ <b>比利时信条</b>：教会向世界公开「我们信」——条款式告白，写于逼迫之下，见 <a href="maps-netherland.html#m-belgic">比利时信条之路</a>。</li>
 <li>📖 <b>海德堡要理问答</b>：教会向会友教导并安慰——52 主日问答，使人能背、能讲、能活。</li>
 <li>🌷 <b>多特信经</b>：教会在争议中保卫恩典——针对阿民念派五项抗辩，守住拣选、代赎、恩典与坚忍。</li>
 </ul>
-<p>三大普世信经（使徒、尼西亚、亚他那修）是这三项的大公根基。主日 7–8 直接以使徒信经为真信心的内容；三一与「真神真人」与尼西亚、亚他那修所守的是同一信仰。地理见 <a href="maps.html#m-creeds">普世信经地理</a>。</p>
+<p>三大普世信经（使徒、尼西亚、亚他那修）是这三项的大公根基。主日 7–8 直接以使徒信经为真信心的内容；三一与「真神真人」与尼西亚、亚他那修所守的是同一信仰。地理见 <a href="maps-creeds.html#m-creeds">普世信经地理</a>。</p>
 <p class="small muted">长老会传统以威斯敏斯特准则为认信文本，与三项联合信条同源、文件不同。对照有益，替代无益。</p></div></div>'''
         +hh(3,'one-view','🔭','三个角度看同一项认信')
         +'''<div class="grid g3">
@@ -127,7 +127,7 @@ def build():
 <li><b>成全</b>：耶稣基督，真神真人，一次献上自己。（加4:4-5）（来9:26）主日 5–19。</li>
 <li><b>施行与完成</b>：圣灵用福音招聚教会，直到身体复活与新天新地。（徒2:39）（罗8:23）（启21:3）主日 20–22、52。</li>
 </ol><p>要理问答的「罪—恩—谢」不是另一套故事，而是把这条故事线变成一个人或生或死的问题：我在何处、靠谁、怎样活。</p>
-<p>把地点钉在地上，见 <a href="geo-bible.html#m-cov">圣约之路</a>：吾珥、西奈、锡安、巴比伦、伯利恒。</p></div>''')
+<p>把地点钉在地上，见 <a href="geo-covenant.html#m-cov">圣约之路</a>：吾珥、西奈、锡安、巴比伦、伯利恒。</p></div>''')
 
     body+=sec('covt','📜','四、圣约神学：一约，多施行，一位中保',
         hh(2,'cov-flow','🔗','欧陆改革宗的核心结构')

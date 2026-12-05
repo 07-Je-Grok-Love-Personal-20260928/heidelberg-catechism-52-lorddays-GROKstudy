@@ -26,7 +26,7 @@ for d,_,fs in os.walk(SITE):
             pages.append(rel)
         if rel!='sw.js': h.update(rel.encode()); h.update(open(p,'rb').read())
 ver=f'hc-{VERSION}-'+h.hexdigest()[:10]
-core=['./','index.html','lorddays.html','texts/hc.html','texts/index.html','memory.html','assets/js/app.js']
+core=['./','index.html','lorddays.html','texts/hc.html','texts/index.html','memory.html','maps.html','assets/js/app.js']
 sw=f'''/* v8 service worker — instant repeat loads + offline reading. Cache: {ver} */
 const V="{ver}",CORE={json.dumps(core)};
 self.addEventListener("install",e=>{{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))}});
@@ -43,6 +43,12 @@ self.addEventListener("fetch",e=>{{const r=e.request;if(r.method!=="GET")return;
   try{{return await net}}catch(err){{if(r.mode==="navigate"){{const o=await c.match("index.html");if(o)return o}}throw err}}}}))}});
 '''
 open(os.path.join(SITE,'sw.js'),'w').write(sw)
+base="https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/"
+xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+xml+=[f"<url><loc>{base}{rel}</loc></url>" for rel in pages]
+xml.append("</urlset>")
+open(os.path.join(SITE,"sitemap.xml"),"w").write("\n".join(xml)+"\n")
+open(os.path.join(SITE,"robots.txt"),"w").write("User-agent: *\nAllow: /\nSitemap: "+base+"sitemap.xml\n")
 import fetch_rcuv
 fetch_rcuv.main()
 print('inlined css into',n,'pages ·',len(css),'bytes · sw',ver)

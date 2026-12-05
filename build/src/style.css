@@ -919,3 +919,16 @@ html.scr.glass .topbar,html.scr #srefpop,html.scr .toast{backdrop-filter:none!im
 
 /* v12.2: reserved-size placeholder while a concept-map SVG is unmounted */
 .cmap-ph{width:100%;display:block;border-radius:14px;background:var(--sea2,color-mix(in srgb,var(--deliv) 18%,var(--card)))}
+
+/* v12.3: maps hub theme cards */
+.mhgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:12px 0 8px}
+.mhcard{display:flex;flex-direction:column;gap:8px;padding:12px 12px 16px;border-top:4px solid var(--c,var(--gold));text-decoration:none;color:var(--fg);overflow:hidden;min-width:0}
+.mhcard .mhthumb{border-radius:12px;overflow:hidden;background:var(--sea2,var(--card2));aspect-ratio:16/10;contain:layout paint}
+.mhcard .mhthumb svg{width:100%;height:100%;display:block}
+.mhcard b{font-size:1.12em;font-family:var(--serif);line-height:1.35}
+.mhcard .ai{font-size:26px;line-height:1}
+.mhcard .chip{align-self:flex-start;margin-top:2px}
+.mhsub{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.mhsub .chip.on{background:var(--deliv);color:var(--ink);border-color:transparent;font-weight:800}
+.hero-map.short{padding-bottom:8px}
+.hero-map.short .lead{margin-bottom:4px}

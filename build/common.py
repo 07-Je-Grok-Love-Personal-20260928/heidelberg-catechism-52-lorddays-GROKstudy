@@ -6,7 +6,7 @@ D=json.load(open(os.path.join(ROOT,'data.json')))
 SER=json.load(open(os.path.join(ROOT,'sermons.json')))
 from notes1 import N as _a; from notes2 import N as _b; from notes3 import N as _c
 N={**_a,**_b,**_c}
-VERSION='v12.2'; DATE='2026-12-05'
+VERSION='v12.3'; DATE='2026-12-05'
 REPO='heidelberg-catechism-52-lorddays-GROKstudy'
 CCI='https://ccifellowship.org'
 def esc(s): return html.escape(s,quote=True)
@@ -52,7 +52,7 @@ LOGO='<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGrad
 from notes5 import KQ,T
 from bs4 import BeautifulSoup, NavigableString
 NAV=[('index.html','🏠','首页'),('bible.html','📖','圣经与圣约'),('history.html','🏰','历史'),('maps.html','🗺️','地图'),('lorddays.html','📅','52主日'),('texts/index.html','📜','原文'),('compare.html','⚖️','对比'),('memory.html','🧠','速记'),('search.html','🔎','搜索')]
-GNAV=[('index.html','🏠 首页'),('bible.html','📖 圣经与圣约'),('essence.html','　💎 本质核心'),('history.html','🏰 历史地理'),('maps.html','🗺️ 历史地图集'),('geo-bible.html','　🏜️ 圣经地理'),('lorddays.html','📅 52主日总览'),('texts/index.html','📜 原文中心'),('texts/hc.html','　📜 海德堡要理问答'),('texts/bc.html','　🛡️ 比利时信条'),('texts/cd.html','　🌷 多特信经'),('texts/creeds.html','　⛪ 三大普世信经'),('compare.html','⚖️ 三项信条对比'),('memory.html','🧠 速记中心'),('marks.html','🖍️ 笔记标记系统'),('search.html','🔎 全文搜索'),('sources.html','🔗 资料与说明'),('changelog.html','🆕 版本更新')]
+GNAV=[('index.html','🏠 首页'),('bible.html','📖 圣经与圣约'),('essence.html','　💎 本质核心'),('history.html','🏰 历史地理'),('maps.html','🗺️ 历史地图集'),('maps-creeds.html','　⛪ 普世信经地理'),('maps-pfalz.html','　🏰 普法尔茨与海德堡'),('maps-reformation.html','　🔥 改教与作者'),('maps-netherland.html','　🌷 尼德兰与多特'),('maps-spread.html','　🌐 译本与今日'),('geo-bible.html','　🏜️ 圣经地理'),('geo-covenant.html','　　📜 圣约之路'),('geo-gospel.html','　　✝️ 福音与使徒'),('lorddays.html','📅 52主日总览'),('texts/index.html','📜 原文中心'),('texts/hc.html','　📜 海德堡要理问答'),('texts/bc.html','　🛡️ 比利时信条'),('texts/cd.html','　🌷 多特信经'),('texts/creeds.html','　⛪ 三大普世信经'),('compare.html','⚖️ 三项信条对比'),('memory.html','🧠 速记中心'),('marks.html','🖍️ 笔记标记系统'),('search.html','🔎 全文搜索'),('sources.html','🔗 资料与说明'),('changelog.html','🆕 版本更新')]
 
 # ---------- v4: ONE canonical title + icon table for all 52 Lord's Days ----------
 LDI={1:'✝️',2:'🪞',3:'🍎',4:'⚖️',5:'🤝',6:'👑',7:'🔑',8:'🔺',9:'🌍',10:'🛡️',11:'🌟',12:'🫒',13:'👶',14:'🌱',15:'🩸',16:'⚰️',17:'🌅',18:'☁️',19:'🏛️',20:'🕊️',21:'⛪',22:'🌄',23:'📜',24:'🎁',25:'📖',26:'💧',27:'👪',28:'🍞',29:'🍷',30:'🚫',31:'🗝️',32:'🌿',33:'🔄',34:'🪨',35:'🗿',36:'🗣️',37:'🤚',38:'🕯️',39:'👨‍👩‍👧',40:'❤️‍🩹',41:'💍',42:'💰',43:'🗨️',44:'💭',45:'🙏',46:'👨‍👧',47:'✨',48:'🏰',49:'🧭',50:'🌾',51:'🤲',52:'⚔️'}
@@ -386,7 +386,7 @@ def src_section(pre):
 def page(path,title,body,desc='',head=''):
     depth=path.count('/'); pre='../'*depth
     sect=path.split('/')[0] if '/' in path else path
-    def on(h): return h==path or (h=='texts/index.html' and path.startswith('texts/')) or (h=='lorddays.html' and path.startswith('ld/'))
+    def on(h): return h==path or (h=='texts/index.html' and path.startswith('texts/')) or (h=='lorddays.html' and path.startswith('ld/')) or (h=='maps.html' and (path.startswith('maps') or path.startswith('geo-')))
     body=body+src_section(pre)
     navh=''.join(f'<a href="{pre}{h}" class="{"on" if on(h) else ""}" title="{t}"><span>{i}</span><span class="lb">{t}</span></a>' for h,i,t in NAV)
     body=themeify(post(body)); tochtml=build_toc(body)
