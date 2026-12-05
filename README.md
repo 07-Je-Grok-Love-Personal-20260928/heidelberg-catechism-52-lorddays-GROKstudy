@@ -1,18 +1,27 @@
-# heidelberg-catechism-52-lorddays-20261129-v12.1-GROKstudy
+# heidelberg-catechism-52-lorddays-20261205-v12.2-GROKstudy
 
 > 《海德堡要理问答》52 主日全景深度解析：简体中文深度学习网站，共 129 问，持守欧陆改革宗立场（三项联合信条 + 三大普世信经）。
 
-## 🌐 当前在线访问（v12.1）
+## 🌐 当前在线访问（v12.2）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/ |
-| Surge | https://heidelberg-catechism-52-lorddays-20261129-v12-1-grokstudy.surge.sh |
-| Netlify | https://heidelberg-catechism-52-lorddays-20261129-v12-1-grokstudy.netlify.app |
+| Surge | https://heidelberg-catechism-52-lorddays-20261205-v12-2-grokstudy.surge.sh |
+| Netlify | https://heidelberg-catechism-52-lorddays-20261205-v12-2-grokstudy.netlify.app |
 
 📦 源码仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy
-🏷️ Release：[v12.1](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v12.1) · [v12](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v12) · [v11](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v11) · [v10.1](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v10.1) · [v10](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v10) · [v9](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v9) · [v8](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v8) · [v7](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v7) · [v6](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v6) · [v5](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v5) · [v4](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v4) · [v3](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v3) · [v2](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v2) · [v1](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v1)
+🏷️ Release：[v12.2](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v12.2) · [v12.1](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v12.1) · [v12](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v12) · [v11](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v11) · [v10.1](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v10.1) · [v10](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v10) · [v9](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v9) · [v8](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v8) · [v7](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v7) · [v6](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v6) · [v5](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v5) · [v4](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v4) · [v3](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v3) · [v2](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v2) · [v1](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v1)
 📝 更新记录页：`changelog.html`（站内顶栏版本徽章）
+
+## 🆕 更新说明（v12.2 · 2026-12-05）
+
+- 🗺️ 地图页流畅度：实时地图进入视口附近才挂载（IntersectionObserver，约 80px 边距），同时在场的 WebGL 上下文最多 2 个；滚出视口即卸载并留下构建时 SVG 示意图；滚动一开始就暂停并卸掉所有实时地图的渲染循环。概念示意图离屏时换成等高占位，滚动结束后再挂回，动画只在可见时播放。
+- 📊 手机流畅度（375×812、DPR 3，三次中位数，?nosw&cv0）：地图页由 v12.1 的 47.8 fps 升至 56.2 fps（三次 56.0 / 56.2 / 56.6）。目标是 ≥57，仍差 0.8；余下开销来自地图页本身很长（约 11 组图、约 40,000px、约 5,000 个 DOM 节点）。首页 59.8（与 v12.1 持平），速记 59.6（v12.1 为 59.3），本质核心 58.8（v12.1 为 59.8；三次中有一次 53.3，当时箱负载升高）。
+- 📚 再次检查全部 76 页（含 essence.html 与新增地图节）：把仍留在正文里的出处说明移入底部「资料来源与说明」。页内专属说明 275 条，另加 76 条公共版权声明；中途残留 0 处。涉及圣经与圣约页的 ccifellowship / OPC 出处、对比页比利时信条第9条出处，以及多特信经「结论」未收录说明。
+- ✨ 轻度增补：本质核心页增加「三问核验」记忆清单（主日1 / 第65问 / 第86问）；资料栏与版本徽标略作视觉整理。仍只谈欧陆改革宗本质，不改原文。
+- ✅ 校验：原文逐字 2,712 块 + 53 条金句 0 差异；RCUV 浮层 2,289 个节次键，成功 2,287（未对应 2 处仍为林后13:14、路23:17 的版本分节差异）。布局矩阵与 Lighthouse 见发布后补记。
+- 🌐 发布到新的 v12.2 域名：Surge heidelberg-catechism-52-lorddays-20261205-v12-2-grokstudy.surge.sh；新建同名 Netlify 站点；GitHub Pages 更新为 v12.2。v12.1 / v12 / v11 / v10 的 Surge 与 Netlify 保留；既有 tag 不移动。
 
 ## 🆕 更新说明（v12.1 · 2026-11-29）
 
@@ -37,14 +46,14 @@
 - 🌐 发布到新的 v11 域名：Surge heidelberg-catechism-52-lorddays-20261114-v11-grokstudy.surge.sh；新建同名 Netlify 站点；GitHub Pages 更新为 v11。v10 / v10.1 的 Surge 与 Netlify 域名保留不动（tag v10 / v10.1 也不移动）。
 - ✅ 校验：原文逐字 2,712 块 + 53 条金句 0 差异；和合本经文 138 处 0 差异；十套主题 WCAG AA（FAILS 0）；v8 / v9 Playwright 测试 0 失败。布局 QA（EXPAND + CLICK，目录全部展开）：全部 75 页 × 8 宽 × night+dawn（1,200）+ 10 个重页 × 其余 8 套主题 × 8 宽（640）+ 目录最小 220px 与最大 60vw/92vw（全部 75 页 × 8 宽 × night，各 600），合计 **3,040** 次，**0 溢出、0 非设计重叠**（导航簇、主题弹出层、底图选择器、手机目录抽屉等浮动层按设计记录，不计入失败）。对 index / memory / maps 做了与 v10.1 相同的 cpuf mobile（375×812 DPR3）三次中位数：index **59.8**（59.8 / 60.0 / 59.5），memory **59.8**（三次皆 59.8；v10.1 为 59.6），maps **58.3**（58.3 / 58.9 / 58.3；v10.1 为 57.3）。未重跑 perf6，其余页面仍以 v10.1 十二页对照表为准。
 
-## 🆕 更新说明（v10 · 2026-11-29）
+## 🆕 更新说明（v10 · 2026-11-14）
 
 - 🗺️ 底图源大幅扩充，并加上可见的「📚 底图」选择器：Esri 街道 / 地形 / 国家地理 / 自然地貌、CARTO Voyager / Positron / Dark Matter、OSM / OSM Humanitarian、OpenTopoMap、OpenFreeMap Liberty / Bright / Dark（矢量样式）、USGS 地形、GeoQ 智图、高德道路（无钥试探）。选择自动记住；「自动」按列表探测，8 秒无瓦片或连续失败即改用下一个，全部失败退回站内 Natural Earth。高德 / GeoQ 为中国可达源，采用 GCJ-02，与本站 WGS-84 地点有偏移，仅作底图；Stadia/Stamen 现需密钥，未接入。
 - 🖼️ 新增五张地图，各配示意图或情景图 / 讲解图 + 实时地图：🏰 1563 海德堡城情景图（城堡、圣灵堂、大学、内卡河）；⚔️ 三十年战争与普法尔茨命运（1618–1648 四幕讲解）；🌐 要理问答译本之路；🕊️ 今日欧陆改革宗教会分布（示意）；✝️ 福音地理（伯利恒—加利利—耶路撒冷，对应主日 14–19）。
 - 🖍️ 笔记标记 4.0：新增线框标记 [[…]] 与色条记忆块 ++…++；「🎯 复习」模式（Shift+M）淡化未标记文字，只留下记号。
 - ✅ 校验：原文逐字 0 差异；和合本经文 0 差异；十套主题 WCAG AA；v8 / v9 Playwright 测试通过。
 
-## 🆕 更新说明（v10.1 · 2026-11-29）
+## 🆕 更新说明（v10.1 · 2026-11-14）
 
 - 🔧 v10.1 热修（仍发布到原 v10 三个域名，不移动 tag v10）：底图选择器弹出层改为右对齐并限制在视口宽度内，修复 360 / 375 / 414 下 maps、geo-bible、history 页面横向滚到约 416px；总览年代泳道图取消 520px 最小宽度，随栏宽缩放。v10 上线后的「选择器被地图卡片裁切」修复一并保留。
 - 🏰 海德堡 1563 情景图标签拉开（短名、交错锚点、马厩区挪到河岸），避免互相重叠。
@@ -422,14 +431,22 @@ python3 build/v8_test.py URL OUTDIR     # v8 地图回退 + 导航簇测试
 python3 build/v9_test.py URL OUTDIR     # v9 主题 / 标记 / 滚动测试
 python3 build/v10_test.py URL OUTDIR    # v10 底图选择器 / 新地图（若有）
 python3 build/cpuf.py "URL_A|URL_B" desktop2x pages 1   # 不受抢占影响的帧率估算
-surge site heidelberg-catechism-52-lorddays-20261129-v12-1-grokstudy.surge.sh
-netlify deploy --prod --dir site --site ae70442f-ad97-420f-934f-81d531be075d
+surge site heidelberg-catechism-52-lorddays-20261205-v12-2-grokstudy.surge.sh
+netlify deploy --prod --dir site --site <v12.2-site-id>
 ```
 
 ## 🗂️ 版本历史
 
+### v12.2 · 2026-12-05 · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v12.2)
+新的 Surge / Netlify 域名；GitHub Pages 更新为 v12.2。v12.1 / v12 / v11 / v10 的 Surge 与 Netlify 保留；既有 tag 不移动。
+| 平台 | 链接 |
+|---|---|
+| GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/ |
+| Surge | https://heidelberg-catechism-52-lorddays-20261205-v12-2-grokstudy.surge.sh |
+| Netlify | https://heidelberg-catechism-52-lorddays-20261205-v12-2-grokstudy.netlify.app |
+
 ### v12.1 · 2026-11-29 · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v12.1)
-新的 Surge / Netlify 域名；GitHub Pages 更新为 v12.1。v12 / v11 / v10 的 Surge 与 Netlify 保留；既有 tag 不移动。
+新的 Surge / Netlify 域名；GitHub Pages 当时更新为 v12.1。v12 / v11 / v10 的 Surge 与 Netlify 保留；既有 tag 不移动。
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/ |
@@ -452,7 +469,7 @@ netlify deploy --prod --dir site --site ae70442f-ad97-420f-934f-81d531be075d
 | Surge | https://heidelberg-catechism-52-lorddays-20261114-v11-grokstudy.surge.sh |
 | Netlify | https://heidelberg-catechism-52-lorddays-20261114-v11-grokstudy.netlify.app |
 
-### v10.1 · 2026-11-29 · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v10.1)
+### v10.1 · 2026-11-14 · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v10.1)
 沿用 v10 三个域名（Surge / Netlify / GitHub Pages）；tag v10 未移动。
 | 平台 | 链接 |
 |---|---|
@@ -460,7 +477,7 @@ netlify deploy --prod --dir site --site ae70442f-ad97-420f-934f-81d531be075d
 | Surge | https://heidelberg-catechism-52-lorddays-20261114-v10-grokstudy.surge.sh |
 | Netlify | https://heidelberg-catechism-52-lorddays-20261114-v10-grokstudy.netlify.app |
 
-### v10 · 2026-11-29 · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v10)
+### v10 · 2026-11-14 · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v10)
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/ |

@@ -40,7 +40,7 @@ ready(()=>{
   while(!SC.on){const b=pick();if(!b)break;b.classList.add('ncv');void b.offsetHeight;done.push(b);n++;if(!dl||dl.timeRemaining()<6||n>12)break}
   if(!done.length)return;requestAnimationFrame(()=>setTimeout(()=>done.forEach(b=>{b.classList.remove('ncv');b.classList.add('pld')}),0));schedPL()};
  const schedPL=()=>{if(PL)return;PL=1;if('requestIdleCallback' in window)requestIdleCallback(dl=>{if(SC.on){PL=0;SC.q.push(schedPL)}else preLay(dl)},{timeout:1500});else setTimeout(()=>afterScroll(()=>preLay(null)),120)};
-addEventListener('load',()=>setTimeout(schedPL,300),{once:true});
+addEventListener('load',()=>{if(!document.body.classList.contains('cv-off'))setTimeout(schedPL,300)},{once:true});
  document.addEventListener('visibilitychange',()=>{if(sky)sky.classList.toggle('paused',document.hidden||SC.on)});
  /* ---------- marks toggle ---------- */
  const MKS=['all','core','off'],MKT={all:'🖍️ 标记：全部',core:'⭐ 标记：仅核心（荧光核心词 + 经文）',off:'🧽 标记：关（纯净阅读）'};
@@ -278,13 +278,22 @@ addEventListener('load',()=>setTimeout(schedPL,300),{once:true});
  const MKN={'mk-k':'核心','mk-b':'重点','mk-g':'恩典','mk-r':'警示','mk-u':'术语','mk-w':'难点','mk-d':'对比','mk-bg':'要点','mk-p':'人物','mk-l':'地点','mk-t':'年代','mk-ref':'经文'};
  const mkFocus=c=>{if(c&&root.dataset.mkf!==c){root.dataset.mkf=c;toast('🔦 聚焦：'+(MKN[c]||c)+' · 其余标记淡化（Esc 取消）')}else{delete root.dataset.mkf;toast('🖍️ 已取消聚焦')}$$('[data-mkf]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mkf===root.dataset.mkf)))};
  document.addEventListener('click',e=>{const b=e.target.closest('button[data-mkf]');if(b)mkFocus(b.dataset.mkf)});
- /* ---------- v8: concept maps — draw routes once on view, toggle routes, highlight stops (events also drive the live map) ---------- */
+ /* ---------- v8/v12.2: concept maps — lazy-mount heavy SVGs (placeholder offscreen); no DOM writes while scrolling ---------- */
  const cms=$$('svg.cmap[data-cm]');
  if(cms.length){const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stash=new Map();const near=new Set();
+  const hostOf=el=>el.closest('figure.mcard,.mpair,.msec')||el.parentElement||el;
+  const holderFor=svg=>{const vb=(svg.getAttribute('viewBox')||'0 0 640 400').trim().split(/[\s,]+/);const h=document.createElement('div');h.className='cmap-ph';h.setAttribute('aria-hidden','true');h.style.aspectRatio=(vb[2]||640)+'/'+(vb[3]||400);if(svg.dataset.cm)h.dataset.cm=svg.dataset.cm;return h};
+  const unmount=svg=>{if(!svg||!svg.isConnected)return;const h=holderFor(svg);svg.replaceWith(h);stash.set(h,svg)};
+  const mount=h=>{const svg=stash.get(h);if(!svg)return;stash.delete(h);h.replaceWith(svg);return svg};
+  const sync=()=>{$$('svg.cmap[data-cm]').forEach(svg=>{if(!near.has(hostOf(svg)))unmount(svg)});document.querySelectorAll('.cmap-ph').forEach(h=>{const host=hostOf(h);if(near.has(host)){const svg=mount(h);if(svg)tryPlay(svg)}})};
   const play=svg=>{svg.classList.remove('done');try{void svg.getBBox()}catch(_){}requestAnimationFrame(()=>{svg.classList.add('go');if(!RM&&!svg.classList.contains('sm'))svg.querySelectorAll('animateMotion').forEach((a,i)=>{try{a.beginElementAt(.35+i*.5)}catch(_){}})})};
-  if(RM||!('IntersectionObserver' in window))cms.forEach(s=>s.classList.add('go','done'));
-  else{const cio=new IntersectionObserver(es=>es.forEach(e=>{const svg=e.target;if(e.isIntersecting){afterScroll(()=>{if(!svg.classList.contains('go'))play(svg)})}else{svg.classList.add('done');try{svg.querySelectorAll('animateMotion').forEach(a=>{try{a.endElement()}catch(_){}})}catch(_){}}}),{rootMargin:'80px 0px'});cms.forEach(s=>cio.observe(s))}
-  const svgOf=id=>$$('svg.cmap[data-cm="'+id+'"]');
+  const tryPlay=svg=>{if(!RM&&svg&&!svg.classList.contains('go'))afterScroll(()=>play(svg))};
+  const inNear=el=>{const r=el.getBoundingClientRect();return r.bottom>-80&&r.top<(innerHeight||800)+80};
+  cms.forEach(svg=>{const host=hostOf(svg);if(inNear(host)){near.add(host);tryPlay(svg)}else unmount(svg)});
+  if(!RM&&('IntersectionObserver' in window)){const cio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)near.add(e.target);else {near.delete(e.target);const svg=$('svg.cmap[data-cm]',e.target);if(svg){svg.classList.add('done');try{svg.querySelectorAll('animateMotion').forEach(a=>{try{a.endElement()}catch(_){}})}catch(_){}}}});afterScroll(sync)},{rootMargin:'80px 0px'});const hosts=new Set();$$('svg.cmap[data-cm],.cmap-ph').forEach(el=>hosts.add(hostOf(el)));hosts.forEach(h=>cio.observe(h))}
+  else{document.querySelectorAll('.cmap-ph').forEach(mount);$$('svg.cmap[data-cm]').forEach(s=>s.classList.add('go','done'))}
+  const svgOf=id=>{const a=$$('svg.cmap[data-cm="'+id+'"]');stash.forEach(svg=>{if(svg.dataset.cm===id&&!a.includes(svg))a.push(svg)});return a};
   const hl=(id,k,fly)=>{svgOf(id).forEach(s=>s.querySelectorAll('.pm').forEach(g=>g.classList.toggle('hl',g.dataset.pk===k)));$$('[data-pk^="'+id+':"]').forEach(b=>b.classList.toggle('on',b.dataset.pk===id+':'+k));if(fly)dispatchEvent(new CustomEvent('hcplace',{detail:{map:id,key:k}}))};
   document.addEventListener('click',e=>{
    const p=e.target.closest('button[data-pk]');if(p){const [id,k]=p.dataset.pk.split(':');hl(id,k,1);return}

@@ -156,14 +156,14 @@ async function setMode(st,mode){st.mode=mode;syncBar(st);if(!st.m)return;
  if(p){applyBasemap(st,p);status(st.box,'🗺️ 在线底图：'+p.name+'（失败时自动回退）','raster:'+p.id)}else{toNE(st,()=>{setRas(st,null);status(st.box,'🎨 在线底图不可达 → 站内主题底图（Natural Earth，离线可用）','local')})}}
 function applyAll(mode){setPref(mode);live.forEach(st=>setMode(st,mode));D.querySelectorAll('.lmbar').forEach(b=>{const box=b.previousElementSibling;if(!live.has(box)){b.dataset.mode=mode}})}
 function drop(box){const st=live.get(box);if(!st)return;try{st.m&&st.m.remove()}catch(e){}live.delete(box);const inn=$('.lm-in',box);if(inn)inn.innerHTML='';box.classList.remove('ok','fail');status(box,'🗺️ 已暂停以节省内存，滚动回来即重新加载','idle')}
-/* v12.2: ≤2 live WebGL maps; unmount as soon as a map leaves view; pause the render loop for the whole scroll. */
+/* v12.2: ≤2 live WebGL maps; unmount offscreen maps and every live map at scroll start (SVG fallback stays). */
 const MAX_LIVE=2;
 let lastSc=0,tq=0,scrolling=false,reapT=0;
 const ric=window.requestIdleCallback||(f=>setTimeout(f,60));
 function pauseAll(){live.forEach(st=>{if(st.m&&!st.paused){try{st.m.stop()}catch(e){}st.paused=1}})}
 function resumeVisible(){live.forEach((st,box)=>{if(!vis.has(box)||!st.m||!st.paused)return;try{st.m.start();st.m.resize()}catch(e){}st.paused=0})}
 function reap(){[...live.keys()].filter(b=>!vis.has(b)).forEach(drop);while(live.size>MAX_LIVE){const old=useOrder.find(b=>live.has(b)&&!vis.has(b))||useOrder.find(b=>live.has(b));if(!old)break;drop(old)}}
-addEventListener('scroll',()=>{lastSc=performance.now();if(!scrolling){scrolling=true;pauseAll()}clearTimeout(reapT);reapT=setTimeout(()=>{scrolling=false;reap();resumeVisible();queue()},180)},{passive:true});
+addEventListener('scroll',()=>{lastSc=performance.now();if(!scrolling){scrolling=true;pauseAll();[...live.keys()].forEach(drop)}clearTimeout(reapT);reapT=setTimeout(()=>{scrolling=false;queue()},180)},{passive:true});
 function queue(){if(tq)return;tq=setTimeout(pump,80)}
 function pump(){tq=0;if(scrolling||performance.now()-lastSc<400){tq=setTimeout(pump,140);return}reap();if(live.size>=MAX_LIVE)return;const b=useOrder.slice().reverse().find(x=>vis.has(x)&&!live.has(x));if(!b)return;ric(()=>{if(scrolling||performance.now()-lastSc<400){queue();return}if(vis.has(b)&&!live.has(b)&&live.size<MAX_LIVE)build(b);if(live.size<MAX_LIVE&&[...vis].some(x=>!live.has(x)))queue()},{timeout:800})}
 const vis=new Set();

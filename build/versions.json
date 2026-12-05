@@ -1,4 +1,26 @@
 {
+ "V12_2": [
+  [
+   "GitHub Pages",
+   "https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/"
+  ],
+  [
+   "Surge",
+   "https://heidelberg-catechism-52-lorddays-20261205-v12-2-grokstudy.surge.sh"
+  ],
+  [
+   "Netlify",
+   "https://heidelberg-catechism-52-lorddays-20261205-v12-2-grokstudy.netlify.app"
+  ]
+ ],
+ "changes_v12_2": [
+  "🗺️ 地图页流畅度：实时地图进入视口附近才挂载（IntersectionObserver，约 80px 边距），同时在场的 WebGL 上下文最多 2 个；滚出视口即卸载并留下构建时 SVG 示意图；滚动一开始就暂停并卸掉所有实时地图的渲染循环。概念示意图离屏时换成等高占位，滚动结束后再挂回，动画只在可见时播放。",
+  "📊 手机流畅度（375×812、DPR 3，三次中位数，?nosw&cv0）：地图页由 v12.1 的 47.8 fps 升至 56.2 fps（三次 56.0 / 56.2 / 56.6）。目标是 ≥57，仍差 0.8；余下开销来自地图页本身很长（约 11 组图、约 40,000px、约 5,000 个 DOM 节点）。首页 59.8（与 v12.1 持平），速记 59.6（v12.1 为 59.3），本质核心 58.8（v12.1 为 59.8；三次中有一次 53.3，当时箱负载升高）。",
+  "📚 再次检查全部 76 页（含 essence.html 与新增地图节）：把仍留在正文里的出处说明移入底部「资料来源与说明」。页内专属说明 275 条，另加 76 条公共版权声明；中途残留 0 处。涉及圣经与圣约页的 ccifellowship / OPC 出处、对比页比利时信条第9条出处，以及多特信经「结论」未收录说明。",
+  "✨ 轻度增补：本质核心页增加「三问核验」记忆清单（主日1 / 第65问 / 第86问）；资料栏与版本徽标略作视觉整理。仍只谈欧陆改革宗本质，不改原文。",
+  "✅ 校验：原文逐字 2,712 块 + 53 条金句 0 差异；RCUV 浮层 2,289 个节次键，成功 2,287（未对应 2 处仍为林后13:14、路23:17 的版本分节差异）。布局矩阵与 Lighthouse 见发布后补记。",
+  "🌐 发布到新的 v12.2 域名：Surge heidelberg-catechism-52-lorddays-20261205-v12-2-grokstudy.surge.sh；新建同名 Netlify 站点；GitHub Pages 更新为 v12.2。v12.1 / v12 / v11 / v10 的 Surge 与 Netlify 保留；既有 tag 不移动。"
+ ],
  "V12_1": [
   [
    "GitHub Pages",
