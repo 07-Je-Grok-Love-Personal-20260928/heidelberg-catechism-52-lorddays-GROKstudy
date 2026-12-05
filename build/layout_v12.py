@@ -21,11 +21,18 @@ CLICK=ns['CLICK']
 JS=ns['JS']
 # treat the scripture popover as an intended floating overlay
 JS=JS.replace("'.tbl,.mm,.mermaid,.mermaid-static,.leaflet-container,.lmap,.stops,.nav,.fc,svg,.lmspop,#thp,.thpop'",
-              "'.tbl,.mm,.mermaid,.mermaid-static,.leaflet-container,.lmap,.stops,.nav,.fc,svg,.lmspop,#thp,.thpop,#srefpop'")
+              "'.tbl,.mm,.mermaid,.mermaid-static,.leaflet-container,.lmap,.stops,.nav,.fc,svg,.lmspop,#thp,.thpop,#srefpop,.mhsub'")
 JS=JS.replace("'.topbar','#navc','#scrshield','.fab','#thp.open','.lmsrc.open .lmspop','.thpop','.toast','#player','.kbhelp','body.toc-open .side','body.toc-open .backdrop'",
               "'.topbar','#navc','#scrshield','.fab','#thp.open','.lmsrc.open .lmspop','.thpop','.toast','#player','.kbhelp','body.toc-open .side','body.toc-open .backdrop','#srefpop.open','#srefpop'")
 JS=JS.replace("cls.includes('backdrop');",
               "cls.includes('backdrop')||id==='srefpop'||cls.includes('srefpop');")
+
+
+# v12.3: a horizontal scroller (theme chips) may have children whose rects sit past the viewport; that is not page overflow
+JS=JS.replace(
+"if(r.right>W+1||r.left<-1){const cs=getComputedStyle(el);if(cs.position==='fixed'||cs.position==='sticky')continue;res.off.push",
+"if(r.right>W+1||r.left<-1){const cs=getComputedStyle(el);if(cs.position==='fixed'||cs.position==='sticky')continue;let p=el.parentElement,clip=false;while(p&&p!==document.documentElement){const ox=getComputedStyle(p).overflowX;if(ox==='auto'||ox==='scroll'||ox==='hidden'){clip=true;break}p=p.parentElement}if(clip)continue;res.off.push",
+1)
 
 TOC_EXPAND='''()=>{
   document.getElementById('tocExpand')?.click();
