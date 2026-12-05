@@ -1,0 +1,84 @@
+   paints 67 est 133
+0 index.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.8, 'cpu6_ms': 525, 'long_est': 0, 'span': 4.2}
+   paints 401 est 499
+0 memory.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.6, 'cpu6_ms': 1300, 'long_est': 0, 'span': 5.3}
+   paints 100 est 192
+0 essence.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.8, 'cpu6_ms': 605, 'long_est': 0, 'span': 4.3}
+   paints 306 est 364
+0 maps.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.8, 'cpu6_ms': 837, 'long_est': 0, 'span': 4.7}
+   paints 106 est 66
+0 geo-bible.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.7, 'cpu6_ms': 410, 'long_est': 0, 'span': 3.9}
+   paints 28 est 20
+0 maps-creeds.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.5, 'cpu6_ms': 379, 'long_est': 0, 'span': 4.0}
+   paints 57 est 114
+0 maps-pfalz.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.2, 'cpu6_ms': 668, 'long_est': 1, 'span': 4.7}
+   paints 40 est 62
+0 maps-reformation.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.5, 'cpu6_ms': 465, 'long_est': 0, 'span': 4.4}
+   paints 60 est 157
+0 maps-netherland.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.3, 'cpu6_ms': 649, 'long_est': 0, 'span': 4.6}
+   paints 56 est 85
+0 maps-spread.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.3, 'cpu6_ms': 516, 'long_est': 0, 'span': 4.4}
+   paints 65 est 122
+0 geo-covenant.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.3, 'cpu6_ms': 595, 'long_est': 0, 'span': 4.3}
+   paints 34 est 48
+0 geo-gospel.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.5, 'cpu6_ms': 435, 'long_est': 0, 'span': 4.1}
+   paints 67 est 139
+1 index.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 60.0, 'cpu6_ms': 525, 'long_est': 0, 'span': 4.1}
+   paints 397 est 526
+1 memory.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.3, 'cpu6_ms': 1390, 'long_est': 0, 'span': 5.4}
+   paints 100 est 325
+1 essence.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 58.8, 'cpu6_ms': 855, 'long_est': 0, 'span': 4.3}
+   paints 306 est 385
+1 maps.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.4, 'cpu6_ms': 988, 'long_est': 0, 'span': 4.6}
+   paints 104 est 57
+1 geo-bible.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.7, 'cpu6_ms': 367, 'long_est': 0, 'span': 3.8}
+   paints 28 est 24
+1 maps-creeds.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.5, 'cpu6_ms': 403, 'long_est': 0, 'span': 4.0}
+   paints 57 est 126
+1 maps-pfalz.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.4, 'cpu6_ms': 667, 'long_est': 0, 'span': 4.7}
+   paints 40 est 68
+1 maps-reformation.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.5, 'cpu6_ms': 466, 'long_est': 0, 'span': 4.4}
+   paints 60 est 137
+1 maps-netherland.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.6, 'cpu6_ms': 612, 'long_est': 0, 'span': 4.5}
+   paints 54 est 92
+1 maps-spread.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.3, 'cpu6_ms': 545, 'long_est': 0, 'span': 4.4}
+   paints 65 est 121
+1 geo-covenant.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.1, 'cpu6_ms': 641, 'long_est': 1, 'span': 4.3}
+   paints 34 est 63
+1 geo-gospel.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.5, 'cpu6_ms': 469, 'long_est': 0, 'span': 4.4}
+   paints 67 est 135
+2 index.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.8, 'cpu6_ms': 519, 'long_est': 0, 'span': 4.2}
+   paints 401 est 508
+2 memory.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.6, 'cpu6_ms': 1313, 'long_est': 0, 'span': 5.3}
+   paints 100 est 201
+2 essence.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.8, 'cpu6_ms': 621, 'long_est': 0, 'span': 4.3}
+   paints 306 est 371
+2 maps.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.8, 'cpu6_ms': 900, 'long_est': 0, 'span': 4.6}
+   paints 106 est 106
+2 geo-bible.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 56.6, 'cpu6_ms': 744, 'long_est': 0, 'span': 3.9}
+   paints 28 est 43
+2 maps-creeds.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 57.8, 'cpu6_ms': 658, 'long_est': 1, 'span': 4.1}
+   paints 57 est 210
+2 maps-pfalz.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 54.7, 'cpu6_ms': 1193, 'long_est': 3, 'span': 4.7}
+   paints 40 est 76
+2 maps-reformation.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.5, 'cpu6_ms': 553, 'long_est': 0, 'span': 4.2}
+   paints 60 est 142
+2 maps-netherland.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.3, 'cpu6_ms': 658, 'long_est': 0, 'span': 4.5}
+   paints 56 est 138
+2 maps-spread.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 56.4, 'cpu6_ms': 948, 'long_est': 1, 'span': 4.4}
+   paints 67 est 180
+2 geo-covenant.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 57.0, 'cpu6_ms': 919, 'long_est': 1, 'span': 4.3}
+   paints 34 est 73
+2 geo-gospel.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.1, 'cpu6_ms': 594, 'long_est': 1, 'span': 4.5}
+SUM index.html?nosw&cv0 :8780/ fps_est [59.8, 60.0, 59.8] cpu6 [525, 525, 519]
+SUM memory.html?nosw&cv0 :8780/ fps_est [59.6, 59.3, 59.6] cpu6 [1300, 1390, 1313]
+SUM essence.html?nosw&cv0 :8780/ fps_est [59.8, 58.8, 59.8] cpu6 [605, 855, 621]
+SUM maps.html?nosw&cv0 :8780/ fps_est [59.8, 59.4, 59.8] cpu6 [837, 988, 900]
+SUM geo-bible.html?nosw&cv0 :8780/ fps_est [59.7, 59.7, 56.6] cpu6 [410, 367, 744]
+SUM maps-creeds.html?nosw&cv0 :8780/ fps_est [59.5, 59.5, 57.8] cpu6 [379, 403, 658]
+SUM maps-pfalz.html?nosw&cv0 :8780/ fps_est [59.2, 59.4, 54.7] cpu6 [668, 667, 1193]
+SUM maps-reformation.html?nosw&cv0 :8780/ fps_est [59.5, 59.5, 59.5] cpu6 [465, 466, 553]
+SUM maps-netherland.html?nosw&cv0 :8780/ fps_est [59.3, 59.6, 59.3] cpu6 [649, 612, 658]
+SUM maps-spread.html?nosw&cv0 :8780/ fps_est [59.3, 59.3, 56.4] cpu6 [516, 545, 948]
+SUM geo-covenant.html?nosw&cv0 :8780/ fps_est [59.3, 59.1, 57.0] cpu6 [595, 641, 919]
+SUM geo-gospel.html?nosw&cv0 :8780/ fps_est [59.5, 59.5, 59.1] cpu6 [435, 469, 594]

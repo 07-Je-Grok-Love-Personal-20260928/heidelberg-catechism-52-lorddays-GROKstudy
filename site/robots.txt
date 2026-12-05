@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/sitemap.xml
