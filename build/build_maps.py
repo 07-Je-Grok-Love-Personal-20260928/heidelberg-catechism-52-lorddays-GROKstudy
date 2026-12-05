@@ -25,8 +25,8 @@ def map_section(m,pre='',num=None):
     rtl='<div class="rtl" role="group" aria-label="路线开关">'+''.join(f'<button type="button" class="rtb on" data-rt="{uid}:{r[0]}" style="--c:var({r[2]})" aria-pressed="true" title="{esc(r[5] or r[1])}"><i class="sw {r[3]}"></i>{esc(r[1])}</button>' for r in m['routes'])+(f'<button type="button" class="rtb play" data-play="{uid}">▶ 播放路线</button>' if len(m['routes'])<6 or uid=='dort' else '')+'</div>'
     stops=hh(3,uid+'-stops','📍',esc(short)+'：站点')+'<ol class="stops">'+''.join(f'<li><button type="button" data-pk="{uid}:{p[0]}" style="--c:var({p[7]})"><b>{i+1}</b>{esc(p[1])}<small>{esc(p[5])}</small></button></li>' for i,p in enumerate(m['places']))+'</ol>'
     cap={'scene':'情景图','explainer':'讲解图','schematic':'示意图','concept':'概念示意图'}.get(m.get('art','schematic'),'概念示意图')
-    pair=(f'<div class="mpair"><figure class="mcard cm reveal">{hh(3,uid+"-art","🎨",esc(short)+"："+cap)}<p class="small muted" style="margin:0 0 6px">动画 · 编号地点</p>{mapsvg.illustrate(m)}</figure>'
-          f'<figure class="mcard lv">{hh(3,uid+"-live","🛰️",esc(short)+"：实时交互地图")}<p class="small muted" style="margin:0 0 6px">拖动 / 双指缩放 · 点击地点</p>{live_box(m,P)}</figure></div>')
+    pair=(f'<div class="mpair"><figure class="mcard lv">{hh(3,uid+"-live","🛰️",esc(short)+"：实时交互地图")}<p class="small muted" style="margin:0 0 6px">拖动 / 双指缩放 · 点击地点</p>{live_box(m,P)}</figure>'
+          f'<figure class="mcard cm reveal">{hh(3,uid+"-art","🎨",esc(short)+"："+cap)}<p class="small muted" style="margin:0 0 6px">动画 · 编号地点</p>{mapsvg.illustrate(m)}</figure></div>')
     story='<ol class="tlm">'+''.join(f'<li><span class="y">{esc(y)}</span><span>{md(t)}</span></li>' for y,t in m['story'])+'</ol>'
     tbl='<div class="tbl"><table><thead><tr><th>#</th><th>地点</th><th>年代</th><th>意义</th></tr></thead><tbody>'+''.join(f'<tr><td><b style="color:var({p[7]})">{i+1}</b></td><td><b>{esc(p[1])}</b><br><span class="small muted">{esc(p[2])}</span></td><td class="nw">{esc(p[5])}</td><td>{esc(p[6])}</td></tr>' for i,p in enumerate(m['places']))+'</tbody></table></div>'
     lds='<div class="ldlinks">'+''.join(f'<div class="ldl">{ldlink(n,pre)}<span class="small">{esc(w)}</span></div>' for n,w in m['lds'])+'</div>'
@@ -37,7 +37,7 @@ def map_section(m,pre='',num=None):
     if uid=='trans': extra+=f'<div class="card reveal">{hh(2,"trans-bars","📊","主要译本与年份（示意）")}{trans_bars()}</div>'
     if uid=='today': extra+=f'<div class="card reveal">{hh(2,"today-note","⚖️","两个改革宗家庭")}<p>{md("**欧陆改革宗**以三项联合信条为准则；**长老会改革宗**以威斯敏斯特准则为准则。二者同源（改革宗神学），文件与教会政治不同。本图标出的是仍认信或使用要理问答的若干地点，**不是世界改革宗的完整地图**。")}</p></div>'
 
-    inner=(callout('core','本质',md(m['core']))+hh(2,uid+'-see','🖼️',esc(short)+'：示意图与实时地图')+pair+rtl+stops+extra+
+    inner=(hh(2,uid+'-see','🖼️',esc(short)+'：示意图与实时地图')+pair+callout('core','本质',md(m['core']))+rtl+stops+extra+
       f'<div class="grid g2"><div class="card pan why reveal">{hh(2,uid+"-why","🏛️",esc(short)+"：为何写进要理问答")}<p>{md(m["why"])}</p>{quote_html(m)}</div>'
       f'<div class="card pan cov reveal">{hh(2,uid+"-story","⏳",esc(short)+"：时间线")}{story}</div></div>'
       f'<div class="grid g2"><div class="card pan app reveal">{hh(2,uid+"-cul","🏞️",esc(short)+"：文化侧写")}<ul class="clean">{"".join(f"<li>{md(x)}</li>" for x in m["culture"])}</ul></div>'
@@ -220,7 +220,7 @@ def build():
               '<h1>'+esc(th['title'])+'</h1><p class="lead">'+esc(th['lead'])+'</p>'+theme_chips(th['id'])+'</section>')
         body=hero+''.join(map_section(m) for m in maps)+theme_pager(th)+MAPJS('')
         note_src(SRCNOTE)
-        page(th['file'],th['title'],body,th['lead']+'：'+ '、'.join(MD.BY[k]['short'] for k in th['ids']))
+        page(th['file'],th['title'],body,th['lead'].rstrip('。')+'：'+'、'.join(MD.BY[k]['short'] for k in th['ids']))
     print('maps pages done',sum(len(mapsvg.concept(m)) for m in MD.MAPS)//1024,'KB svg ·',2+len(THEMES),'pages')
 
 def ld_block(n):

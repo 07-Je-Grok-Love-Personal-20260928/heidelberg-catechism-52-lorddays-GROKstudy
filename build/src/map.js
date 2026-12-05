@@ -158,7 +158,7 @@ function applyAll(mode){setPref(mode);live.forEach(st=>setMode(st,mode));D.query
 function drop(box){const st=live.get(box);if(!st)return;try{st.m&&st.m.remove()}catch(e){}live.delete(box);const inn=$('.lm-in',box);if(inn)inn.innerHTML='';box.classList.remove('ok','fail');status(box,'🗺️ 已暂停以节省内存，滚动回来即重新加载','idle')}
 /* v12.3: ≤2 live WebGL maps; drop on scroll; remount after ~300ms near + idle (not 1–2s). */
 const MAX_LIVE=2,IDLE_MS=300;
-let lastSc=0,tq=0,scrolling=false,reapT=0;
+let lastSc=-1e9,tq=0,scrolling=false,reapT=0;
 const nearAt=new Map();
 function pauseAll(){live.forEach(st=>{if(st.m&&!st.paused){try{st.m.stop()}catch(e){}st.paused=1}})}
 function resumeVisible(){live.forEach((st,box)=>{if(!vis.has(box)||!st.m||!st.paused)return;try{st.m.start();st.m.resize()}catch(e){}st.paused=0})}
@@ -169,7 +169,9 @@ function ready(box){if(!vis.has(box)||live.has(box)||scrolling)return false;if(p
 function pump(){tq=0;if(scrolling||performance.now()-lastSc<IDLE_MS){tq=setTimeout(pump,80);return}reap();if(live.size>=MAX_LIVE)return;const b=useOrder.slice().reverse().find(x=>ready(x));if(!b){if([...vis].some(x=>!live.has(x)))tq=setTimeout(pump,80);return}if(vis.has(b)&&!live.has(b)&&live.size<MAX_LIVE)build(b);if(live.size<MAX_LIVE&&[...vis].some(x=>!live.has(x)))queue()}
 const vis=new Set();
 const io=new IntersectionObserver(es=>{es.forEach(e=>{const b=e.target;if(e.isIntersecting){vis.add(b);if(!nearAt.has(b))nearAt.set(b,performance.now());useOrder=useOrder.filter(x=>x!==b);useOrder.push(b);if(!live.has(b))queue();else resumeVisible()}else{vis.delete(b);nearAt.delete(b);if(!scrolling){clearTimeout(b._hcDrop);b._hcDrop=setTimeout(()=>{if(!vis.has(b)&&live.has(b))drop(b)},200)}}});if(!scrolling)reap()},{rootMargin:'80px 0px'});
-boxes.forEach(b=>io.observe(b));
+boxes.forEach(b=>{io.observe(b);const r=b.getBoundingClientRect();if(r.bottom>-80&&r.top<(innerHeight||800)+80){vis.add(b);if(!nearAt.has(b))nearAt.set(b,performance.now());useOrder=useOrder.filter(x=>x!==b);useOrder.push(b)}});
+queue();
+
 const stOf=id=>[...live.values()].find(s=>s.id===id);
 /* --- controls & cross-talk with the concept map --- */
 D.addEventListener('click',e=>{const src=e.target.closest('.lmspop [data-src]');if(src){applyAll(src.dataset.src);D.querySelectorAll('.lmsrc.open').forEach(x=>x.classList.remove('open'));e.stopPropagation();return}
@@ -192,5 +194,5 @@ new MutationObserver(()=>{live.forEach(st=>{const m=st.m;if(!m||!m.isStyleLoaded
 function fillPickers(){D.querySelectorAll('.lmspop').forEach(pop=>{if(pop.dataset.ready)return;pop.dataset.ready='1';const g=[...new Set(PROV.map(p=>p.group))];
  pop.innerHTML=g.map(n=>'<div class="sh">'+n+'</div>'+PROV.filter(p=>p.group===n).map(p=>'<button type="button" class="src" role="option" data-src="'+p.id+'">'+p.name+(p.gcj?'<small>GCJ-02 偏移 · 仅作底图</small>':p.kind==='style'?'<small>矢量样式 · 全球可用</small>':'')+'</button>').join('')).join('')+'<p class="caveat">选择后自动记住，所有地图共用。某源超时（8 秒无瓦片）或连续失败时，按列表自动改用下一个；全部失败则退回站内 Natural Earth 底图（离线可用）。高德 / GeoQ 为中国常用源，采用 GCJ-02，与本站 WGS-84 地点会有数百米偏移。</p>'})}
 fillPickers();
-window.hcMaps={live,stOf,PROV,AUTO,getPref,status:()=>boxes.map(b=>({id:b.dataset.map,state:b.dataset.state||'',ok:b.classList.contains('ok'),fail:b.classList.contains('fail'),src:(live.get(b)||{}).prov&&live.get(b).prov.id}))};
+window.hcMaps={live,stOf,PROV,AUTO,getPref,vis,scrolling:()=>scrolling,lastSc:()=>lastSc,nearAt,status:()=>boxes.map(b=>({id:b.dataset.map,state:b.dataset.state||'',ok:b.classList.contains('ok'),fail:b.classList.contains('fail'),src:(live.get(b)||{}).prov&&live.get(b).prov.id,near:vis.has(b)}))};
 })();

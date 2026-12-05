@@ -928,7 +928,11 @@ html.scr.glass .topbar,html.scr #srefpop,html.scr .toast{backdrop-filter:none!im
 .mhcard b{font-size:1.12em;font-family:var(--serif);line-height:1.35}
 .mhcard .ai{font-size:26px;line-height:1}
 .mhcard .chip{align-self:flex-start;margin-top:2px}
-.mhsub{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.mhsub{display:flex;flex-wrap:nowrap;gap:8px;margin:8px 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding:2px 0 6px}
+.mhsub .chip{flex:0 0 auto;white-space:nowrap}
 .mhsub .chip.on{background:var(--deliv);color:var(--ink);border-color:transparent;font-weight:800}
-.hero-map.short{padding-bottom:8px}
-.hero-map.short .lead{margin-bottom:4px}
+/* wide: concept left, live right; narrow: live first (HTML order) so it sits in the first screen */
+@media (min-width:900px){.mpair .mcard.cm{order:-1}}
+.hero-map.short{padding:12px 16px 8px}
+.hero-map.short h1{font-size:clamp(22px,4.4vw,36px);margin:.08em 0 .16em}
+.hero-map.short .lead{margin:0 0 4px;font-size:15px}
