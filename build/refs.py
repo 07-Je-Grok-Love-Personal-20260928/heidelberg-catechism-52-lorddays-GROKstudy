@@ -110,6 +110,7 @@ def _skip(el):
     if name=='a': return True
     for p in getattr(el,'parents',[]):
         if p.name in SKIP_PARENT: return True
+        if p.name=='a': return True  # v13: a ref inside a link would navigate away instead of opening the popover
         pc=p.get('class') or []
         if any(x in ('sref','toc','gnav') for x in pc): return True
     return False
