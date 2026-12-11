@@ -26,7 +26,7 @@ for d,_,fs in os.walk(SITE):
             pages.append(rel)
         if rel!='sw.js': h.update(rel.encode()); h.update(open(p,'rb').read())
 ver=f'hc-{VERSION}-'+h.hexdigest()[:10]
-core=['./','index.html','lorddays.html','texts/hc.html','texts/index.html','memory.html','maps.html','assets/js/app.js']
+core=['./','topics.html','index.html','lorddays.html','texts/hc.html','texts/index.html','memory.html','maps.html','assets/js/app.js']
 sw=f'''/* v8 service worker — instant repeat loads + offline reading. Cache: {ver} */
 const V="{ver}",CORE={json.dumps(core)};
 self.addEventListener("install",e=>{{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))}});

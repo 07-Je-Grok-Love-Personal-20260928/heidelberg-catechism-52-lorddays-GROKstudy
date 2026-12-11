@@ -66,7 +66,7 @@ idx+=sec('path','🛤️','建议学习路径','''<div class="grid g4">
 <a class="card lift reveal" href="lorddays.html"><h3>④ 🔍 逐主日</h3><p class="muted">原文、逻辑链、难点、应用</p></a>
 <a class="card lift reveal" href="compare.html"><h3>⑤ ⚖️ 对比</h3><p class="muted">三项联合信条与三大信经</p></a>
 <a class="card lift reveal" href="memory.html"><h3>⑥ 🧠 记忆</h3><p class="muted">口诀、129 张卡片、测验</p></a>
-<a class="card lift reveal" href="texts/hc.html"><h3>⑦ 📜 背诵</h3><p class="muted">干净阅读版 + 背诵模式</p></a></div>''')
+<a class="card lift reveal" href="texts/hc.html"><h3>⑦ 📜 背诵</h3><p class="muted">干净阅读版 + 背诵模式</p></a><a class="card lift reveal" href="topics.html"><h3>⑧ 🧩 专题</h3><p class="muted">地、家族、血脉、王国、安慰等十条线索</p></a></div>''')
 note_src('本站全部信条与信经原文一字不改引自 ccifellowship.org《中国改革宗敬拜手册》。')
 page('index.html','首页',idx,'海德堡要理问答52主日深度解析：圣经神学、圣约神学、历史地理、三项联合信条原文与对比')
 # ---------------- BIBLE

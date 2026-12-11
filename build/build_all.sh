@@ -8,6 +8,7 @@ python3 build_history.py
 python3 build_pages2.py
 python3 build_v2.py
 python3 build_maps.py
+python3 build_topics.py
 python3 prerender_mermaid.py
 python3 build_marks.py
 # v6: minify CSS/JS from build/src → site/assets (sources stay readable in build/src)
