@@ -41,6 +41,7 @@ V12=[('GitHub Pages','https://07-je-grok-love-personal-20260928.github.io/heidel
 V12_1=[('GitHub Pages','https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/'),('Surge','https://heidelberg-catechism-52-lorddays-20261129-v12-1-grokstudy.surge.sh'),('Netlify','https://heidelberg-catechism-52-lorddays-20261129-v12-1-grokstudy.netlify.app')]
 V12_2=[('GitHub Pages','https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/'),('Surge','https://heidelberg-catechism-52-lorddays-20261205-v12-2-grokstudy.surge.sh'),('Netlify','https://heidelberg-catechism-52-lorddays-20261205-v12-2-grokstudy.netlify.app')]
 V12_3=[('GitHub Pages','https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/'),('Surge','https://heidelberg-catechism-52-lorddays-20261205-v12-3-grokstudy.surge.sh'),('Netlify','https://heidelberg-catechism-52-lorddays-20261205-v12-3-grokstudy.netlify.app')]
+V13=[('GitHub Pages','https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/'),('Surge','https://heidelberg-catechism-52-lorddays-20261211-v13-grokstudy.surge.sh'),('Netlify','https://heidelberg-catechism-52-lorddays-20261211-v13-grokstudy.netlify.app')]
 V9=[('GitHub Pages','https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/'),('Surge','https://heidelberg-catechism-52-lorddays-20261024-v9-grokstudy.surge.sh'),('Netlify','https://heidelberg-catechism-52-lorddays-20261024-v9-grokstudy.netlify.app')]
 V8=[('GitHub Pages（与 v10 同一地址，现显示最新版）','https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/'),('Surge','https://heidelberg-catechism-52-lorddays-20261023-v8-grokstudy.surge.sh'),('Netlify','https://heidelberg-catechism-52-lorddays-20261023-v8-grokstudy.netlify.app')]
 V7=[('GitHub Pages（与 v10 同一地址，现显示最新版）','https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/'),('Surge','https://heidelberg-catechism-52-lorddays-20261023-v7-grokstudy.surge.sh'),('Netlify','https://heidelberg-catechism-52-lorddays-20261023-v7-grokstudy.netlify.app')]
@@ -75,6 +76,13 @@ v5changes=['⏳ 历史时间线扩充到 36 个事件，分为五个时期（背
 '⚖️ 对比页新增：“三个处境 → 三份文件”问题—文件—回答流程（说明为什么是三份而不是一份）；可点击的三圆维恩图（独有重点 / 两两共同 / 共同核心）；“抗辩派五条 vs 多特 vs 海德堡 vs 比利时”对照表。',
 '🎧 连续朗读播放器：主日页与原文阅读版一键“连续朗读”，底部播放条支持 上一段 / 播放暂停 / 下一段 / 语速 / 进度，当前朗读的问答高亮并自动滚动到视野内（使用浏览器自带语音，效果取决于系统中文语音）。',
 '✅ 校验：原文逐字 0 差异；全部页面 375 / 768 / 1024 / 1440 无溢出；Playwright 测试（新增地图飞行、时期筛选、朗读播放器、缩放与罗盘测试）；v4 → v5 性能对比见 README。']
+v13changes=[
+'🧩 新增「专题」：总览页 topics.html 用视觉卡片网格进入 11 个专题页：地、家族、血脉、二分、女人后裔与蛇的后裔、40、王国、从亚当到基督、苦难与安慰、重要人物、各类图谱。',
+'📖 每个专题按同一结构编排：故事线、时间线、背景；地理相关的专题嵌入示意图 + 实时交互地图（圣约之路、出埃及、亚伯拉罕之路、福音地理、保罗旅程、普法尔茨、两位作者）；图表包括家谱、两栏对照表、流程图、思维导图、计数图；另有记忆骨架、相关主日 / 问答链接。内容只谈本质，从圣经神学与圣约神学角度整理，持守欧陆改革宗立场。',
+'⚖️ 「二分」按成对对照理解：行为之约与恩典之约、两个亚当、律法与福音、女人的后裔与蛇的后裔，四组两栏对照表。',
+'🔗 经文出处可点击弹出和合本修订版；图表中的时间线、家谱、计数图改为 HTML，图中经文也可点击；思维导图 / 流程图内的经文在图下列出可点击的「图中经文」。',
+'🧭 顶栏与侧栏导航、构建时三级目录、sitemap、Service Worker 预缓存、全文搜索索引、首页学习路径都加入专题。资料来源说明仍在每页最底部。',
+]
 v12_3changes=[
 '🗺️ 把原来很长的地图总页拆成短的总览页和 7 个专题分页，每页大约 2–3 组「概念示意图 + 实时地图」：普法尔茨与海德堡、普世信经与大公会议、改教传播与两位作者、尼德兰 / 比利时信条与多特、译本之路与今日认信、圣约之路、福音地理与保罗旅程。总览页用视觉卡片网格进入各专题，本身不挂载实时地图。旧锚点 maps.html#m-creeds 等会自动跳到对应分页。导航、构建时三级目录、每页底部资料说明、sitemap、Service Worker 预缓存和交叉链接一并更新。',
 '⚡ 实时地图改为：靠近视口约 300ms 且滚动空闲后再挂载（不再等滚动结束后 1–2 秒）。各专题页把第一组实时地图放在首屏附近，宽屏仍是示意图在左、实时图在右。',
@@ -168,6 +176,7 @@ v6changes=['⚡ 流畅度重做（针对“页面有些卡顿”）：几乎移�
 '✅ 校验：原文逐字 0 差异（2094 段 + 53 条金句）；4 个宽度无溢出；Playwright 测试；6× CPU 降速 + 手机仿真滚动帧率与 Lighthouse 的 v5 → v6 对比见 README。']
 lnk=lambda L:''.join(f'<li>{esc(t)}：<a href="{u}" target="_blank" rel="noopener">{u}</a></li>' for t,u in L)
 ch=f'''<section class="hero reveal"><span class="chip g">🆕 版本记录</span><h1>更新记录 Changelog</h1><p class="lead">当前版本：<b class="key">{VERSION}</b> · {DATE}</p></section>'''
+ch+=sec('v13','🚀',f'v13 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v13changes)}</ul><h3>🌐 v13 部署（新域名；保留 v12.3 / v12.2 / v12.1 / v12 站点）</h3>{hh(3,"v13-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V13)}<li>Release：<a href="{REL}v13">{REL}v13</a></li></ul></div>')
 ch+=sec('v12.3','🚀',f'v12.3 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v12_3changes)}</ul><h3>🌐 v12.3 部署（新域名；保留 v12.2 / v12.1 / v12 / v11 / v10 站点）</h3>{hh(3,"v123-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V12_3)}<li>Release：<a href="{REL}v12.3">{REL}v12.3</a></li></ul></div>')
 ch+=sec('v12.2','🚀',f'v12.2 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v12_2changes)}</ul><h3>🌐 v12.2 部署（新域名；保留 v12.1 / v12 / v11 / v10 站点）</h3>{hh(3,"v122-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V12_2)}<li>Release：<a href="{REL}v12.2">{REL}v12.2</a></li></ul></div>')
 ch+=sec('v12.1','📦','v12.1 · 2026-11-29',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v12_1changes)}</ul><h3>🌐 v12.1 部署（新域名；保留 v12 / v11 / v10 站点）</h3>{hh(3,"v121-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V12_1)}<li>Release：<a href="{REL}v12.1">{REL}v12.1</a></li></ul></div>')
@@ -186,5 +195,5 @@ ch+=sec('v2','📦','v2 · 2026-10-20',f'<div class="card pan why reveal"><ul cl
 ch+=sec('v1','📦','v1 · 2026-10-20',f'<div class="card pan why reveal"><ul class="clean"><li>首版：52 主日深度解析页、四部全文阅读/背诵版、圣经与圣约、历史地理（时间线、地图）、信条对比、速记中心、资料页。</li><li>全部原文由程序从 ccifellowship.org 抓取并逐字校验。</li></ul><h3>🌐 v1 部署（保留不动）</h3><ul class="clean">{lnk(V1)}<li>Release：<a href="{REL}v1">{REL}v1</a></li></ul></div>')
 ch+=sec('repo','📂','源码',f'<div class="card reveal"><p><a href="https://github.com/07-Je-Grok-Love-Personal-20260928/{REPO}">github.com/07-Je-Grok-Love-Personal-20260928/{REPO}</a></p></div>')
 page('changelog.html','更新记录',ch,'版本更新记录')
-json.dump(dict(V12_3=V12_3,changes_v12_3=v12_3changes,V12_2=V12_2,changes_v12_2=v12_2changes,V12_1=V12_1,changes_v12_1=v12_1changes,V12=V12,changes_v12=v12changes,V11=V11,changes_v11=v11changes,V10=V10,changes_v10=v10changes,changes_v10_1=v10_1changes,V9=V9,changes_v9=v9changes,V8=V8,changes_v8=v8changes,V1=V1,V2=V2,V3=V3,V4=V4,V5=V5,V6=V6,V7=V7,changes_v7=v7changes,changes_v6=v6changes,changes=v2changes,changes_v3=v3changes,changes_v4=v4changes,changes_v5=v5changes),open(ROOT+'/build/versions.json','w'),ensure_ascii=False,indent=1)
+json.dump(dict(V13=V13,changes_v13=v13changes,V12_3=V12_3,changes_v12_3=v12_3changes,V12_2=V12_2,changes_v12_2=v12_2changes,V12_1=V12_1,changes_v12_1=v12_1changes,V12=V12,changes_v12=v12changes,V11=V11,changes_v11=v11changes,V10=V10,changes_v10=v10changes,changes_v10_1=v10_1changes,V9=V9,changes_v9=v9changes,V8=V8,changes_v8=v8changes,V1=V1,V2=V2,V3=V3,V4=V4,V5=V5,V6=V6,V7=V7,changes_v7=v7changes,changes_v6=v6changes,changes=v2changes,changes_v3=v3changes,changes_v4=v4changes,changes_v5=v5changes),open(ROOT+'/build/versions.json','w'),ensure_ascii=False,indent=1)
 print('v3 pages done', len(idx))
