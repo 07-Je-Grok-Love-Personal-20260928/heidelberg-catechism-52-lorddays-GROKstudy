@@ -1,0 +1,10 @@
+index.html {'score': 86, 'fcp': 1564, 'lcp': 2275, 'tbt': 480, 'cls': 0, 'si': 1564}
+memory.html {'score': 96, 'fcp': 2233, 'lcp': 2311, 'tbt': 38, 'cls': 0, 'si': 2233}
+essence.html {'score': 93, 'fcp': 2580, 'lcp': 2580, 'tbt': 0, 'cls': 0, 'si': 2580}
+maps.html {'score': 96, 'fcp': 2134, 'lcp': 2324, 'tbt': 98, 'cls': 0, 'si': 2134}
+topics.html {'score': 99, 'fcp': 1680, 'lcp': 1748, 'tbt': 4, 'cls': 0, 'si': 1680}
+topic-land.html {'score': 98, 'fcp': 1800, 'lcp': 1994, 'tbt': 2, 'cls': 0, 'si': 1800}
+topic-two.html {'score': 94, 'fcp': 1397, 'lcp': 1952, 'tbt': 272, 'cls': 0, 'si': 1397}
+topic-forty.html {'score': 99, 'fcp': 1794, 'lcp': 1849, 'tbt': 0, 'cls': 0, 'si': 1794}
+topic-adam.html {'score': 96, 'fcp': 1712, 'lcp': 2073, 'tbt': 187, 'cls': 0, 'si': 1712}
+topic-charts.html {'score': 99, 'fcp': 1693, 'lcp': 1769, 'tbt': 26, 'cls': 0, 'si': 1693}
