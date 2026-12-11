@@ -1,0 +1,70 @@
+   paints 67 est 259
+0 index.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.6, 'cpu6_ms': 850, 'long_est': 0, 'span': 4.9}
+   paints 409 est 970
+0 memory.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 57.5, 'cpu6_ms': 2101, 'long_est': 0, 'span': 5.7}
+   paints 100 est 387
+0 essence.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.3, 'cpu6_ms': 960, 'long_est': 0, 'span': 4.6}
+   paints 320 est 618
+0 maps.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.3, 'cpu6_ms': 1318, 'long_est': 0, 'span': 5.3}
+   paints 287 est 502
+0 topics.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 60.0, 'cpu6_ms': 1159, 'long_est': 0, 'span': 5.2}
+   paints 25 est 54
+0 topic-land.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 60.0, 'cpu6_ms': 504, 'long_est': 0, 'span': 5.1}
+   paints 19 est 20
+0 topic-two.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.8, 'cpu6_ms': 472, 'long_est': 0, 'span': 4.9}
+   paints 16 est 32
+0 topic-forty.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 60.0, 'cpu6_ms': 435, 'long_est': 0, 'span': 4.7}
+   paints 18 est 40
+0 topic-adam.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.8, 'cpu6_ms': 507, 'long_est': 0, 'span': 5.0}
+   paints 471 est 1223
+0 topic-charts.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 60.0, 'cpu6_ms': 1760, 'long_est': 0, 'span': 5.8}
+   paints 67 est 288
+1 index.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.2, 'cpu6_ms': 835, 'long_est': 0, 'span': 4.8}
+   paints 413 est 926
+1 memory.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 57.8, 'cpu6_ms': 2081, 'long_est': 0, 'span': 5.9}
+   paints 106 est 419
+1 essence.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.8, 'cpu6_ms': 970, 'long_est': 0, 'span': 5.1}
+   paints 318 est 729
+1 maps.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.3, 'cpu6_ms': 1474, 'long_est': 0, 'span': 5.5}
+   paints 299 est 487
+1 topics.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 60.0, 'cpu6_ms': 1122, 'long_est': 0, 'span': 5.6}
+   paints 25 est 54
+1 topic-land.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.8, 'cpu6_ms': 555, 'long_est': 0, 'span': 5.2}
+   paints 19 est 33
+1 topic-two.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.8, 'cpu6_ms': 557, 'long_est': 0, 'span': 4.8}
+   paints 16 est 42
+1 topic-forty.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.8, 'cpu6_ms': 508, 'long_est': 0, 'span': 4.7}
+   paints 18 est 41
+1 topic-adam.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 60.0, 'cpu6_ms': 513, 'long_est': 0, 'span': 4.9}
+   paints 459 est 1219
+1 topic-charts.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.8, 'cpu6_ms': 1723, 'long_est': 0, 'span': 5.8}
+   paints 71 est 285
+2 index.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.4, 'cpu6_ms': 803, 'long_est': 0, 'span': 4.8}
+   paints 407 est 1015
+2 memory.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 56.5, 'cpu6_ms': 2189, 'long_est': 0, 'span': 5.8}
+   paints 114 est 533
+2 essence.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 58.3, 'cpu6_ms': 1153, 'long_est': 0, 'span': 5.2}
+   paints 310 est 561
+2 maps.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.8, 'cpu6_ms': 1178, 'long_est': 0, 'span': 5.1}
+   paints 285 est 417
+2 topics.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 60.0, 'cpu6_ms': 1001, 'long_est': 0, 'span': 5.2}
+   paints 25 est 55
+2 topic-land.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 60.0, 'cpu6_ms': 520, 'long_est': 0, 'span': 5.1}
+   paints 19 est 31
+2 topic-two.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 60.0, 'cpu6_ms': 468, 'long_est': 0, 'span': 4.4}
+   paints 16 est 34
+2 topic-forty.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 59.8, 'cpu6_ms': 436, 'long_est': 0, 'span': 4.3}
+   paints 18 est 39
+2 topic-adam.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 60.0, 'cpu6_ms': 475, 'long_est': 0, 'span': 4.9}
+   paints 457 est 1222
+2 topic-charts.html?nosw&cv0 http://127.0.0.1:8780/ :8780/ {'fps_est': 60.0, 'cpu6_ms': 1719, 'long_est': 0, 'span': 5.7}
+SUM index.html?nosw&cv0 :8780/ fps_est [59.6, 59.2, 59.4] cpu6 [850, 835, 803]
+SUM memory.html?nosw&cv0 :8780/ fps_est [57.5, 57.8, 56.5] cpu6 [2101, 2081, 2189]
+SUM essence.html?nosw&cv0 :8780/ fps_est [59.3, 59.8, 58.3] cpu6 [960, 970, 1153]
+SUM maps.html?nosw&cv0 :8780/ fps_est [59.3, 59.3, 59.8] cpu6 [1318, 1474, 1178]
+SUM topics.html?nosw&cv0 :8780/ fps_est [60.0, 60.0, 60.0] cpu6 [1159, 1122, 1001]
+SUM topic-land.html?nosw&cv0 :8780/ fps_est [60.0, 59.8, 60.0] cpu6 [504, 555, 520]
+SUM topic-two.html?nosw&cv0 :8780/ fps_est [59.8, 59.8, 60.0] cpu6 [472, 557, 468]
+SUM topic-forty.html?nosw&cv0 :8780/ fps_est [60.0, 59.8, 59.8] cpu6 [435, 508, 436]
+SUM topic-adam.html?nosw&cv0 :8780/ fps_est [59.8, 60.0, 60.0] cpu6 [507, 513, 475]
+SUM topic-charts.html?nosw&cv0 :8780/ fps_est [60.0, 59.8, 60.0] cpu6 [1760, 1723, 1719]
