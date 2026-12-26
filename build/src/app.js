@@ -87,12 +87,25 @@ addEventListener('load',()=>{if(!document.body.classList.contains('cv-off'))setT
   if(items.length<=14)$$('li',toc).forEach(li=>li.classList.remove('closed'));
   }
   toc.addEventListener('click',e=>{const tw=e.target.closest('.tw');if(tw){tw.parentElement.parentElement.classList.toggle('closed');return}if(e.target.closest('a')&&mobile())b.classList.remove('toc-open')});
-  $('#tocExpand')?.addEventListener('click',()=>$$('li',toc).forEach(li=>li.classList.remove('closed')));
-  $('#tocCollapse')?.addEventListener('click',()=>{$$('li',toc).forEach(li=>{if(li.querySelector(':scope>ul'))li.classList.add('closed')});window.hcOpenCur&&hcOpenCur()});
-  $('#tocSearch')?.addEventListener('input',e=>{const q=e.target.value.trim();
+  const lvBtns=$$('.toclv button');
+  const setLv=(lv,save)=>{
+   $$('li',toc).forEach(li=>{
+    if(!li.querySelector(':scope>ul'))return;
+    const my=li.classList.contains('l1')?1:li.classList.contains('l2')?2:3;
+    li.classList.toggle('closed',my>=lv);
+   });
+   if(lv===1&&window.hcOpenCur)hcOpenCur();
+   lvBtns.forEach(bt=>bt.setAttribute('aria-pressed',String(+bt.dataset.lv===lv)));
+   if(save)LS.set('hc-toclv',lv);
+  };
+  lvBtns.forEach(bt=>bt.addEventListener('click',()=>setLv(+bt.dataset.lv,true)));
+  const savedLv=+LS.get('hc-toclv',0);
+  if(savedLv)setLv(savedLv,false);
+  $('#tocSearch')?.addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();
    $$('li',toc).forEach(li=>{li.style.display=''});
-   if(q){$$('li',toc).forEach(li=>{const hit=li.textContent.includes(q);li.style.display=hit?'':'none';if(hit)li.classList.remove('closed')})}
-   $$('#gnav a').forEach(a=>a.style.display=!q||a.textContent.includes(q)?'':'none')});
+   if(q){$$('li',toc).forEach(li=>{const hit=li.textContent.toLowerCase().includes(q);li.style.display=hit?'':'none';if(hit)li.classList.remove('closed')})}
+   $$('#gnav a').forEach(a=>a.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none');
+   $$('#gnav .spg').forEach(g=>{const any=$$('a',g).some(a=>a.style.display!=='none');g.style.display=!q||any?'':'none'})});
   /* scrollspy via IntersectionObserver (no scroll handler, no layout reads) */
   const vis=new Map();let curIt=null,raf=0,parSet=new Set();
   const pathOf=it=>{const p=new Set();let li=it.li.parentElement.closest('li');while(li){p.add(li);li=li.parentElement.closest('li')}return p};
@@ -112,8 +125,19 @@ addEventListener('load',()=>{if(!document.body.classList.contains('cv-off'))setT
  /* ---------- sidebar toggle + resizer ---------- */
  const tocBtn=$('#tocBtn'),side=$('#side'),rz=$('#resizer');
  if(LS.get('hc-toc-hidden',false)&&!mobile())b.classList.add('toc-hidden');
+ const hideToc=()=>{if(mobile())b.classList.remove('toc-open');else{b.classList.add('toc-hidden');LS.set('hc-toc-hidden',true)}};
  tocBtn?.addEventListener('click',()=>{if(mobile())b.classList.toggle('toc-open');else{b.classList.toggle('toc-hidden');LS.set('hc-toc-hidden',b.classList.contains('toc-hidden'))}});
+ $('#tocClose')?.addEventListener('click',hideToc);
  $('.backdrop')?.addEventListener('click',()=>b.classList.remove('toc-open'));
+ /* ---------- v14: topbar grouped dropdown nav (reference-site pattern) ---------- */
+ const ngs=$$('.topbar .ng');
+ const placeDd=g=>{const btn=g.querySelector('.ngb'),dd=g.querySelector('.ndd');if(!btn||!dd)return;const r=btn.getBoundingClientRect(),w=Math.min(320,innerWidth*.94);dd.style.setProperty('--ddx',Math.max(6,Math.min(r.left,innerWidth-w-8))+'px')};
+ const closeNgs=except=>ngs.forEach(g=>{if(g!==except&&g.classList.contains('open')){g.classList.remove('open');g.querySelector('.ngb')?.setAttribute('aria-expanded','false')}});
+ const openNg=g=>{closeNgs(g);placeDd(g);g.classList.add('open');g.querySelector('.ngb')?.setAttribute('aria-expanded','true')};
+ ngs.forEach(g=>{g.querySelector('.ngb')?.addEventListener('click',e=>{e.stopPropagation();g.classList.contains('open')?closeNgs():openNg(g)})});
+ document.addEventListener('click',e=>{if(!e.target.closest('.ng'))closeNgs()});
+ addEventListener('keydown',e=>{if(e.key==='Escape')closeNgs()});
+ addEventListener('resize',()=>{const o=$('.topbar .ng.open');if(o)placeDd(o)},{passive:true});
  $$('#gnav a').forEach(a=>a.addEventListener('click',()=>{if(mobile())b.classList.remove('toc-open')}));
  const MIN=220,maxW=()=>Math.max(MIN,Math.round(innerWidth*(mobile()?0.92:0.6))),DEF=300;
  const setW=w=>{w=Math.max(MIN,Math.min(maxW(),Math.round(w)));root.style.setProperty('--side',w+'px');return w};

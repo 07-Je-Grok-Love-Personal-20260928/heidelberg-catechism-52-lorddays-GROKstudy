@@ -6,7 +6,7 @@ D=json.load(open(os.path.join(ROOT,'data.json')))
 SER=json.load(open(os.path.join(ROOT,'sermons.json')))
 from notes1 import N as _a; from notes2 import N as _b; from notes3 import N as _c
 N={**_a,**_b,**_c}
-VERSION='v13'; DATE='2026-12-11'
+VERSION='v14'; DATE='2026-12-26'
 REPO='heidelberg-catechism-52-lorddays-GROKstudy'
 CCI='https://ccifellowship.org'
 def esc(s): return html.escape(s,quote=True)
@@ -51,8 +51,62 @@ LOGO='<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGrad
 
 from notes5 import KQ,T
 from bs4 import BeautifulSoup, NavigableString
-NAV=[('index.html','🏠','首页'),('bible.html','📖','圣经与圣约'),('history.html','🏰','历史'),('maps.html','🗺️','地图'),('topics.html','🧩','专题'),('lorddays.html','📅','52主日'),('texts/index.html','📜','原文'),('compare.html','⚖️','对比'),('memory.html','🧠','速记'),('search.html','🔎','搜索')]
-GNAV=[('index.html','🏠 首页'),('bible.html','📖 圣经与圣约'),('essence.html','　💎 本质核心'),('history.html','🏰 历史地理'),('maps.html','🗺️ 历史地图集'),('maps-creeds.html','　⛪ 普世信经地理'),('maps-pfalz.html','　🏰 普法尔茨与海德堡'),('maps-reformation.html','　🔥 改教与作者'),('maps-netherland.html','　🌷 尼德兰与多特'),('maps-spread.html','　🌐 译本与今日'),('geo-bible.html','　🏜️ 圣经地理'),('geo-covenant.html','　　📜 圣约之路'),('geo-gospel.html','　　✝️ 福音与使徒'),('topics.html','🧩 专题'),('topic-land.html','　🌍 地'),('topic-family.html','　👨‍👩‍👧 家族'),('topic-seedline.html','　🌱 血脉'),('topic-two.html','　⚖️ 二分'),('topic-seed.html','　🐍 女人后裔与蛇的后裔'),('topic-forty.html','　4️⃣0️⃣ 40'),('topic-kingdom.html','　👑 王国'),('topic-adam.html','　🧬 从亚当到基督'),('topic-comfort.html','　💗 苦难与安慰'),('topic-people.html','　🧑‍🤝‍🧑 重要人物'),('topic-charts.html','　📊 各类图谱'),('lorddays.html','📅 52主日总览'),('texts/index.html','📜 原文中心'),('texts/hc.html','　📜 海德堡要理问答'),('texts/bc.html','　🛡️ 比利时信条'),('texts/cd.html','　🌷 多特信经'),('texts/creeds.html','　⛪ 三大普世信经'),('compare.html','⚖️ 三项信条对比'),('memory.html','🧠 速记中心'),('marks.html','🖍️ 笔记标记系统'),('search.html','🔎 全文搜索'),('sources.html','🔗 资料与说明'),('changelog.html','🆕 版本更新')]
+NAV_GROUPS=[
+ ('①','📖','要理问答',[
+  ('1.1','index.html','📖','海德堡要理问答','核心全景·罪恩谢·52主日'),
+  ('1.2','lorddays.html','📅','52主日总览','17主题分组·逐主日入口'),
+  ('1.3','essence.html','💎','本质核心','一项认信·一条圣约·一种救恩'),
+  ('1.4','bible.html','🌍','圣经与圣约','四幕剧·圣约链·书卷统计'),
+ ]),
+ ('②','🧩','圣经专题',[
+  ('2.1','topics.html','🧩','专题总览','14个专题·圣经与圣约线索'),
+  ('2.2','topic-land.html','🌍','地','伊甸·应许之地·新天新地'),
+  ('2.3','topic-family.html','👨‍👩‍👧','家族','家谱·圣约在家庭传承'),
+  ('2.4','topic-seedline.html','🌱','血脉','应许后裔代代相传'),
+  ('2.5','topic-two.html','⚖️','二分','行为与恩典·两亚当·律法福音'),
+  ('2.6','topic-seed.html','🐍','女人后裔与蛇的后裔','两条线的争战与得胜'),
+  ('2.7','topic-forty.html','🔢','40','圣经中的四十与计数图'),
+  ('2.8','topic-kingdom.html','👑','王国','神的国·已经与尚未'),
+  ('2.9','topic-adam.html','🧬','从亚当到基督','路加与马太两份家谱'),
+  ('2.10','topic-comfort.html','💗','苦难与安慰','唯一安慰·罪恩谢展开'),
+  ('2.11','topic-people.html','🧑‍🤝‍🧑','重要人物','圣经与改教关键人物'),
+  ('2.12','topic-law.html','🪨','十诫与律法','律法三重功用·感恩准则'),
+  ('2.13','topic-prayer.html','🙏','主祷文与祷告','感恩首要部分·六项祈求'),
+  ('2.14','topic-sacraments.html','💧','圣礼：洗礼与圣餐','恩约记号印证·四派对照'),
+  ('2.15','topic-charts.html','📊','各类图谱','全站时间线·流程·导图索引'),
+ ]),
+ ('③','🗺️','历史地图',[
+  ('3.1','history.html','🏰','历史地理','1563海德堡与改教背景'),
+  ('3.2','maps.html','🗺️','历史地图集','16组示意图与多源实时地图'),
+  ('3.3','maps-creeds.html','⛪','普世信经地理','尼西亚·迦克墩·早期教会'),
+  ('3.4','maps-pfalz.html','🏰','普法尔茨与海德堡','选侯腓特烈三世与1563'),
+  ('3.5','maps-reformation.html','🔥','改教与作者','乌尔西努与俄利维亚努'),
+  ('3.6','maps-netherland.html','🌷','尼德兰与多特','1618–1619多特大会'),
+  ('3.7','maps-spread.html','🌐','译本与今日','全球传播与中文译本'),
+  ('3.8','geo-bible.html','🏜️','圣经地理','圣经地理总览与地图'),
+  ('3.9','geo-covenant.html','📜','圣约之路','从吾珥到迦南与锡安'),
+  ('3.10','geo-gospel.html','✝️','福音与使徒','基督生平与保罗旅程'),
+ ]),
+ ('④','📜','信条原文',[
+  ('4.1','texts/index.html','📜','原文中心','三项联合信条与三大信经'),
+  ('4.2','texts/hc.html','📜','海德堡要理问答','52主日129问逐字原文'),
+  ('4.3','texts/bc.html','🛡️','比利时信条','37条逐字原文'),
+  ('4.4','texts/cd.html','🌷','多特信经','五项教义与错谬反驳'),
+  ('4.5','texts/creeds.html','⛪','三大普世信经','使徒·尼西亚·亚他那修'),
+  ('4.6','compare.html','⚖️','三项信条对比','交叉对照与独有重点'),
+ ]),
+ ('⑤','🧠','速记工具',[
+  ('5.1','memory.html','🧠','速记中心','骨架·口诀·卡片·测验·朗读'),
+  ('5.2','search.html','🔎','全文搜索','跨全站即时检索'),
+  ('5.3','marks.html','🖍️','笔记标记系统','全站标注体系与聚焦'),
+ ]),
+ ('⑥','📚','资料',[
+  ('6.1','sources.html','🔗','资料与说明','CCI来源·参考书目·说明'),
+  ('6.2','changelog.html','🆕','版本更新','v1–v14演进记录'),
+ ]),
+]
+NAV=[(it[1],it[2],it[3]) for _,_,_,items in NAV_GROUPS for it in items]
+GNAV=[(it[1],f'{it[2]} {it[3]}') for _,_,_,items in NAV_GROUPS for it in items]
 
 # ---------- v4: ONE canonical title + icon table for all 52 Lord's Days ----------
 LDI={1:'✝️',2:'🪞',3:'🍎',4:'⚖️',5:'🤝',6:'👑',7:'🔑',8:'🔺',9:'🌍',10:'🛡️',11:'🌟',12:'🫒',13:'👶',14:'🌱',15:'🩸',16:'⚰️',17:'🌅',18:'☁️',19:'🏛️',20:'🕊️',21:'⛪',22:'🌄',23:'📜',24:'🎁',25:'📖',26:'💧',27:'👪',28:'🍞',29:'🍷',30:'🚫',31:'🗝️',32:'🌿',33:'🔄',34:'🪨',35:'🗿',36:'🗣️',37:'🤚',38:'🕯️',39:'👨‍👩‍👧',40:'❤️‍🩹',41:'💍',42:'💰',43:'🗨️',44:'💭',45:'🙏',46:'👨‍👧',47:'✨',48:'🏰',49:'🧭',50:'🌾',51:'🤲',52:'⚔️'}
@@ -218,9 +272,37 @@ def legend_html(full=True):
     return f'<div class="mklg nomk">{lv}</div>{co}<div class="btns" style="margin-top:10px;align-items:center">'+MKSEG+'<span class="small muted">M 键循环：全部 → 仅核心 → 关 · 点击图例任一行＝只聚焦这一种标记</span></div><p class="small muted" style="margin:8px 0 0">规则：一种样式只表达一种含义；原文引文只加样式标签，文字一字不改（逐字校验 0 差异）；十套配色下颜色自动适配。</p>'
 def callout(kind,label,html_):
     return f'<div class="co co-{kind} nolv"><b class="lab">{label}</b>{html_}</div>'
+def _item_on(h, path):
+    if h==path: return True
+    if h=='lorddays.html' and path.startswith('ld/'): return True
+    if h=='texts/hc.html' and path=='texts/hc-all.html': return True
+    return False
+
+def topnav_html(pre, path):
+    out=[]
+    for gn,gi,gt,items in NAV_GROUPS:
+        gon=any(_item_on(h,path) for _,h,_,_,_ in items)
+        links=''.join(
+            f'<a class="{"on" if _item_on(h,path) else ""}" href="{pre}{h}">'
+            f'<span class="pn">{pn}</span><span class="nt"><b>{ic} {esc(tt)}</b><small>{esc(sub)}</small></span></a>'
+            for pn,h,ic,tt,sub in items
+        )
+        out.append(
+            f'<div class="ng{" on" if gon else ""}">'
+            f'<button type="button" class="ngb" aria-expanded="false" aria-haspopup="true">'
+            f'<span class="gn">{gn}</span><span class="gi">{gi}</span><span class="lb">{esc(gt)}</span><i>▾</i></button>'
+            f'<div class="ndd" role="menu"><b class="ndh">{gn} {gi} {esc(gt)}</b>{links}</div></div>'
+        )
+    return ''.join(out)
+
 def gnav(pre,path):
-    out=['<h4>🧭 全站导航</h4><div id="gnav" class="gnav">']
-    for h,t in GNAV: out.append(f'<a href="{pre}{h}" class="{"on" if h==path else ""}">{t}</a>')
+    out=['<h4>🧭 全站导航</h4><div id="gnav" class="gnav tocpages">']
+    for gn,gi,gt,items in NAV_GROUPS:
+        gon=any(_item_on(h,path) for _,h,_,_,_ in items)
+        out.append(f'<div class="spg{" on" if gon else ""}"><b class="spgh"><span class="gn">{gn}</span>{gi} {esc(gt)}</b>')
+        for pn,h,ic,tt,_ in items:
+            out.append(f'<a href="{pre}{h}" class="{"on" if _item_on(h,path) else ""}"><span class="pn">{pn}</span><span class="gl">{ic} {esc(tt)}</span></a>')
+        out.append('</div>')
     cur=int(path[3:5]) if path.startswith('ld/') else 0
     out.append(f'</div><details class="ldnav" style="margin:10px 4px"{" open" if cur else ""}><summary class="small muted" style="cursor:pointer">📅 52 个主日速览</summary><div class="gnav">')
     for k,ic,pa,pb,s_,e_ in PARTS:
@@ -386,18 +468,17 @@ def src_section(pre):
 def page(path,title,body,desc='',head=''):
     depth=path.count('/'); pre='../'*depth
     sect=path.split('/')[0] if '/' in path else path
-    def on(h): return h==path or (h=='texts/index.html' and path.startswith('texts/')) or (h=='lorddays.html' and path.startswith('ld/')) or (h=='maps.html' and (path.startswith('maps') or path.startswith('geo-'))) or (h=='topics.html' and path.startswith('topic'))
     body=body+src_section(pre)
-    navh=''.join(f'<a href="{pre}{h}" class="{"on" if on(h) else ""}" title="{t}"><span>{i}</span><span class="lb">{t}</span></a>' for h,i,t in NAV)
+    navh=topnav_html(pre,path)
     body=themeify(post(body)); tochtml=build_toc(body)
     doc=f'''<!doctype html><html lang="zh-Hans" data-theme="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{esc(title)} | 海德堡要理问答 52 主日深度解析</title><meta name="description" content="{esc(desc or title)}"><meta name="theme-color" content="#0b1020"><script>{HEADJS}</script>
+<title>{esc(title)} · 海德堡要理问答</title><meta name="description" content="{esc(desc or title)}"><meta name="theme-color" content="#0b1020"><script>{HEADJS}</script>
 <link rel="icon" href="data:image/svg+xml,{esc(LOGO.replace('class="logo" ','').replace('#','%23'))}">
 <link rel="stylesheet" href="{pre}assets/css/style.css"><script type="speculationrules">{{"prefetch":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"selector_matches":"a[href^='#'],a[target=_blank],a[download]"}}}}]}},"eagerness":"moderate"}}],"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"selector_matches":"a[href^='#'],a[target=_blank],a[download]"}}}}]}},"eagerness":"conservative"}}]}}</script>{head}</head><body>
 <div class="sky" aria-hidden="true"><i></i></div>
-<header class="topbar"><button class="ibtn" id="tocBtn" title="显示/隐藏目录 (T)" aria-label="目录">☰</button><a class="brand" href="{pre}index.html">{LOGO}<b>海德堡要理问答 · 52主日</b></a><nav class="nav">{navh}</nav><a class="vbadge" href="{pre}changelog.html" title="版本更新记录">{VERSION} · {DATE}</a><button class="ibtn" id="marksBtn" data-marks title="笔记标记：全部 / 仅核心 / 关 (M)" aria-label="笔记标记（循环切换）">🖍️</button>{THPICK}</header>
+<header class="topbar"><button class="ibtn" id="tocBtn" title="显示/隐藏目录 (T)" aria-label="目录">☰</button><a class="brand" href="{pre}index.html">{LOGO}<b>海德堡要理问答</b></a><nav class="nav" aria-label="全站导航">{navh}</nav><a class="vbadge" href="{pre}changelog.html" title="版本更新记录">{VERSION} · {DATE}</a><button class="ibtn" id="marksBtn" data-marks title="笔记标记：全部 / 仅核心 / 关 (M)" aria-label="笔记标记（循环切换）">🖍️</button>{THPICK}</header>
 <div class="progress"></div><div class="backdrop"></div>
-<div class="layout"><aside class="side" id="side"><div class="scroll"><input id="tocSearch" class="tocsearch" placeholder="🔍 过滤目录…" aria-label="过滤目录"><h4>📑 本页目录</h4><div class="tocbar"><button id="tocExpand" title="全部展开">⊞ 全部展开</button><button id="tocCollapse" title="全部折叠">⊟ 全部折叠</button></div><nav id="toc" class="toc" aria-label="本页目录">{tochtml}</nav><hr style="border:none;border-top:1px solid var(--bd);margin:14px 0">{gnav(pre,path)}<hr style="border:none;border-top:1px solid var(--bd);margin:14px 0"><h4>🖍️ 标记图例</h4><div class="legend-mini">{''.join(f'<span>{a}</span>' for a,b in LEGEND_ITEMS)}</div></div><div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度" tabindex="0" title="拖动调整宽度（双击恢复默认）"></div></aside>
+<div class="layout"><aside class="side" id="side"><div class="scroll"><div class="toch"><h4>📑 本页目录</h4><button type="button" class="tocx" id="tocClose" aria-label="隐藏目录" title="隐藏目录 (T)">✕</button></div><div class="toclv" role="group" aria-label="目录展开层级"><span>展开</span><button type="button" id="tocCollapse" data-lv="1" aria-pressed="false" title="只看一级">1级</button><button type="button" data-lv="2" aria-pressed="false" title="展开到二级">2级</button><button type="button" data-lv="3" aria-pressed="false" title="展开到三级">3级</button><button type="button" id="tocExpand" data-lv="9" aria-pressed="false" title="全部展开">全部</button></div><input id="tocSearch" class="tocsearch" placeholder="🔍 过滤目录与全站页面…" aria-label="过滤目录"><nav id="toc" class="toc" aria-label="本页目录">{tochtml}</nav><hr class="sdiv">{gnav(pre,path)}</div><div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度" tabindex="0" title="拖动调整宽度（双击恢复默认）"></div></aside>
 <main id="main"><div class="wrap">{body}
 <footer class="foot"><a href="#srcnotes">📚 资料来源与说明</a> · <a href="{pre}sources.html">资料中心</a> · <a href="{pre}changelog.html">版本 {VERSION} · {DATE}</a> · <a href="https://github.com/07-Je-Grok-Love-Personal-20260928/{REPO}">GitHub 源码</a></footer>
 </div></main></div>

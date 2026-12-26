@@ -28,7 +28,7 @@ def covchart():
     return ''.join(out)
 cp+=sec('table','📊','一、三项联合信条总对比',ct)
 cp+=sec('coverage','📈','覆盖度图：同一教义，三份文件各用多少篇幅',covchart())
-cp+=sec('bcgroups','🍩','比利时信条 37 条的 12 个主题（点击扇区跳到原文）',f'<div class="grid g2"><div class="card reveal"><div class="chart" style="max-width:340px;margin:auto">{svgs.bc_donut()}</div></div><div class="card reveal"><ul class="clean">'+''.join(f'<li>{ic} <a href="texts/bc.html#g{s_}">{t}</a>：第{s_}{"–"+str(e_) if e_!=s_ else ""}条（{e_-s_+1} 条）</li>' for s_,e_,t,ic in BCG)+'</ul><p class="small muted">分组为本站学习用划分；条文标题与正文见原文中心。</p></div></div>')
+cp+=sec('bcgroups','🍩','比利时信条 37 条的 12 个主题',f'<div class="grid g2"><div class="card reveal"><div class="chart" style="max-width:340px;margin:auto">{svgs.bc_donut()}</div></div><div class="card reveal"><ul class="clean">'+''.join(f'<li>{ic} <a href="texts/bc.html#g{s_}">{t}</a>：第{s_}{"–"+str(e_) if e_!=s_ else ""}条（{e_-s_+1} 条）</li>' for s_,e_,t,ic in BCG)+'</ul><p class="small muted">分组为本站学习用划分；条文标题与正文见原文中心。</p></div></div>')
 cp+=sec('why3','❓','二、为什么需要三份，而不是一份？','''<div class="grid g2">
 <div class="card pan core reveal"><h3>① 三个处境，三种文体</h3><p>问答体用第一人称安慰与教导（海德堡）；公开告白向君王申明信仰（比利时信条）；会议裁决处理改革宗内部的抗辩派争论（多特信经）。处境细节见下一节。</p></div>
 <div class="card pan cov reveal"><h3>② 互相补充，形成完整的教义版图</h3><p>海德堡对拣选几乎只在第54问点到；比利时信条第16条简要陈述；多特信经则用整整一项展开。反之，多特信经不讨论圣礼与政府，这些由比利时信条与海德堡承担。三者合起来覆盖了从神论到末世论的全部主题。</p></div>
@@ -37,7 +37,7 @@ cp+=sec('why3','❓','二、为什么需要三份，而不是一份？','''<div 
 <div class="card pan app reveal"><h3>🌱 应用：怎样一起读？</h3><p>先读海德堡（心）→ 再读比利时信条（骨架）→ 再读多特信经（防线）。每个主日页面都附有交叉对照，方便“一问一条一项”联读。</p>'''+hh(3,'why-mn','🪝','三个字：心 · 骨 · 防')+'''<p class="mn" style="margin-top:10px">记住三个字：<b>心</b>（要理问答）· <b>骨</b>（比利时信条）· <b>防</b>（多特信经）。三份不是重复，是同一信仰的三种职分。</p></div></div>''')
 from compare_v5 import problems, venn, remon
 cp+=sec('problems','🧯','三个处境 → 三份文件：各自要解决什么问题',problems())
-cp+=sec('venn','⭕','维恩图：独有重点与共同核心（点击区域跳到原文）','<div class="card reveal" style="max-width:640px;margin:auto">'+venn()+'</div>')
+cp+=sec('venn','⭕','维恩图：独有重点与共同核心','<div class="card reveal" style="max-width:640px;margin:auto">'+venn()+'</div>')
 cp+=sec('remon','🌪️','抗辩派五条 vs 多特 vs 海德堡 vs 比利时',remon())
 cp+=sec('same','🔁','三、相同点与不同点','''<div class="grid g2"><div class="card pan core reveal"><h3>✅ 相同点</h3><ul class="clean"><li>唯独圣经为最高权威（比利时信条第7条）。</li><li>接受三大普世信经（比利时信条第9条；海德堡第23问引用使徒信经）。</li><li>全然败坏、唯独恩典、唯独基督、唯独信心。</li><li>以安慰与确据为教牧目标（海德堡第1问；多特信经第五项）。</li><li>与圣经引证紧密结合（每条附经文）。</li></ul></div>
 <div class="card pan err reveal"><h3>↔️ 不同点</h3><ul class="clean"><li>人称：“我”（HC）／“我们”（BC）／会议宣告（CD）。</li><li>范围：HC 与 BC 是全面的；CD 是针对五点的专题性文件。</li><li>语气：HC 温和教牧；BC 庄严护教；CD 精确论辩。</li><li>形式：CD 独有“错谬反驳”部分。</li><li>用途：HC 用于主日讲道与教理班；BC 用于公开认信；CD 用于教义裁定与圣职签署。</li></ul></div></div>''')
@@ -69,15 +69,15 @@ GD=json.dumps([[re.sub(r'^\d+[．.]\s*问：','',q['q']),ld['n']] for ld in D['h
 GL=json.dumps([ld_label(n) for n in range(1,53)],ensure_ascii=False)
 ring='<svg id="ring" viewBox="0 0 120 120" width="150" height="150"><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="12"/><circle class="arc" cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs><text class="rk" x="60" y="62" text-anchor="middle" font-size="30" font-weight="900" fill="currentColor">0</text><text x="60" y="82" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">/ 52 已学完</text></svg>'
 pbars=''.join(f'<div class="pbar" data-pbar="{s_}-{e_}"><span class="small">{ic} {a} {b}</span><span class="t"><span class="barx" style="background:{part(s_)[2]}"></span></span><span class="pc small muted">0</span></div>' for k,ic,a,b,s_,e_ in PARTS)
-mem+=sec('progress','📈','我的学习进度（保存在本机）',f'<div class="card reveal"><div class="ringw">{ring}<div style="flex:1;min-width:220px">{pbars}<p class="small muted">在每个主日页面点“☑️ 标记已学完”即可累计。</p></div></div></div>')
+mem+=sec('progress','📈','我的学习进度',f'<div class="card reveal"><div class="ringw">{ring}<div style="flex:1;min-width:220px">{pbars}<p class="small muted">在每个主日页面点“☑️ 标记已学完”即可累计。</p></div></div></div>')
 mem+=sec('game','🎲','归属挑战：这一问属于哪个主日？',f'<div class="card reveal" id="ldgame"><p class="gstat small muted"></p><p class="gq"></p><div class="gopts quiz"></div><script type="application/json" id="ldgame-data">{GD}</script><script type="application/json" id="ldgame-labels">{GL}</script></div>')
-mem+=sec('marks','🖍️','标记图例：读懂本站的颜色与线条',f'<div class="card reveal">{legend_html(True)}</div>')
 mem+=sec('frame','🏗️','第一步：记住骨架（数字记忆）',hh(2,'frame-how','🔢','四个数字块')+'''<div class="grid g4"><div class="card reveal" style="border-top:4px solid var(--intro)">'''+hh(3,'frame-1','💜','主日 1：安慰与三件事')+'''<p>引言：主日 1（Q1–2）安慰与三件事</p></div><div class="card reveal" style="border-top:4px solid var(--misery)">'''+hh(3,'frame-24','💔','主日 2–4：罪与愁苦')+'''<p>罪与愁苦：律法 → 堕落 → 公义（Q3–11）</p></div><div class="card reveal" style="border-top:4px solid var(--deliv)">'''+hh(3,'frame-531','✝️','主日 5–31：得救')+'''<p>得救：中保 5–6 · 信心 7 · 信经 8–22 · 称义 23–24 · 圣言圣礼 25–30 · 钥匙 31（Q12–85）</p></div><div class="card reveal" style="border-top:4px solid var(--grat)">'''+hh(3,'frame-3252','🌿','主日 32–52：感恩')+'''<p>感恩：归正 32–33 · 十诫 34–44 · 主祷文 45–52（Q86–129）</p></div></div>
 <div class="card reveal" style="margin-top:14px"><p class="mn">🔢 “1·3·27·21”：一安慰、三愁苦、廿七得救、廿一感恩。</p><p class="mn">🔢 信经 8–22 的“三一三段”：父 9–10 · 子 11–19 · 灵 20–22。</p><p class="mn">🔢 十诫 34–44：每主日约一诫（第3诫加“起誓”主日37，第10诫加律法功用）。</p><p class="mn">🔢 主祷文 45–52：45 总论 · 46 称呼 · 47–52 六个祈求（52 含结语与阿们）。</p></div>''')
 mem+=sec('mnemonics','🔑','第二步：52 条口诀表',f'<div class="tbl"><table><thead><tr><th>主日</th><th>主题</th><th>口诀</th><th>关键词</th></tr></thead><tbody>{mrows}</tbody></table></div>')
-mem+=sec('cards','🃏','第三步：129 张问答卡片（原文）',f'<div class="paged" data-size="12" data-parts="1" data-shuffle="1" data-jump="1" data-unit="问"><div class="pgctl btns"></div><div class="grid pg-out" id="deck"></div><template>{"".join(deck)}</template></div><p class="small muted">每页 12 张（只渲染当前页，页面更轻快）；可按四部分筛选、随机打乱或输入问号直接跳转。</p>')
+mem+=sec('cards','🃏','第三步：129 张问答卡片',f'<div class="paged" data-size="12" data-parts="1" data-shuffle="1" data-jump="1" data-unit="问"><div class="pgctl btns"></div><div class="grid pg-out" id="deck"></div><template>{"".join(deck)}</template></div><p class="small muted">每页 12 张（只渲染当前页，页面更轻快）；可按四部分筛选、随机打乱或输入问号直接跳转。</p>')
 mem+=sec('quiz','🎯','第四步：52 题小测验',f'<div class="paged" data-size="8" data-parts="1" data-jump="1" data-unit="主日"><div class="pgctl btns"></div><div class="grid pg-out"></div><template>{quiz}</template></div>')
 mem+=sec('recite','🎙️','第五步：背诵与朗读','<div class="card reveal"><p>打开 <a href="texts/hc.html">📜 要理问答全文</a>，点击“背诵模式”遮住答案，逐问回忆后点击答案核对；🔊 按钮可调用浏览器中文语音朗读。<br>建议节奏：<b class="key">每周一个主日</b>（与教会下午崇拜同步），一年一轮；每天复习前一主日的卡片 3 分钟。</p></div>')
+note_src('学习进度与测验记录仅保存在您的浏览器本机。全站颜色与笔记标记图例见 <a href="marks.html">🖍️ 笔记标记系统</a>。')
 page('memory.html','速记中心',mem,'海德堡要理问答记忆法、卡片、测验')
 # ---------------- SOURCES
 cred=json.load(open(os.path.join(SITE,'assets/img/credits.json')))

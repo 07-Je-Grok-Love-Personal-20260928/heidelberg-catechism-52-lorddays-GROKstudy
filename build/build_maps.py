@@ -198,8 +198,8 @@ def build():
         callout('core','怎么用','点下面的专题卡片进入分页。每页打开后，第一组地图就在首屏附近，滚动停下约 0.3 秒即加载实时地图。')
         +hh(2,'ov-hist','🏰','改教与教会历史')+theme_cards(HIST)
         +hh(2,'ov-bible','📜','圣经地理与圣约')+theme_cards(BIBL)
-        +'<div class="card reveal" style="margin-top:14px">'+hh(2,'ov-all','🗂️','全部地图（按地点跳转）')+atlas_cards(MD.MAPS)+'</div>'
-        +'<div class="card reveal" style="margin-top:14px">'+hh(2,'ov-lanes','📊','各图年代跨度（点击跳转）')+'<div class="chart mm">'+lanes_chart(MD.MAPS)+'</div></div>')
+        +'<div class="card reveal" style="margin-top:14px">'+hh(2,'ov-all','🗂️','全部地图')+atlas_cards(MD.MAPS)+'</div>'
+        +'<div class="card reveal" style="margin-top:14px">'+hh(2,'ov-lanes','📊','各图年代跨度')+'<div class="chart mm">'+lanes_chart(MD.MAPS)+'</div></div>')
     body=hero+ov+'<div class="pager"><a href="history.html">⬅ 🗺️ 历史地理（时间线 · 人物 · 文化）</a><a class="r" href="geo-bible.html">📖 圣经地理 ➡</a></div>'
     note_src(SRCNOTE)
     page('maps.html','历史地图集',body,'海德堡要理问答历史地图集总览：普世信经、普法尔茨与海德堡、改教与作者、尼德兰与多特、译本与今日、圣约之路',head=redir_script('maps.html'))
