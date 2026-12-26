@@ -1,0 +1,27 @@
+{
+ "version": "v14",
+ "date": "2026-12-26",
+ "pages": 98,
+ "layout": {
+  "full_matrix_total": 5056,
+  "full_matrix_loaded_cleanly": 5056,
+  "full_matrix_errors": 0,
+  "full_matrix_initial_findings": 4,
+  "initial_finding_detail": "topic-prayer.html .chip.ldc overflowed by 2px at 360px (default night/dawn, tocmin, tocmax); fixed by wrapping .chip.ldc",
+  "post_fix_verify": {"pages": ["topic-prayer.html", "topic-law.html", "topic-sacraments.html", "index.html", "topics.html"], "themes": 10, "widths": 8, "toc_min_max": true, "total": 480, "real": 0, "intended": 276},
+  "popovers_opened_in_full_matrix": 3208
+ },
+ "verbatim": {"blocks": 2712, "mismatches": 0, "gold": 53, "gold_mismatches": 0},
+ "cuv": {"checked": 60, "mismatch": 0, "generic_checked": 79, "generic_mismatch": 0},
+ "rcuv": {"clickable_sref_total": 5160, "nested_in_links": 0, "needed": 2490, "resolved": 2488, "unresolved": 2, "unresolved_refs": ["林后13:14", "路23:17"]},
+ "contrast": {"themes": 10, "fails": 0},
+ "source_notes": {"pages_ending_with_srcnotes": "98/98", "map_topics_with_natural_earth_attribution": "10/10"},
+ "cpuf_mobile_median_of_3": {
+  "index": 59.3, "memory": 57.2, "essence": 58.8, "maps": 59.3,
+  "topics": 59.8, "topic-law": 59.8, "topic-prayer": 59.7, "topic-sacraments": 59.8, "topic-charts": 59.6
+ },
+ "lighthouse_performance_1_run": {
+  "index": 97, "memory": 95, "essence": 91, "maps": 96,
+  "topics": 98, "topic-law": 97, "topic-prayer": 99, "topic-sacraments": 97, "topic-charts": 99
+ }
+}

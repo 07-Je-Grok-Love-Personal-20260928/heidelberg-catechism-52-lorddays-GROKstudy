@@ -1,0 +1,134 @@
+{
+  "total": 5056,
+  "real": 4,
+  "intended": 3003,
+  "parts": {
+    "default": 1568,
+    "heavy": 1920,
+    "tocmin": 784,
+    "tocmax": 784
+  },
+  "pop": {
+    "tries": 5056,
+    "opened": 3208,
+    "none": 1848
+  },
+  "sec": 1283.9,
+  "findings": [
+    {
+      "w": 360,
+      "th": "night",
+      "u": "topic-prayer.html",
+      "side": "default",
+      "sw": 362,
+      "W": 360,
+      "off": [
+        "ldl 12-362",
+        "ldl 12-362",
+        "ldl 12-362",
+        "chip ldc 12-362",
+        "ldl 12-362",
+        "ldl 12-362",
+        "ldl 12-362",
+        "ldl 12-362"
+      ],
+      "ov": [],
+      "hit": [],
+      "sideW": null,
+      "pop": {
+        "opened": false,
+        "ref": "创.4.26",
+        "total": 18
+      }
+    },
+    {
+      "w": 360,
+      "th": "dawn",
+      "u": "topic-prayer.html",
+      "side": "default",
+      "sw": 362,
+      "W": 360,
+      "off": [
+        "ldl 12-362",
+        "ldl 12-362",
+        "ldl 12-362",
+        "chip ldc 12-362",
+        "ldl 12-362",
+        "ldl 12-362",
+        "ldl 12-362",
+        "ldl 12-362"
+      ],
+      "ov": [],
+      "hit": [],
+      "sideW": null,
+      "pop": {
+        "opened": false,
+        "ref": "创.4.26",
+        "total": 18
+      }
+    },
+    {
+      "w": 360,
+      "th": "night",
+      "u": "topic-prayer.html",
+      "side": "min",
+      "sw": 362,
+      "W": 360,
+      "off": [
+        "ldl 12-362",
+        "ldl 12-362",
+        "ldl 12-362",
+        "chip ldc 12-362",
+        "ldl 12-362",
+        "ldl 12-362",
+        "ldl 12-362",
+        "ldl 12-362"
+      ],
+      "ov": [],
+      "hit": [],
+      "sideW": "220px",
+      "pop": {
+        "opened": false,
+        "ref": "创.4.26",
+        "total": 18
+      }
+    },
+    {
+      "w": 360,
+      "th": "night",
+      "u": "topic-prayer.html",
+      "side": "max",
+      "sw": 362,
+      "W": 360,
+      "off": [
+        "ldl 12-362",
+        "ldl 12-362",
+        "ldl 12-362",
+        "chip ldc 12-362",
+        "ldl 12-362",
+        "ldl 12-362",
+        "ldl 12-362",
+        "ldl 12-362"
+      ],
+      "ov": [],
+      "hit": [],
+      "sideW": "331px",
+      "pop": {
+        "opened": false,
+        "ref": "创.4.26",
+        "total": 18
+      }
+    }
+  ],
+  "base": "http://127.0.0.1:8780/",
+  "widths": [
+    360,
+    375,
+    414,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ]
+}

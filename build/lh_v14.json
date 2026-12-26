@@ -1,0 +1,74 @@
+{
+ "index.html": {
+  "score": 97,
+  "fcp": 2037,
+  "lcp": 2067,
+  "tbt": 0,
+  "cls": 0,
+  "si": 2037
+ },
+ "memory.html": {
+  "score": 95,
+  "fcp": 2333,
+  "lcp": 2408,
+  "tbt": 25,
+  "cls": 0,
+  "si": 2333
+ },
+ "essence.html": {
+  "score": 91,
+  "fcp": 2774,
+  "lcp": 2774,
+  "tbt": 0,
+  "cls": 0,
+  "si": 2774
+ },
+ "maps.html": {
+  "score": 96,
+  "fcp": 2220,
+  "lcp": 2271,
+  "tbt": 1,
+  "cls": 0,
+  "si": 2220
+ },
+ "topics.html": {
+  "score": 98,
+  "fcp": 1804,
+  "lcp": 1856,
+  "tbt": 2,
+  "cls": 0,
+  "si": 1804
+ },
+ "topic-law.html": {
+  "score": 97,
+  "fcp": 1765,
+  "lcp": 2042,
+  "tbt": 95,
+  "cls": 0,
+  "si": 1765
+ },
+ "topic-prayer.html": {
+  "score": 99,
+  "fcp": 1749,
+  "lcp": 1749,
+  "tbt": 0,
+  "cls": 0,
+  "si": 1749
+ },
+ "topic-sacraments.html": {
+  "score": 97,
+  "fcp": 1816,
+  "lcp": 2102,
+  "tbt": 92,
+  "cls": 0,
+  "si": 1816
+ },
+ "topic-charts.html": {
+  "score": 99,
+  "fcp": 1747,
+  "lcp": 1747,
+  "tbt": 0,
+  "cls": 0,
+  "si": 1747
+ }
+}

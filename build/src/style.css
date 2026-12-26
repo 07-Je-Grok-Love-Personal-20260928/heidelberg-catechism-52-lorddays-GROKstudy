@@ -1025,3 +1025,5 @@ section.sec>h2{letter-spacing:.01em;margin-bottom:14px}
 .co{margin:14px 0}
 .tp-cmp th,.tp-cmp td{padding:10px 12px;line-height:1.65}
 .tp-tlh li{margin:0 0 12px;line-height:1.65}
+
+.chip.ldc{white-space:normal;max-width:100%;line-height:1.35;text-align:left}
