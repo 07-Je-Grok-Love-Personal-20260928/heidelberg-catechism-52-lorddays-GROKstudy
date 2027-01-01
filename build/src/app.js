@@ -42,17 +42,21 @@ ready(()=>{
  const schedPL=()=>{if(PL)return;PL=1;if('requestIdleCallback' in window)requestIdleCallback(dl=>{if(SC.on){PL=0;SC.q.push(schedPL)}else preLay(dl)},{timeout:1500});else setTimeout(()=>afterScroll(()=>preLay(null)),120)};
 addEventListener('load',()=>{if(!document.body.classList.contains('cv-off'))setTimeout(schedPL,300)},{once:true});
  document.addEventListener('visibilitychange',()=>{if(sky)sky.classList.toggle('paused',document.hidden||SC.on)});
- /* ---------- marks toggle ---------- */
- const MKS=['all','core','off'],MKT={all:'🖍️ 标记：全部',core:'⭐ 标记：仅核心（荧光核心词 + 经文）',off:'🧽 标记：关（纯净阅读）'};
+ /* ---------- v15: 11-style Marking System picker (10 distinct visual systems + off) ---------- */
+ const MK_LIST=['pastel','ink','pill','editorial','pen','typo','morandi','flash','rubric','glow','off'];
+ const MK_NAME={pastel:'🌸 清雅荧光',ink:'🖋️ 神学彩墨',pill:'💊 结构胶囊',editorial:'📰 双色底纹',pen:'✏️ 手账划线',typo:'🔠 层级缩放',morandi:'🎨 日系莫兰迪',flash:'⚡ 高对比速背',rubric:'📜 古卷朱批',glow:'✨ 极简微光',off:'🧽 纯净无标'};
  const getRev=()=>root.classList.contains('mkrev');
  const setRev=(on,say)=>{root.classList.toggle('mkrev',!!on);LS.set('hc-mkrev',!!on);$$('[data-mk-rev]').forEach(b=>b.setAttribute('aria-pressed',String(!!on)));if(say)toast(on?'🎯 复习模式：未标记文字已淡化（再按 Shift+M 退出）':'🎯 已退出复习模式')};
  if(LS.get('hc-mkrev')===true)setRev(true);
-
- const getMk=()=>root.classList.contains('mkoff')?'off':root.classList.contains('mkcore')?'core':'all';
- const syncMk=m=>{$$('[data-mk-set]').forEach(x=>x.setAttribute('aria-checked',x.dataset.mkSet===m?'true':'false'));$$('[data-marks]').forEach(x=>{x.dataset.mk=m;x.title=MKT[m]+' · M 切换'})};
- const setMarks=(m,say)=>{root.classList.toggle('mkcore',m==='core');root.classList.toggle('mkoff',m==='off');LS.set('hc-marks',m);syncMk(m);if(say)toast(MKT[m])};
- syncMk(getMk());
- document.addEventListener('click',e=>{const r=e.target.closest('[data-mk-rev]');if(r){setRev(!getRev(),1);return}const s=e.target.closest('[data-mk-set]');if(s){setMarks(s.dataset.mkSet,1);return}if(!e.target.closest('[data-marks]'))return;setMarks(MKS[(MKS.indexOf(getMk())+1)%3],1)});
+ const getMks=()=>MK_LIST.includes(root.dataset.mks)?root.dataset.mks:'pastel';
+ const syncMks=m=>{$$('[data-mks-set]').forEach(x=>x.setAttribute('aria-checked',x.dataset.mksSet===m?'true':'false'));const mb=$('#marksBtn');if(mb){mb.dataset.mks=m;mb.title='标记体系：'+(MK_NAME[m]||m)+' · M 键切换'}};
+ const setMks=(m,say)=>{if(!MK_LIST.includes(m))m='pastel';root.dataset.mks=m;root.classList.toggle('mkoff',m==='off');root.classList.remove('mkcore');LS.set('hc-mks',m);syncMks(m);if(say)toast('🖍️ '+MK_NAME[m])};
+ window.hcSetMks=setMks;
+ setMks(getMks(),false);
+ const mkp=$('#mkp'),mkb=$('#marksBtn');
+ mkb?.addEventListener('click',e=>{e.stopPropagation();const o=mkp.classList.toggle('open');mkb.setAttribute('aria-expanded',String(o));if(o&&thp)thp.classList.remove('open')});
+ document.addEventListener('click',e=>{const r=e.target.closest('[data-mk-rev]');if(r){setRev(!getRev(),1);return}const s=e.target.closest('[data-mks-set]');if(s){setMks(s.dataset.mksSet,1);if(mkp){mkp.classList.remove('open');mkb?.setAttribute('aria-expanded','false')}return}if(mkp&&!e.target.closest('#mkp')){mkp.classList.remove('open');mkb?.setAttribute('aria-expanded','false')}});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&mkp?.classList.contains('open')){mkp.classList.remove('open');mkb?.setAttribute('aria-expanded','false');mkb?.focus()}});
  /* ---------- anchor jumps that survive content-visibility size estimates ---------- */
  const jump=(el,push)=>{if(!el)return;const far=Math.abs(el.getBoundingClientRect().top)>innerHeight*1.5;el.scrollIntoView({block:'start',behavior:far?'instant':'smooth'});
   if(push)history.pushState(null,'','#'+el.id);let k=0,stable=0;const want=()=>parseFloat(getComputedStyle(el).scrollMarginTop)||0;
@@ -292,7 +296,7 @@ addEventListener('load',()=>{if(!document.body.classList.contains('cv-off'))setT
  addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||e.target.isContentEditable||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;
   if(k==='Escape'){$('#kbHelp')?.classList.remove('show');if(root.dataset.mkf){mkFocus(null)}return}
   const go=a=>{const x=$(a);if(x)location.href=x.href};
-  if(k==='t')tocBtn?.click();else if(k==='r')$('#reciteBtn')?.click();else if(k==='m'&&e.shiftKey){setRev(!getRev(),1);e.preventDefault()}else if(k==='m')$('#marksBtn')?.click();
+  if(k==='t')tocBtn?.click();else if(k==='r')$('#reciteBtn')?.click();else if(k==='m'&&e.shiftKey){setRev(!getRev(),1);e.preventDefault()}else if(k==='m')setMks(MK_LIST[(MK_LIST.indexOf(getMks())+1)%MK_LIST.length],1);
   else if(k==='ArrowLeft'||k===',')go('#prevLd');else if(k==='ArrowRight'||k==='.')go('#nextLd');
   else if(k==='[')back();else if(k===']')history.forward();else if(k==='h')location.href=ROOT+'index.html';
   else if(k==='g')toTop();else if(k==='G')toBottom();else if(k==='n')nv?._tg?.();else if(k==='?')help();else return;

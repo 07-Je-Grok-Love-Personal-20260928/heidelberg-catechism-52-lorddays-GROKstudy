@@ -1,4 +1,4 @@
-# heidelberg-catechism-52-lorddays-20261226-v14-GROKstudy
+# heidelberg-catechism-52-lorddays-20261231-v15-GROKstudy
 
 > 《海德堡要理问答》52 主日全景深度解析：简体中文深度学习网站，共 129 问，持守欧陆改革宗立场（三项联合信条 + 三大普世信经）。
 
@@ -7,14 +7,14 @@
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/ |
-| Surge | https://heidelberg-catechism-52-lorddays-20261226-v14-grokstudy.surge.sh |
-| Netlify | https://heidelberg-catechism-52-lorddays-20261226-v14-grokstudy.netlify.app |
+| Surge | https://heidelberg-catechism-52-lorddays-20261231-v15-grokstudy.surge.sh |
+| Netlify | https://heidelberg-catechism-52-lorddays-20261231-v15-grokstudy.netlify.app |
 
 📦 源码仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy
 🏷️ Release：[v13](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v13) · [v12.3](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v12.3) · [v12.2](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v12.2) · [v12.1](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v12.1) · [v12](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v12) · [v11](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v11) · [v10.1](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v10.1) · [v10](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v10) · [v9](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v9) · [v8](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v8) · [v7](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v7) · [v6](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v6) · [v5](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v5) · [v4](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v4) · [v3](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v3) · [v2](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v2) · [v1](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v1)
 📝 更新记录页：`changelog.html`（站内顶栏版本徽章）
 
-## 🆕 更新说明（v13 · 2026-12-26）
+## 🆕 更新说明（v13 · 2026-12-31）
 
 - 🧩 新增「专题」：总览页 topics.html 用视觉卡片网格进入 11 个专题页：地、家族、血脉、二分、女人后裔与蛇的后裔、40、王国、从亚当到基督、苦难与安慰、重要人物、各类图谱。
 - 📖 每个专题按同一结构编排：故事线、时间线、背景；地理相关的专题嵌入示意图 + 实时交互地图（圣约之路、出埃及、亚伯拉罕之路、福音地理、保罗旅程、普法尔茨、两位作者）；图表包括家谱、两栏对照表、流程图、思维导图、计数图；另有记忆骨架、相关主日 / 问答链接。内容只谈本质，从圣经神学与圣约神学角度整理，持守欧陆改革宗立场。
@@ -453,7 +453,7 @@ netlify deploy --prod --dir site --site 5a531475-c8f6-410b-b18b-276517832fa7
 
 ## 🗂️ 版本历史
 
-### v13 · 2026-12-26 · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v13)
+### v13 · 2026-12-31 · [Release](https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/v13)
 新增「专题」总览与 11 个专题页；新的 Surge / Netlify 域名；GitHub Pages 更新为 v13。v12.3 / v12.2 / v12.1 / v12 的 Surge 与 Netlify 保留；既有 tag 不移动。
 | 平台 | 链接 |
 |---|---|

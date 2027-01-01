@@ -189,11 +189,7 @@ def build():
     H=[m for m in MD.MAPS if m['page']=='maps']; B=[m for m in MD.MAPS if m['page']=='bible']
     npl=sum(len(m['places']) for m in MD.MAPS); nrt=sum(len(m['routes']) for m in MD.MAPS)
     kpi=''.join(f'<div><b>{v}</b>{t}</div>' for v,t in [(len(THEMES),'个专题'),(len(MD.MAPS),'组地图'),(npl,'个地点'),(nrt,'条路线')])
-    hero=('<section class="hero reveal hero-map"><span class="chip d">🗺️ 历史 · 地图 · 圣约</span>'
-          '<h1>历史地图集：要理问答走过的路</h1>'
-          '<p class="lead">按主题分成几个短页，每页大约 2–3 组<b>概念示意图 + 实时交互地图</b>。'
-          '先选一条路线走进去；旧的 <code>maps.html#锚点</code> 会自动带到对应专题页。</p>'
-          f'<div class="kpi">{kpi}</div></section>')
+    hero=f'<div class="ptool reveal"><h1>🗺️ 地图总览</h1>{theme_chips("hub")}</div>'
     ov=sec('m-overview','🧭','选一条路线',
         callout('core','怎么用','点下面的专题卡片进入分页。每页打开后，第一组地图就在首屏附近，滚动停下约 0.3 秒即加载实时地图。')
         +hh(2,'ov-hist','🏰','改教与教会历史')+theme_cards(HIST)
@@ -204,10 +200,7 @@ def build():
     note_src(SRCNOTE)
     page('maps.html','历史地图集',body,'海德堡要理问答历史地图集总览：普世信经、普法尔茨与海德堡、改教与作者、尼德兰与多特、译本与今日、圣约之路',head=redir_script('maps.html'))
 
-    hb=('<section class="hero reveal hero-map"><span class="chip g">📖 圣经地理 · 圣约历史</span>'
-        '<h1>圣经地理：恩典之约走过的路</h1>'
-        '<p class="lead">要理问答的教义不是抽象的观念，而是神在<b>真实的时间与地点</b>中的作为。'
-        '这里分成两个短页：<b>圣约之路</b>（吾珥到西奈）与<b>福音地理与保罗旅程</b>。</p></section>')
+    hb=f'<div class="ptool reveal"><h1>📖 圣经地理</h1>{theme_chips("bible")}</div>'
     ov2=sec('m-bov','🧭','选一张圣经地图',theme_cards(BIBL)+'<div class="card reveal" style="margin-top:14px">'+hh(2,'gb-all','🗂️','全部圣经地图')+atlas_cards(B)+'</div>')
     bb=hb+ov2+'<div class="pager"><a href="bible.html">⬅ 📖 圣经神学与圣约</a><a class="r" href="maps.html">🗺️ 历史地图集 ➡</a></div>'
     note_src(SRCNOTE)
@@ -216,8 +209,7 @@ def build():
     for th in THEMES:
         maps=[MD.BY[k] for k in th['ids']]
         kind='历史地图' if th['kind']=='maps' else '圣经地理'
-        hero=('<section class="hero reveal hero-map short"><span class="chip">'+th['ico']+' '+kind+'</span>'
-              '<h1>'+esc(th['title'])+'</h1><p class="lead">'+esc(th['lead'])+'</p>'+theme_chips(th['id'])+'</section>')
+        hero=f'<div class="ptool reveal"><h1>{th["ico"]} {esc(th["title"])}</h1>{theme_chips(th["id"])}</div>'
         body=hero+''.join(map_section(m) for m in maps)+theme_pager(th)+MAPJS('')
         note_src(SRCNOTE)
         page(th['file'],th['title'],body,th['lead'].rstrip('。')+'：'+'、'.join(MD.BY[k]['short'] for k in th['ids']))

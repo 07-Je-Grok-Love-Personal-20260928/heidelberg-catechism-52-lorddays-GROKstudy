@@ -9,7 +9,7 @@ people=[('frederick.jpg','腓德烈三世（虔诚者）Frederick III','1515–1
 ('dort.jpg','多特大会 Synod of Dort','1618–1619 · 多德雷赫特','回应抗辩派，采纳多特信经，确认三项联合信条的地位。'),
 ('castle.jpg','海德堡城堡与内卡河谷','Heidelberg · Kurpfalz','选帝侯宫廷所在地，莱茵—内卡地区的政治与学术中心。')]
 pp='<div class="grid g2">'+''.join(f'<div class="card person reveal lift"><img src="assets/img/{i[:-4]}-192.webp" srcset="assets/img/{i[:-4]}-192.webp 192w, assets/img/{i[:-4]}-640.webp 640w" sizes="(max-width:420px) 92vw, 96px" alt="{esc(t)}" width="96" height="120" loading="lazy" decoding="async"><div><h3 style="margin:0">{esc(t)}</h3><div class="small muted">{esc(s)}</div><p style="margin:.4em 0 0">{esc(d)}</p></div></div>' for i,t,s,d in people)+'</div>'
-his=f'''<section class="hero reveal"><span class="chip d">🗺️ 时间线 · 故事线 · 地理 · 文化</span><h1>真实的历史舞台</h1><p class="lead">一部要理问答，诞生于莱茵—内卡河谷的选帝侯宫廷；一部信条，写于南尼德兰的逼迫与火刑之下；一部信经，定于荷兰共和国的国际大会。三条线最终在多德雷赫特汇合。</p></section>'''
+his=''
 lanes=[('📜 海德堡要理问答','var(--deliv)',[('1559','海德堡圣餐争论'),('1559–61','腓德烈三世研读圣经，选择改革宗'),('1562','乌尔西努等起草'),('1563','海德堡要理问答 · 52 主日')]),
 ('🛡️ 比利时信条','var(--intro)',[('1561','德布利在南尼德兰写成信条'),('1566','安特卫普会议修订；达斯努斯荷兰文译要理问答'),('1571','埃姆登总会：采纳 BC + HC')]),
 ('🌷 多特信经','var(--grat)',[('1610','抗辩派《抗辩书》五条'),('1618–19','多特大会'),('1619','多特信经；确认 BC 与 HC')])]
@@ -27,7 +27,7 @@ def gantt():
     for yv in [1400,1450,1500,1550,1600,1650,1800,2000]:
         o.append(f'<line x1="{X(yv):.0f}" x2="{X(yv):.0f}" y1="2" y2="136" style="stroke:var(--bd)"/><text x="{X(yv):.0f}" y="148" text-anchor="middle" style="fill:var(--muted);font-size:10px">{yv}</text>')
     o.append('</svg>'); return ''.join(o)
-his+=sec('timeline','⏳','时间线（1386–2015）：五个时期 · 点击圆点跳转','<div class="card reveal" style="margin-bottom:14px">{hh(2,"tl-gantt","📊","五个时期一览（1650 年后轴线压缩）")}<div class="chart mm">'+gantt()+'</div></div>'+timeline_html())
+his+=sec('timeline','⏳','时间线（1386–2015）：五个时期 · 点击圆点跳转',f'<div class="card reveal" style="margin-bottom:14px">{hh(2,"tl-gantt","📊","五个时期一览（1650 年后轴线压缩）")}<div class="chart mm">'+gantt()+'</div></div>'+timeline_html())
 import mapsvg, build_maps as BM
 _LP={'诺伊施塔特':'l','弗兰肯塔尔':'b','瓦朗谢讷':'b','图尔奈':'l','莱顿':'t','阿姆斯特丹':'r','多德雷赫特':'l','安特卫普':'r','韦瑟尔':'r','马尔堡':'r','赫博恩':'t','特里尔':'l','伦敦':'r','埃姆登':'r'}
 ERAY={'bg':'1386–1555','pf':'1556–1583','nl':'1561–1581','dt':'1609–1619','lg':'1622–'}

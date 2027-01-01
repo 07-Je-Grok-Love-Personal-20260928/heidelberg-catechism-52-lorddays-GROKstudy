@@ -31,7 +31,7 @@ def chart(tot):
 def build():
     tot,pages=counts(); total=sum(tot.values())
     kpi=''.join(f'<div><b>{v}</b>{t}</div>' for v,t in [(len(ROWS),'种标记'),(len(CO_KINDS),'种区块'),(4,'个层级'),(pages,'个页面')])
-    hero=f'<section class="hero reveal"><span class="chip g">🖍️ 笔记标记 · 阅读即记忆</span><h1>笔记标记系统：一种样式只说一件事</h1><p class="lead">读者的眼睛先抓<span class="mk-k">荧光核心</span>，再看<b>颜色</b>（重点 / 恩典 / 警示），然后看<span class="mk-u">线型</span>（术语 / <span class="mk-w">难点</span> / <span class="mk-d">对比</span>），最后看史地层（<span class="mk-p">人物</span> · <span class="mk-l">地点</span> · <span class="mk-t">年代</span>）。全站共 <b>{total:,}</b> 处标记，均由规则统一生成。</p><div class="kpi">{kpi}</div></section>'
+    hero=''
     tbl='<div class="tbl"><table class="mktbl"><thead><tr><th>标记</th><th>样式</th><th>含义</th><th>什么时候用</th><th>聚焦</th></tr></thead><tbody>'+''.join(f'<tr><td class="nw">{ex}</td><td class="nw">{st}</td><td><b>{n}</b></td><td>{w}</td><td><button type="button" class="btn sm" data-mkf="{c}" aria-pressed="false">🔦 只看这类</button></td></tr>' for c,st,n,w,ex in ROWS)+'</tbody></table></div>'
     demo=('<div class="card pan demo">'
       '<p>第1问问的是 <span class="mk-k">生前死后唯一的安慰</span>：我 <b class="mk-b">身体和灵魂</b> 都属于 <span class="mk-b">信实的救主耶稣基督</span>。这安慰 <span class="mk-g">白白</span> 赐下，靠 <span class="mk-u">代赎</span> 而来（<span class="mk-ref">彼前1:18-19</span>），不是靠 <span class="mk-d">功德</span>。</p>'

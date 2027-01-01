@@ -29,7 +29,7 @@ def volnav(cur):
         q0,q1=qrange(s_,e_)
         out.append(f'<a class="hcv{" on" if i==cur else ""}" href="hc-{i}.html"{" aria-current=page" if i==cur else ""}><b>卷{i}</b><span>{t}</span><small>主日 {s_}–{e_} · 问 {q0}–{q1}</small></a>')
     return '<nav class="hcvol" aria-label="要理问答分卷">'+''.join(out)+'<a class="hcv all" href="hc-all.html"><b>📄</b><span>单页全文</span><small>打印 · 页内搜索</small></a></nav>'
-hero=lambda sub: f'<section class="hero reveal"><span class="chip i">📜 干净阅读版 · 背诵版</span><h1>海德堡要理问答（全文）{sub}</h1><p class="lead">52 主日 · 129 问，可开启背诵模式遮住答案自测。</p>{tools}</section>'
+hero=lambda sub: f'<div class="ptool reveal"><h1>📜 海德堡要理问答（全文）{sub}</h1><div class="pt-acts">{tools}</div></div>'
 for i,(s_,e_,t,d) in enumerate(VOLS,1):
     lds=[ld for ld in D['hc'] if s_<=ld['n']<=e_]; q0,q1=qrange(s_,e_)
     pv=f'<a class="btn" id="prevLd" href="hc-{i-1}.html">◀ 卷{i-1} {VOLS[i-2][2]}</a>' if i>1 else '<a class="btn" href="hc.html">◀ 分卷目录</a>'
@@ -38,7 +38,7 @@ for i,(s_,e_,t,d) in enumerate(VOLS,1):
     note_src('本卷要理问答原文一字不改地引自 <a href="%s/books/book-of-praise/confessions/heidelberg-catechism" target="_blank" rel="noopener">ccifellowship.org</a>。' % CCI)
     page(f'texts/hc-{i}.html',f'海德堡要理问答 卷{i}（主日{s_}–{e_}）',body,f'海德堡要理问答 主日{s_}–{e_} 问{q0}–{q1} 原文 背诵版')
 # single-page full text (opt-in)
-b=[hero('<span class="small muted"> · 单页全文</span>'),volnav(0),f'<section class="sec"><h2 id="intro"><span class="ico">ℹ️</span>简介（ccifellowship.org 原文）</h2><div class="card reading">{intro(D["hc_intro"])}</div></section>',hc_body(D['hc'])]
+b=[hero('<span class="small muted"> · 单页全文</span>'),volnav(0),f'<section class="sec"><h2 id="intro"><span class="ico">ℹ️</span>简介</h2><div class="card reading">{intro(D["hc_intro"])}</div></section>',hc_body(D['hc'])]
 note_src('本页要理问答原文一字不改地引自 <a href="%s/books/book-of-praise/confessions/heidelberg-catechism" target="_blank" rel="noopener">ccifellowship.org</a>。' % CCI)
 page('texts/hc-all.html','海德堡要理问答 单页全文',''.join(b),'海德堡要理问答129问全文 单页版（打印/全文搜索）')
 # hub: light page + redirect of legacy deep links (#q60, #ld11, #sub34, #p32) to the right volume before first paint
@@ -47,15 +47,15 @@ QV=''.join(str(qv[q]) for q in range(1,130)); LV=''.join(str(vol_of(n)) for n in
 REDIR=f'<script>(function(){{var h=location.hash,m=/^#(q|ld|sub|p)(\\d+)$/.exec(h);if(!m)return;var k=+m[2],v=m[1]=="q"?"{QV}"[k-1]:"{LV}"[k-1];if(v)location.replace("hc-"+v+".html"+h)}})()</script>'
 grid=''.join(f'<a class="ldc" href="hc-{vol_of(n)}.html#ld{n}" title="{esc(N[n]["t"])}" style="--c:{part(n)[2]}"><b>{n}</b><span>{LDI[n]}</span></a>' for n in range(1,53))
 vc=''.join(f'<a class="card lift reveal volcard" href="hc-{i}.html" style="--c:{part(s_)[2]}"><span class="vno">卷{i}</span><h3 id="vol{i}" style="color:{part(s_)[2]}">{t}</h3>{hh(3,f"vol{i}r","📅",f"主日 {s_}–{e_} · 问 {qrange(s_,e_)[0]}–{qrange(s_,e_)[1]}")}<p class="small muted" style="margin:0">{d}</p><p class="small" style="margin:.5em 0 0">主日 {s_}–{e_} · 问 {qrange(s_,e_)[0]}–{qrange(s_,e_)[1]} · {sum(len(LDQ[n]) for n in range(s_,e_+1))} 问</p><svg viewBox="0 0 520 10" style="width:100%;height:10px;margin-top:8px" aria-hidden="true"><rect width="520" height="10" rx="5" fill="currentColor" opacity=".08"/><rect x="{(s_-1)/52*520:.0f}" width="{(e_-s_+1)/52*520:.0f}" height="10" rx="5" fill="{part(s_)[2]}"/></svg></a>' for i,(s_,e_,t,d) in enumerate(VOLS,1))
-hub=[f'<section class="hero reveal"><span class="chip i">📜 干净阅读版 · 背诵版</span><h1>海德堡要理问答（全文）</h1><p class="lead">52 主日 · 129 问，v7 起按内容分为 <b>5 卷</b>阅读（每卷只加载约五分之一，滚动更顺）；也可打开 <a href="hc-all.html">📄 单页全文</a> 打印或全文搜索。</p></section>',
+hub=[
      sec('vols','📚','分卷阅读',f'<div class="grid g2">{vc}<a class="card lift reveal volcard" href="hc-all.html" style="--c:var(--gold)"><span class="vno">全</span><h3 id="vol-all" style="color:var(--gold)">📄 单页全文</h3>{hh(3,"vol-all-r","🖨️","适合打印、页内搜索与连续朗读")}<p class="small muted" style="margin:0">129 问一页呈现：适合打印、Ctrl+F 页内搜索、连续朗读全书</p></a></div>'),
      sec('jump','🔢','按主日直达',hh(2,'jump-grid','📅','52 主日跳转格')+hh(3,'jump-color','🎨','颜色：引言 · 愁苦 · 得救 · 感恩')+f'<div class="ldjump">{grid}</div><p class="small muted">颜色：💜 引言 · 💔 愁苦 · ✝️ 得救 · 🌿 感恩。旧链接（如 hc.html#q60）会自动转到对应分卷。</p>'),
-     f'<section class="sec"><h2 id="intro"><span class="ico">ℹ️</span>简介（ccifellowship.org 原文）</h2><div class="card reading">{intro(D["hc_intro"])}</div></section>']
+     f'<section class="sec"><h2 id="intro"><span class="ico">ℹ️</span>简介</h2><div class="card reading">{intro(D["hc_intro"])}</div></section>']
 note_src('本页要理问答原文一字不改地引自 <a href="%s/books/book-of-praise/confessions/heidelberg-catechism" target="_blank" rel="noopener">ccifellowship.org</a>。' % CCI)
 page('texts/hc.html','海德堡要理问答 全文阅读版（分卷）',''.join(hub),'海德堡要理问答129问全文 干净阅读背诵版 分卷',head=REDIR)
 # BC
-b=[f'<section class="hero reveal"><span class="chip d">🛡️ 干净阅读版</span><h1>比利时信条（全文 37 条）</h1><p class="lead">又名《真基督教信条》，1561 年德布利（Guido de Brès）著。</p>{tools}</section>']
-b.append(f'<section class="sec"><h2 id="intro"><span class="ico">ℹ️</span>简介（ccifellowship.org 原文）</h2><div class="card reading">{intro(D["bc_intro"])}</div></section>')
+b=[f'<div class="ptool reveal"><h1>🛡️ 比利时信条（全文 37 条）</h1><div class="pt-acts">{tools}</div></div>']
+b.append(f'<section class="sec"><h2 id="intro"><span class="ico">ℹ️</span>简介</h2><div class="card reading">{intro(D["bc_intro"])}</div></section>')
 groups=[(1,1,'论神'),(2,7,'论启示与圣经'),(8,11,'论三位一体'),(12,13,'论创造与护理'),(14,15,'论人与罪'),(16,17,'论拣选与应许'),(18,21,'论基督'),(22,26,'论救恩'),(27,32,'论教会'),(33,35,'论圣礼'),(36,36,'论政府'),(37,37,'论末后审判')]
 cols=['var(--intro)','var(--deliv)','var(--intro)','var(--gold)','var(--misery)','var(--gold)','var(--deliv)','var(--grat)','var(--deliv)','var(--grat)','var(--gold)','var(--misery)']
 for gi,(s,e,t) in enumerate(groups):
@@ -68,8 +68,8 @@ for gi,(s,e,t) in enumerate(groups):
 note_src('比利时信条全文一字不改地引自 <a href="%s/books/book-of-praise/confessions/the-belgic-confession" target="_blank" rel="noopener">ccifellowship.org</a>。' % CCI)
 page('texts/bc.html','比利时信条 全文阅读版',''.join(b),'比利时信条37条全文')
 # CD
-b=[f'<section class="hero reveal"><span class="chip g">🌷 干净阅读版</span><h1>多特信经（全文）</h1><p class="lead">又称《反对抗辩派的五大点》，1618–1619 年多特大会采纳。</p>{tools}</section>']
-b.append(f'<section class="sec"><h2 id="intro"><span class="ico">ℹ️</span>简介（ccifellowship.org 原文）</h2><div class="card reading">{intro(D["cd_intro"])}</div></section>')
+b=[f'<div class="ptool reveal"><h1>🌷 多特信经（全文）</h1><div class="pt-acts">{tools}</div></div>']
+b.append(f'<section class="sec"><h2 id="intro"><span class="ico">ℹ️</span>简介</h2><div class="card reading">{intro(D["cd_intro"])}</div></section>')
 ccol={'section1':'var(--intro)','section2':'var(--misery)','section3-4':'var(--deliv)','section5':'var(--grat)'}
 for s in D['cd']:
     c=ccol[s['sec']]
@@ -83,17 +83,17 @@ note_src('多特信经全文一字不改地引自 <a href="%s/books/book-of-prai
 page('texts/cd.html','多特信经 全文阅读版',''.join(b),'多特信经全文')
 # creeds
 cc={'apostles-creed':('var(--gold)','约公元400年（罗马教会信经，可追溯更早）','西方教会洗礼认信','🕊️'),'nicene-creed':('var(--deliv)','325 尼西亚 / 381 君士坦丁堡','驳斥亚流主义，确立子与圣灵的神性','🔥'),'athanasian-creed':('var(--intro)','约6世纪上半叶（西方）','三位一体与基督神人二性的精确表述','👑')}
-b=[f'<section class="hero reveal"><span class="chip">⛪ 三大普世信经 · 背诵版</span><h1>使徒信经 · 尼西亚信经 · 亚他那修信经</h1><p class="lead">可开启背诵模式，点击逐段显示。</p><div class="btns" style="margin-top:14px"><button class="btn" id="reciteBtn">🙈 背诵模式（点击逐段显示）</button><button class="btn" onclick="window.print()">🖨️ 打印</button></div></section>',
-   f'<section class="sec"><h2 id="intro"><span class="ico">ℹ️</span>普世信经简介（原文）</h2><div class="card reading">{intro(D["creeds_intro"])}</div></section>']
+b=[f'<div class="ptool reveal"><h1>⛪ 三大普世信经</h1><div class="pt-acts"><button class="btn" id="reciteBtn">🙈 背诵</button><button class="btn" onclick="window.print()">🖨️ 打印</button></div></div>',
+   f'<section class="sec"><h2 id="intro"><span class="ico">ℹ️</span>普世信经简介</h2><div class="card reading">{intro(D["creeds_intro"])}</div></section>']
 for cr in D['creeds']:
     c,date,aim,ic=cc[cr['slug']]
     b.append(f'<section class="sec"><h2 id="{cr["slug"]}" style="color:{c}"><span class="ico">{ic}</span>{esc(cr["title"])}</h2><div class="tags" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><span class="chip">🗓️ {date}</span><span class="chip">🎯 {aim}</span></div>'
              f'<div class="creed reveal" data-speakbox style="border-color:color-mix(in srgb,{c} 45%,var(--bd))">{hh(2,cr["slug"]+"-text","📜",esc(cr["title"])+"：信经正文")}<div style="float:right"><button class="btn" data-speak style="padding:2px 10px">🔊 朗读</button></div>{"".join(f"<p>{x}</p>" for x in cr["text"])}</div>'
              f'{hh(3,cr["slug"]+"-meta","🗓️",esc(cr["title"])+"：年代与宗旨")}'
-             f'<details class="card" style="margin-top:12px"><summary style="cursor:pointer">{hh(2,cr["slug"]+"-intro","ℹ️","关于"+cr["title"]+"（简介原文）")}</summary><div class="reading" style="font-size:16px">{intro(cr["intro"])}</div></details><p class="src"><a href="{cr["url"]}" target="_blank" rel="noopener">📜 原文出处</a></p></section>')
+             f'<details class="card" style="margin-top:12px"><summary style="cursor:pointer">{hh(2,cr["slug"]+"-intro","ℹ️","关于"+cr["title"]+"简介")}</summary><div class="reading" style="font-size:16px">{intro(cr["intro"])}</div></details><p class="src"><a href="{cr["url"]}" target="_blank" rel="noopener">📜 原文出处</a></p></section>')
 note_src('三大普世信经正文与简介一字不改地引自 <a href="%s/books/book-of-praise/creeds" target="_blank" rel="noopener">ccifellowship.org · 普世信经</a>。' % CCI)
 page('texts/creeds.html','三大普世信经',''.join(b),'使徒信经 尼西亚信经 亚他那修信经 原文')
-hub=f'''<section class="hero reveal"><span class="chip i">📜 原文中心</span><h1>三项联合信条 + 三大普世信经</h1><p class="lead">阅读版带背诵模式、朗读、脚注开关；笔记标记可用 🖍️ 按钮或 M 键关闭。</p></section>'''
+hub=''
 cards=[('hc.html','📜','海德堡要理问答','1563 · 52 主日 · 129 问','“安慰”的教理问答：罪 · 恩 · 谢','var(--deliv)',129),
 ('bc.html','🛡️','比利时信条','1561 · 37 条','受逼迫教会向君王的公开认信','var(--intro)',37),
 ('cd.html','🌷','多特信经','1618–1619 · 四项（五点）','回应抗辩派：恩典的教义','var(--grat)',sum(len(x['arts']) for x in D['cd'])),

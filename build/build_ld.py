@@ -51,10 +51,7 @@ def ld_page(ld):
     crumbs=' › '.join(ld['crumbs']) or '引言'
     qr=f'第{a}{"–"+str(b) if b!=a else ""}问'
     kws=''.join(f'<span class="chip {p[0]}">🔑 {esc(k)}</span>' for k in no['kw'])
-    hero=f'''<section class="hero reveal" style="background:linear-gradient(135deg,color-mix(in srgb,{c} 32%,transparent),color-mix(in srgb,{c} 6%,transparent))"><div class="tags"><span class="chip {p[0]}">{p[3]} {esc(p[1])}</span><span class="chip">🧭 {esc(crumbs)}</span><span class="chip">❓ {qr} · 共{len(ld['qas'])}问</span></div>
-<h1>{LDI[n]} 主日 {n}　{esc(no['t'])}</h1><p class="ldq"><span class="qi" aria-hidden="true">❓</span><span><b>本主日回答：</b>{esc(e7['q'])}</span></p>{callout('core','核心',md(th))}{callout('hook','记忆钩',f'<b style="font-family:var(--serif);font-size:1.1em">{esc(no["k"])}</b>')}<div class="tags">{kws}</div>
-<div class="chart" style="margin-top:14px">{svgs.ld_strip(n)}</div><div class="small muted">全书位置 {n}/52 · {qr}</div>
-<div class="btns" style="margin-top:14px"><button class="btn" id="reciteBtn">🙈 背诵模式 (R)</button><button class="btn" id="supBtn">🔢 脚注编号</button><button class="btn" data-marks>🖍️ 标记 (M)</button><a class="btn" href="../memory.html#marks" title="标记图例">🗂️ 图例</a><button class="btn" id="readAll">🎧 连续朗读</button><button class="btn pri" id="doneBtn" data-ld="{n}">☑️ 标记已学完</button></div></section>'''
+    hero=f'''<div class="ptool reveal"><h1>{LDI[n]} 主日 {n} · {esc(no['t'])}</h1><span class="chip {p[0]}">{p[3]} {esc(p[1])}</span><span class="chip">❓ {qr}</span><div class="pt-acts"><button class="btn" id="reciteBtn">🙈 背诵</button><button class="btn" id="supBtn">🔢 脚注</button><button class="btn" id="readAll">🎧 朗读</button><button class="btn pri" id="doneBtn" data-ld="{n}">☑️ 已学</button></div></div>'''
     # 1. essence
     keyrefs='　'.join(f'<a href="#q{qnum(q)}" class="chip" style="white-space:nowrap">Q{qnum(q)} · {esc(q["refs"][0].split("；")[0])}</a>' for q in ld['qas'] if q['refs'])+'<span class="src">　（原文脚注首条）</span>'
     bridge=(f'<a class="node" href="{n-1:02d}.html">⬅ 承接<br><b>{esc(ld_label(n-1))}</b></a>' if n>1 else '<span class="node">🚪 全书开端</span>')+'<span class="arr">➜</span>'+f'<span class="node" style="border-color:{c}"><b>{esc(ld_label(n))}</b><br><span class="small">{esc(no["k"])}</span></span><span class="arr">➜</span>'+(f'<a class="node" href="{n+1:02d}.html">引出 ➡<br><b>{esc(ld_label(n+1))}</b></a>' if n<52 else '<span class="node">🙌 阿们：全书结束</span>')
@@ -62,7 +59,7 @@ def ld_page(ld):
     kpi=''.join(f'<div><b>{v}</b>{t}</div>' for v,t in [(len(ld['qas']),'问答'),(nrefs,'经文组'),(nx,'信条对照'),(len(no['kw']),'关键词')])
     wwa=f'<div class="wwa reveal"><div class="w1">{hh(2,"ess-why","💡","为什么重要")}<p>{K(e7["so"])}</p></div><div class="w2">{hh(2,"ess-do","🏃","本周操练")}<p>{K(e7["do"])}</p></div></div>'
     s0=sec('essence','💎',f'精华：主日{n}的骨架',wwa+f'''<div class="grid g2"><div class="card reveal">{hh(2,"ess-core","📌","要义（本站概述，以原文为准）")}<ol class="core">{"".join(f"<li>{KE(x)}</li>" for x in no['core'])}</ol>{hh(3,"ess-kpi","📊","本主日数据")}<div class="kpi mini">{kpi}</div>
-{hh(3,"ess-gold","✨","金句（原文逐字）")}{callout('gold','金句',f'“{esc(gold)}”<span class="src">　—— 原文第{goldq}问（逐字）</span>')}{hh(3,"ess-trap","🚫","易错")}{callout('trap','易错',md(trap)+' '+''.join(f'<span class="chip err">❌ {esc(x)}</span>' for x in no['err']))}{hh(3,"ess-refs","📖","核心经文")}{callout('bible','核心经文',keyrefs)}</div>
+{hh(3,"ess-gold","✨","金句")}{callout('gold','金句',f'“{esc(gold)}”<span class="src">　—— 原文第{goldq}问（逐字）</span>')}{hh(3,"ess-trap","🚫","易错")}{callout('trap','易错',md(trap)+' '+''.join(f'<span class="chip err">❌ {esc(x)}</span>' for x in no['err']))}{hh(3,"ess-refs","📖","核心经文")}{callout('bible','核心经文',keyrefs)}</div>
 <div class="card reveal">{hh(2,"ess-map","🌠","关联星图")}<div class="chart">{svgs.ld_constellation(n,ld,no)}</div><p class="small muted" style="margin:6px 0 0">点节点跳到问答 / 信条；外圈为关键词与比利时信条、多特信经。</p></div></div>
 {kw_matrix(ld,no,c)}<div class="card reveal" style="margin-top:14px">{hh(2,"ess-bridge","🔗","承上启下：在全书中的位置")}<div class="chain bridge">{bridge}</div></div>''')
     # 2. text
@@ -77,7 +74,7 @@ def ld_page(ld):
     acts=''.join(f'<span class="act{" on" if k==act else ""}">{i} {t}</span>' for k,i,t in ACTS)
     qchips=''.join(f'<a class="chip" href="#q{qnum(q)}">Q{qnum(q)}</a>' for q in ld['qas'])
     rungs=[('🌍 圣经大戏',f'<div class="acts">{acts}</div>'),('🤝 圣约阶段',esc(ld_cov(n))),('🏛️ 教义主题',esc(ld_locus(n))),('📘 要理问答',f'{p[3]} {esc(p[1])}'+''.join(f' › {esc(x)}' for x in ld['crumbs'] if not x.startswith('第') or '部' not in x[:4])),('📅 本主日',f'<b>{esc(ld_label(n))}</b> — {esc(no["k"])}'),('❓ 各问',qchips)]
-    zoom='<div class="card reveal zoom">{hh(2,"w-zoom","🔭","从整体到局部：六级缩放")}<ol class="ladder">'+''.join(f'<li style="--i:{i}"><span class="rl">{h}</span><span class="rv2">{v}</span></li>' for i,(h,v) in enumerate(rungs))+'</ol></div>'
+    zoom=f'<div class="card reveal zoom">{hh(2,"w-zoom","🔭","从整体到局部：六级缩放")}<ol class="ladder">'+''.join(f'<li style="--i:{i}"><span class="rl">{h}</span><span class="rv2">{v}</span></li>' for i,(h,v) in enumerate(rungs))+'</ol></div>'
     W=[('big','w-bible','📖','整本圣经'),('cov','w-cov','🤝','圣约神学'),('story','w-story','📚','圣经画面'),('christ','w-christ','✝️','指向基督')]
     PC={'big':'big','cov':'cov','story':'core','christ':'xref'}
     wc=''.join(f'<div class="card pan {PC[k]} reveal">{hh(2,i,ic,t)}<p>{K(F[k])}</p></div>' for k,i,ic,t in W if F[k])
@@ -127,7 +124,7 @@ def ld_page(ld):
     s6=sec('memo','🧠','记忆：卡片 · 排序 · 填空 · 小测',f'''{hh(2,"m-cards","🃏","翻转卡片")}<div class="grid">{cards}</div>{sortq}{cloze}
 {hh(2,"m-quiz","🎯","小测验")}<div class="card quiz reveal" data-ans="{qz[2]}" data-id="ld{n}"><p><b>{esc(qz[0])}</b></p>{opts}<p class="res key"></p></div>''')
     sers=[s for s in SER if s['ld']==n]
-    s7=sec('more','🎧','延伸：ccifellowship.org 要理问答证道',f'<div class="card reveal"><ul class="clean">{"".join(f"<li>🗣️ <a href=\"{s["url"]}\" target=\"_blank\" rel=\"noopener\">{esc(s["title"])}</a></li>" for s in sers)}</ul></div>')
+    s7=sec('more','🎧','延伸：要理问答证道',f'<div class="card reveal"><ul class="clean">{"".join(f"<li>🗣️ <a href=\"{s["url"]}\" target=\"_blank\" rel=\"noopener\">{esc(s["title"])}</a></li>" for s in sers)}</ul></div>')
     prev=f'<a id="prevLd" href="{n-1:02d}.html">⬅ {esc(ld_label(n-1))}</a>' if n>1 else '<a href="../lorddays.html">⬅ 52主日总览</a>'
     nxt=f'<a id="nextLd" class="r" href="{n+1:02d}.html">{esc(ld_label(n+1))} ➡</a>' if n<52 else '<a class="r" href="../memory.html">🧠 去速记中心 ➡</a>'
     body=hero+s0+s1+s2+s3+s4+ld_block(n)+s5+s6+s7+f'<div class="pager">{prev}{nxt}</div>'

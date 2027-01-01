@@ -6,7 +6,7 @@ D=json.load(open(os.path.join(ROOT,'data.json')))
 SER=json.load(open(os.path.join(ROOT,'sermons.json')))
 from notes1 import N as _a; from notes2 import N as _b; from notes3 import N as _c
 N={**_a,**_b,**_c}
-VERSION='v14'; DATE='2026-12-26'
+VERSION='v15'; DATE='2026-12-31'
 REPO='heidelberg-catechism-52-lorddays-GROKstudy'
 CCI='https://ccifellowship.org'
 def esc(s): return html.escape(s,quote=True)
@@ -52,33 +52,33 @@ LOGO='<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGrad
 from notes5 import KQ,T
 from bs4 import BeautifulSoup, NavigableString
 NAV_GROUPS=[
- ('①','📖','要理问答',[
-  ('1.1','index.html','📖','海德堡要理问答','核心全景·罪恩谢·52主日'),
-  ('1.2','lorddays.html','📅','52主日总览','17主题分组·逐主日入口'),
-  ('1.3','essence.html','💎','本质核心','一项认信·一条圣约·一种救恩'),
-  ('1.4','bible.html','🌍','圣经与圣约','四幕剧·圣约链·书卷统计'),
+ ('①','📖','HB',[
+  ('1.1','index.html','📅','52 主日总览','纯精华 · 52主日与129问速查'),
+  ('1.2','analysis.html','📊','52 主日分析','唯一安慰 · 罪恩谢 · 词频与圣约链'),
+  ('1.3','essence.html','💎','本质核心','一项认信 · 一条圣约 · 一种救恩'),
+  ('1.4','bible.html','🌍','圣经与圣约','四幕剧 · 圣约链 · 书卷统计'),
  ]),
- ('②','🧩','圣经专题',[
-  ('2.1','topics.html','🧩','专题总览','14个专题·圣经与圣约线索'),
-  ('2.2','topic-land.html','🌍','地','伊甸·应许之地·新天新地'),
-  ('2.3','topic-family.html','👨‍👩‍👧','家族','家谱·圣约在家庭传承'),
+ ('②','🧩','专题',[
+  ('2.1','topics.html','🧩','专题总览','14个专题 · 圣经与圣约线索'),
+  ('2.2','topic-land.html','🌍','地','伊甸 · 应许之地 · 新天新地'),
+  ('2.3','topic-family.html','👨‍👩‍👧','家族','家谱 · 圣约在家庭传承'),
   ('2.4','topic-seedline.html','🌱','血脉','应许后裔代代相传'),
-  ('2.5','topic-two.html','⚖️','二分','行为与恩典·两亚当·律法福音'),
+  ('2.5','topic-two.html','⚖️','二分','行为与恩典 · 两亚当 · 律法福音'),
   ('2.6','topic-seed.html','🐍','女人后裔与蛇的后裔','两条线的争战与得胜'),
   ('2.7','topic-forty.html','🔢','40','圣经中的四十与计数图'),
-  ('2.8','topic-kingdom.html','👑','王国','神的国·已经与尚未'),
+  ('2.8','topic-kingdom.html','👑','王国','神的国 · 已经与尚未'),
   ('2.9','topic-adam.html','🧬','从亚当到基督','路加与马太两份家谱'),
-  ('2.10','topic-comfort.html','💗','苦难与安慰','唯一安慰·罪恩谢展开'),
+  ('2.10','topic-comfort.html','💗','苦难与安慰','唯一安慰 · 罪恩谢展开'),
   ('2.11','topic-people.html','🧑‍🤝‍🧑','重要人物','圣经与改教关键人物'),
-  ('2.12','topic-law.html','🪨','十诫与律法','律法三重功用·感恩准则'),
-  ('2.13','topic-prayer.html','🙏','主祷文与祷告','感恩首要部分·六项祈求'),
-  ('2.14','topic-sacraments.html','💧','圣礼：洗礼与圣餐','恩约记号印证·四派对照'),
-  ('2.15','topic-charts.html','📊','各类图谱','全站时间线·流程·导图索引'),
+  ('2.12','topic-law.html','🪨','十诫与律法','律法三重功用 · 感恩准则'),
+  ('2.13','topic-prayer.html','🙏','主祷文与祷告','感恩首要部分 · 六项祈求'),
+  ('2.14','topic-sacraments.html','💧','圣礼：洗礼与圣餐','恩约记号印证 · 四派对照'),
+  ('2.15','topic-charts.html','📊','各类图谱','全站时间线 · 流程 · 导图索引'),
  ]),
- ('③','🗺️','历史地图',[
+ ('③','🗺️','背景',[
   ('3.1','history.html','🏰','历史地理','1563海德堡与改教背景'),
   ('3.2','maps.html','🗺️','历史地图集','16组示意图与多源实时地图'),
-  ('3.3','maps-creeds.html','⛪','普世信经地理','尼西亚·迦克墩·早期教会'),
+  ('3.3','maps-creeds.html','⛪','普世信经地理','尼西亚 · 迦克墩 · 早期教会'),
   ('3.4','maps-pfalz.html','🏰','普法尔茨与海德堡','选侯腓特烈三世与1563'),
   ('3.5','maps-reformation.html','🔥','改教与作者','乌尔西努与俄利维亚努'),
   ('3.6','maps-netherland.html','🌷','尼德兰与多特','1618–1619多特大会'),
@@ -87,22 +87,22 @@ NAV_GROUPS=[
   ('3.9','geo-covenant.html','📜','圣约之路','从吾珥到迦南与锡安'),
   ('3.10','geo-gospel.html','✝️','福音与使徒','基督生平与保罗旅程'),
  ]),
- ('④','📜','信条原文',[
+ ('④','📜','相信',[
   ('4.1','texts/index.html','📜','原文中心','三项联合信条与三大信经'),
   ('4.2','texts/hc.html','📜','海德堡要理问答','52主日129问逐字原文'),
   ('4.3','texts/bc.html','🛡️','比利时信条','37条逐字原文'),
   ('4.4','texts/cd.html','🌷','多特信经','五项教义与错谬反驳'),
-  ('4.5','texts/creeds.html','⛪','三大普世信经','使徒·尼西亚·亚他那修'),
+  ('4.5','texts/creeds.html','⛪','三大普世信经','使徒 · 尼西亚 · 亚他那修'),
   ('4.6','compare.html','⚖️','三项信条对比','交叉对照与独有重点'),
  ]),
- ('⑤','🧠','速记工具',[
-  ('5.1','memory.html','🧠','速记中心','骨架·口诀·卡片·测验·朗读'),
+ ('⑤','🧠','记忆',[
+  ('5.1','memory.html','🧠','速记中心','骨架 · 口诀 · 卡片 · 测验 · 朗读'),
   ('5.2','search.html','🔎','全文搜索','跨全站即时检索'),
-  ('5.3','marks.html','🖍️','笔记标记系统','全站标注体系与聚焦'),
+  ('5.3','marks.html','🖍️','标记体系','10套视觉标记与语义说明'),
  ]),
  ('⑥','📚','资料',[
-  ('6.1','sources.html','🔗','资料与说明','CCI来源·参考书目·说明'),
-  ('6.2','changelog.html','🆕','版本更新','v1–v14演进记录'),
+  ('6.1','sources.html','🔗','资料与说明','来源 · 参考书目 · 校验说明'),
+  ('6.2','changelog.html','🆕','版本更新','v1–v15演进记录'),
  ]),
 ]
 NAV=[(it[1],it[2],it[3]) for _,_,_,items in NAV_GROUPS for it in items]
@@ -140,49 +140,96 @@ def md(s):
     s=esc(s)
     for pat,c in MD: s=re.sub(pat,lambda m:f'<span class="{c}">{m.group(1)}</span>',s)
     return s
-GLOSS=[(t,'mk-u') for t in ['恩典之约','行为之约','救赎之约','生命之约','盟约元首','盟约记号','盟约','代赎','归算','称义','成圣','重生','中保','三重职分','收养','预定','拣选','圣礼','圣约','道成肉身','神人二性','降在阴间','圣徒相通','天国的钥匙','教会纪律','律法的第三功用','治死旧人','活出新人','真信心','护理','受膏','大先知','大祭司','君王','记号与印记','属灵的同在','代求','再来','身体复活','永生','好行为','悔改','归正']]+\
-      [(t,'mk-d') for t in ['罗马天主教','罗马教','特伦托','重洗派','路德宗','路德派','亚米念','阿民念','抗辩派','伯拉纠','苏西尼','亚流','变质说','弥撒','普救论','完美主义','律法主义','反律主义','神秘主义','自由主义','成功神学']]+\
-      [(t,'mk-k') for t in ['唯独恩典','唯独信心','唯独基督','唯独圣经','唯一的安慰']]+\
-      [(t,'mk-g') for t in ['安慰','赦罪','永生','应许','白白','平安','得救的确据']]
-HIST=[(t,'mk-p') for t in ['乌尔西努','俄利维亚努','腓特烈三世','腓德烈三世','加尔文','路德','慈运理','布灵格','布塞','墨兰顿','贝扎','拉斯基','达提努斯','阿米念','亚米念','戈马尔','博格曼','拉斯科','约翰·拉斯科','亚伯拉罕','摩西','保罗']]+\
-     [(t,'mk-l') for t in ['海德堡','普法尔茨','巴拉丁','维滕堡','苏黎世','日内瓦','斯特拉斯堡','特里尔','布雷斯劳','埃姆登','多特','多德雷赫特','伦敦','法兰克福','韦塞尔','美因茨','奥格斯堡','荷兰','尼德兰','莱茵河','西奈','耶路撒冷','哥林多','以弗所','罗马','安提阿','腓立比','雅典']]
-HRE=re.compile('|'.join(sorted({re.escape(t) for t,_ in HIST},key=len,reverse=True))+r'|(?<!\d)1[5-6]\d\d(?:[–-]\d{2,4})?年(?:代)?')
-HCL=dict(HIST)
-GRE=re.compile('|'.join(sorted({re.escape(t) for t,_ in GLOSS},key=len,reverse=True)))
-GCL=dict(GLOSS)
-REFRE=re.compile(r'(?<![\u4e00-\u9fa5])(?:创|出|利|民|申|书|士|得|撒上|撒下|王上|王下|代上|代下|拉|尼|斯|伯|诗|箴|传|歌|赛|耶|哀|结|但|何|珥|摩|俄|拿|弥|鸿|哈|番|该|亚|玛|太|可|路|约|徒|罗|林前|林后|加|弗|腓|西|帖前|帖后|提前|提后|多|门|来|雅|彼前|彼后|约壹|约贰|约叁|犹|启)\s?\d+[:：]\d+(?:[\-–,，]\d+)*')
-SKIP_ANC={'cmap','stops','rtl','lmbar','ldlinks','tlm','sortq','clozebox','qa','reading','creed','fc','verb','co-gold','tbl','chip','mn','src','toc','gnav','nomk','legend','mermaid','tools','opt','ld','tabs'}
+# ---------- v15: Continental Reformed semantic annotator (6 semantic categories, 0 text alteration) ----------
+SEM_TERMS = (
+    # 1. mk-core: 本质核心 / 神学枢轴
+    [(w, 'mk mk-core') for w in [
+        '唯独恩典','唯独信心','唯独基督','唯独圣经','唯一的安慰','信实的救主耶稣基督','救主耶稣基督',
+        '完全偿还了我一切的罪债','完全偿还','白白地','白白','因信称义','唯独因信称义','称义','成圣','重生','收养',
+        '三位一体','真神真人','神人二性','唯一的中保','唯一中保','中保','神的主权','神的荣耀','荣耀神',
+        '真信心','圣灵保证','确保我得到永生','永生','得救的确据','救恩','代赎','归算','救赎主','大先知','大祭司','君王',
+        '三重职分','律法的第三功用','蒙恩管道','天国的钥匙','教会纪律','身体复活','道成肉身','护理','预定','拣选',
+        '神的形像','公义和圣洁','赦罪','平安','安慰','真神','永活的神','全能的父','独生子','圣灵'
+    ]] +
+    # 2. mk-cov: 圣约·基督·救赎关键概念
+    [(w, 'mk mk-cov') for w in [
+        '恩典之约','行为之约','工作之约','生命之约','救赎之约','圣约','盟约元首','盟约记号','盟约','记号与印记','记号与印证',
+        '应许的后裔','女人的后裔','蛇的后裔','应许之地','应许','后裔','宝血','十字架','十架','流血','复活','升天','再来','代求',
+        '洗礼','圣洗礼','圣餐','割礼','逾越节','圣礼','福音','新天新地','神的国','天国','教会','圣徒相通','降在阴间',
+        '属灵的同在','神的帐幕','西奈山','伊甸','亚伯拉罕之约','大卫之约','新约','旧约'
+    ]] +
+    # 3. mk-warn: 对照·否定·警诫词
+    [(w, 'mk mk-warn') for w in [
+        '不属于我自己','脱离魔鬼一切的权势','魔鬼一切的权势','罪与愁苦','罪恶与愁苦','绝不能','决不能','断乎不可',
+        '并非','不是……乃是','罗马天主教','罗马教','特伦托','重洗派','路德宗','路德派','亚米念','阿民念','抗辩派',
+        '伯拉纠','苏西尼','亚流','变质说','同质说','弥撒','普救论','完美主义','律法主义','反律主义','神秘主义','自由主义',
+        '偶像崇拜','背约','堕落','咒诅','刑罚','原罪','败坏','试探','凶恶','虚妄','假神','定罪'
+    ]] +
+    # 4. mk-action: 感恩·回应·生活实践
+    [(w, 'mk mk-action') for w in [
+        '甘心乐意地为他而活','甘心乐意','诚心感恩','真心悔改','治死旧人','活出新人','好行为','感恩','悔改','归正',
+        '遵行十诫','顺服','祷告','敬拜','爱神','爱邻舍','彼此相爱','宣讲福音','传扬福音','荣神益人','省察己心','谦卑'
+    ]] +
+    # 5. mk-struct: 结构与层次词
+    [(w, 'mk mk-struct') for w in [
+        '第一件','第二件','第三件','三件事','第一部','第二部','第三部','第一','第二','第三','第四','第五','第六',
+        '首先','其次','最后','一方面','另一方面','总纲','根基','果子','三重','两面','两块法版','序言','结语','颂荣','阿们'
+    ]] +
+    # 6. mk-logic: 逻辑连接词
+    [(w, 'mk mk-logic') for w in [
+        '因此','所以','故此','然而','可是','不过','因为','既然','唯独','惟独','借着','藉着','以致','免得','正如','照样',
+        '虽然','不仅','而且','非但','反而','并且','的确','实在','于是','从而','换言之','就是说','也就是说','而是','乃是'
+    ]]
+)
+# deduplicate keeping first (highest priority)
+_SEM_MAP = {}
+for _w, _c in SEM_TERMS:
+    _SEM_MAP.setdefault(_w, _c)
+SEM_RE = re.compile('|'.join(sorted((re.escape(w) for w in _SEM_MAP), key=len, reverse=True)))
+REFRE = re.compile(r'(?<![\u4e00-\u9fa5])(?:创|出|利|民|申|书|士|得|撒上|撒下|王上|王下|代上|代下|拉|尼|斯|伯|诗|箴|传|歌|赛|耶|哀|结|但|何|珥|摩|俄|拿|弥|鸿|哈|番|该|亚|玛|太|可|路|约|徒|罗|林前|林后|加|弗|腓|西|帖前|帖后|提前|提后|多|门|来|雅|彼前|彼后|约壹|约贰|约叁|犹|启)\s?\d+[:：]\d+(?:[\-–,，]\d+)*')
+SKIP_ANC = {'cmap','stops','rtl','lmbar','ldlinks','tlm','sortq','clozebox','creed','fc','verb','co-gold','tbl','chip','mn','src','toc','gnav','nomk','legend','mermaid','tools','opt','ld','tabs','srcbox','src-common','src-list'}
 def _skip(el):
     for p in el.parents:
-        if p.name in ('a','h1','h2','h3','h4','script','style','svg','button','summary','table','blockquote','code','mark'): return True
-        c=p.get('class') or []
-        if any(x in SKIP_ANC or x.startswith('mk-') for x in c): return True
+        if p.name in ('a','h1','h2','h3','h4','script','style','svg','button','summary','blockquote','code','mark'): return True
+        c = p.get('class') or []
+        if any(x in SKIP_ANC or x.startswith('mk-') or x == 'mk' for x in c): return True
     return False
-HIST_ON=[True]
+HIST_ON = [True]
 def automark(soup):
-    main=soup
-    for blk in main.select('.pan p, .pan li, .card > p, .card li, .tl .card p, .co'):
+    main = soup
+    # Annotate all substantive study paragraphs, list items, callouts, AND Q&A answers (never mutating text, only wrapping phrases)
+    for blk in main.select('.pan p, .pan li, .card > p, .card li, .tl .card p, .co, .qa .a p, .reading p, .tpsec p, .tpsec li'):
         if _skip(blk) and not ('co' in (blk.get('class') or [])): continue
-        used=set(); cnt=[0]; hc=[0]
+        used = set()
+        cat_cnt = {'mk-core':0, 'mk-cov':0, 'mk-warn':0, 'mk-action':0, 'mk-struct':0, 'mk-logic':0}
+        # Budget per block: balanced, rich, never cluttered
+        BUDGET = {'mk-core':3, 'mk-cov':2, 'mk-warn':2, 'mk-action':2, 'mk-struct':2, 'mk-logic':3}
         for tn in list(blk.find_all(string=True)):
-            if not isinstance(tn,NavigableString) or _skip(tn): continue
-            if tn.parent is not blk and any((x.startswith('mk-')) for x in (tn.parent.get('class') or [])): continue
-            s=str(tn); out=[]; pos=0; changed=False
-            hz=[('h',m) for m in HRE.finditer(s)] if HIST_ON[0] else []
-            for kind,m in sorted([('g',m) for m in GRE.finditer(s)]+[('r',m) for m in REFRE.finditer(s)]+hz,key=lambda x:(x[1].start(),x[0]!='g')):
-                if m.start()<pos: continue
-                w=m.group(0)
-                if kind=='r': c='mk-ref'
-                elif kind=='h':
-                    if w in used or hc[0]>=3: continue
-                    c=HCL.get(w,'mk-t'); used.add(w); hc[0]+=1
+            if not isinstance(tn, NavigableString) or _skip(tn): continue
+            if tn.parent is not blk and any((x.startswith('mk-') or x == 'mk') for x in (tn.parent.get('class') or [])): continue
+            s = str(tn)
+            if len(s.strip()) < 2: continue
+            out = []; pos = 0; changed = False
+            matches = sorted(
+                [('r', m) for m in REFRE.finditer(s)] + [('s', m) for m in SEM_RE.finditer(s)],
+                key=lambda x: (x[1].start(), -(x[1].end() - x[1].start()))
+            )
+            for kind, m in matches:
+                if m.start() < pos: continue
+                w = m.group(0)
+                if kind == 'r':
+                    c = 'mk-ref'
                 else:
-                    if w in used or cnt[0]>=4: continue
-                    c=GCL[w]; used.add(w); cnt[0]+=1
-                out.append(esc(s[pos:m.start()])); out.append(f'<span class="{c}">{esc(w)}</span>'); pos=m.end(); changed=True
+                    c = _SEM_MAP[w]
+                    cat = c.split()[-1]
+                    if w in used or cat_cnt[cat] >= BUDGET[cat]: continue
+                    used.add(w); cat_cnt[cat] += 1
+                out.append(esc(s[pos:m.start()]))
+                out.append(f'<span class="{c}">{esc(w)}</span>')
+                pos = m.end(); changed = True
             if changed:
                 out.append(esc(s[pos:]))
-                frag=BeautifulSoup(''.join(out),'html.parser')
+                frag = BeautifulSoup(''.join(out), 'html.parser')
                 tn.replace_with(frag)
 def number(soup):
     els=[]
@@ -274,7 +321,7 @@ def callout(kind,label,html_):
     return f'<div class="co co-{kind} nolv"><b class="lab">{label}</b>{html_}</div>'
 def _item_on(h, path):
     if h==path: return True
-    if h=='lorddays.html' and path.startswith('ld/'): return True
+    if h=='index.html' and (path.startswith('ld/') or path=='lorddays.html'): return True
     if h=='texts/hc.html' and path=='texts/hc-all.html': return True
     return False
 
@@ -318,10 +365,26 @@ THEME_CARD={'night':'#131c36','dawn':'#fffdf8','forest':'#11281e','grape':'#2217
 THEME_FG={'night':'#e9edf8','dawn':'#2b2418','forest':'#e4f3ea','grape':'#f3edfc','ocean':'#0e2436','sakura':'#2e1520','citrus':'#17240f','ember':'#fbeee4','aurora':'#e3f7f8','sumi':'#1c1b19'}
 def theme_buttons(cls=''):
     return ''.join(f'<button type="button" role="radio" aria-checked="false" data-theme-set="{k}"{cls}><span class="sw" style="--a:{a};--b:{b};--c2:{c};--cd:{THEME_CARD[k]};--tf:{THEME_FG[k]}"><b>Aa</b><i></i><i></i></span><span class="tn">{i} {t}</span></button>' for k,i,t,a,b,c,_ in THEMES)
+MK_STYLES=[
+ ('pastel','🌸','清雅荧光','柔和水彩底色 + 清爽彩字'),
+ ('ink','🖋️','神学彩墨','宝石色文字 + 精细下划线'),
+ ('pill','💊','结构胶囊','逻辑结构圆胶囊 + 核心暖底'),
+ ('editorial','📰','双色底纹','杂志双色色带 + 左侧色条'),
+ ('pen','✏️','手账划线','双线/波浪/虚线手账笔触'),
+ ('typo','🔠','层级缩放','核心放大加粗 + 连接词微徽标'),
+ ('morandi','🎨','日系莫兰迪','低饱和莫兰迪柔雅色系'),
+ ('flash','⚡','高对比速背','强视觉区分 · 适合快读速背'),
+ ('rubric','📜','古卷朱批','改教古卷朱红/靛青/古铜批注'),
+ ('glow','✨','极简微光','核心半底荧光 + 轻柔文字着色'),
+ ('off','🧽','纯净无标','关闭全部标记，纯净阅读'),
+]
+def mk_buttons():
+    return ''.join(f'<button type="button" role="radio" aria-checked="false" data-mks-set="{k}"><span class="mki">{ic}</span><span class="mkt"><b>{esc(nm)}</b><small>{esc(desc)}</small></span></button>' for k,ic,nm,desc in MK_STYLES)
+MKPICK='<div class="mkp" id="mkp"><button class="ibtn" id="marksBtn" aria-haspopup="true" aria-expanded="false" aria-controls="mkpop" title="标记体系（10套风格+关 · M键切换）" aria-label="标记体系">🖍️</button><div class="mkpop" id="mkpop" role="radiogroup" aria-label="标记体系"><h5>🖍️ 标记体系 · 10套风格一键切换</h5>'+mk_buttons()+'</div></div>'
 THPICK='<div class="thp" id="thp"><button class="ibtn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="thpop" title="配色主题（10 套）" aria-label="配色主题">🎨</button><div class="thpop" id="thpop" role="radiogroup" aria-label="配色主题"><h5>🎨 配色主题 · 自动保存</h5>'+theme_buttons()+'</div></div>'
 _TC=json.dumps({k:tc for k,_,_,_,_,_,tc in THEMES})
 HEADJS=('try{var d=document.documentElement,L=localStorage,n=navigator,q=location.search,M=function(x){return matchMedia(x).matches};'
- 'var mk=JSON.parse(L.getItem("hc-marks"));mk=mk===false?"off":(mk==="core"||mk==="off")?mk:"all";if(mk!=="all")d.classList.add(mk==="off"?"mkoff":"mkcore");'
+ 'var mks=JSON.parse(L.getItem("hc-mks"));if(!/^(pastel|ink|pill|editorial|pen|typo|morandi|flash|rubric|glow|off)$/.test(mks||""))mks="pastel";d.dataset.mks=mks;if(mks==="off")d.classList.add("mkoff");'
  'var t=JSON.parse(L.getItem("hc-theme"));t={dark:"night",light:"dawn"}[t]||t;'
  'if(!/^('+'|'.join(t[0] for t in THEMES)+')$/.test(t||""))t=M("(prefers-color-scheme: light)")?"dawn":"night";d.dataset.theme=t;'
  'var TC='+_TC+';document.querySelector("meta[name=theme-color]").content=TC[t];'
@@ -476,11 +539,11 @@ def page(path,title,body,desc='',head=''):
 <link rel="icon" href="data:image/svg+xml,{esc(LOGO.replace('class="logo" ','').replace('#','%23'))}">
 <link rel="stylesheet" href="{pre}assets/css/style.css"><script type="speculationrules">{{"prefetch":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"selector_matches":"a[href^='#'],a[target=_blank],a[download]"}}}}]}},"eagerness":"moderate"}}],"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"selector_matches":"a[href^='#'],a[target=_blank],a[download]"}}}}]}},"eagerness":"conservative"}}]}}</script>{head}</head><body>
 <div class="sky" aria-hidden="true"><i></i></div>
-<header class="topbar"><button class="ibtn" id="tocBtn" title="显示/隐藏目录 (T)" aria-label="目录">☰</button><a class="brand" href="{pre}index.html">{LOGO}<b>海德堡要理问答</b></a><nav class="nav" aria-label="全站导航">{navh}</nav><a class="vbadge" href="{pre}changelog.html" title="版本更新记录">{VERSION} · {DATE}</a><button class="ibtn" id="marksBtn" data-marks title="笔记标记：全部 / 仅核心 / 关 (M)" aria-label="笔记标记（循环切换）">🖍️</button>{THPICK}</header>
+<header class="topbar"><button class="ibtn" id="tocBtn" title="显示/隐藏目录 (T)" aria-label="目录">☰</button><a class="brand" href="{pre}index.html" title="52 主日总览" aria-label="52 主日总览">{LOGO}</a><nav class="nav" aria-label="全站导航">{navh}</nav>{MKPICK}{THPICK}</header>
 <div class="progress"></div><div class="backdrop"></div>
 <div class="layout"><aside class="side" id="side"><div class="scroll"><div class="toch"><h4>📑 本页目录</h4><button type="button" class="tocx" id="tocClose" aria-label="隐藏目录" title="隐藏目录 (T)">✕</button></div><div class="toclv" role="group" aria-label="目录展开层级"><span>展开</span><button type="button" id="tocCollapse" data-lv="1" aria-pressed="false" title="只看一级">1级</button><button type="button" data-lv="2" aria-pressed="false" title="展开到二级">2级</button><button type="button" data-lv="3" aria-pressed="false" title="展开到三级">3级</button><button type="button" id="tocExpand" data-lv="9" aria-pressed="false" title="全部展开">全部</button></div><input id="tocSearch" class="tocsearch" placeholder="🔍 过滤目录与全站页面…" aria-label="过滤目录"><nav id="toc" class="toc" aria-label="本页目录">{tochtml}</nav><hr class="sdiv">{gnav(pre,path)}</div><div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度" tabindex="0" title="拖动调整宽度（双击恢复默认）"></div></aside>
 <main id="main"><div class="wrap">{body}
-<footer class="foot"><a href="#srcnotes">📚 资料来源与说明</a> · <a href="{pre}sources.html">资料中心</a> · <a href="{pre}changelog.html">版本 {VERSION} · {DATE}</a> · <a href="https://github.com/07-Je-Grok-Love-Personal-20260928/{REPO}">GitHub 源码</a></footer>
+<footer class="foot"><a href="#srcnotes">📚 资料来源与说明</a> · <a href="{pre}sources.html">资料中心</a> · <a class="vbadge foot-vb" href="{pre}changelog.html" title="版本更新记录">{VERSION} · {DATE}</a> · <a href="https://github.com/07-Je-Grok-Love-Personal-20260928/{REPO}">GitHub 源码</a></footer>
 </div></main></div>
 <nav class="fab navc" id="navc" aria-label="快捷导航"><div class="nv-items" id="nvItems"><button type="button" class="nb" data-nv="back" title="后退 ( [ )" aria-label="后退">←</button><button type="button" class="nb" data-nv="fwd" title="前进 ( ] )" aria-label="前进">→</button><a class="nb" href="{pre}index.html" data-nv="home" title="主页 (H)" aria-label="主页">⌂</a><button type="button" class="nb" id="topBtn" data-nv="top" title="到顶部 (G)" aria-label="到顶部">↑</button><button type="button" class="nb" data-nv="bottom" title="到底部 (Shift+G)" aria-label="到底部">↓</button><button type="button" class="nb" data-nv="help" title="快捷键 (?)" aria-label="快捷键说明">⌨</button></div><button type="button" class="nb nv-tg" id="nvTg" aria-expanded="false" aria-controls="nvItems" title="快捷导航 (N)" aria-label="快捷导航">🧭</button></nav>
 <div id="srefpop" role="dialog" aria-modal="true" aria-labelledby="sref-title" hidden></div>

@@ -1,3 +1,4 @@
+import glob
 # v7 post-build: (1) inline the (minified) stylesheet into every page → no render-blocking CSS request;
 # (2) write sw.js whose cache name is a hash of the whole build (each deploy = fresh cache, old caches deleted).
 import os,re,hashlib,json
@@ -52,3 +53,16 @@ open(os.path.join(SITE,"robots.txt"),"w").write("User-agent: *\nAllow: /\nSitema
 import fetch_rcuv
 fetch_rcuv.main()
 print('inlined css into',n,'pages ·',len(css),'bytes · sw',ver)
+
+# v15: automated template/code-leak gate across ALL built HTML files
+LEAK_PAT = re.compile(r'\{hh\(|\{esc\(|\{callout\(|\{md\(')
+leaks = []
+all_html = glob.glob(SITE+"/**/*.html", recursive=True)
+for f in all_html:
+    raw = open(f, encoding='utf-8').read()
+    m = LEAK_PAT.search(raw)
+    if m:
+        leaks.append((os.path.relpath(f, SITE), m.group(0)))
+if leaks:
+    raise SystemExit(f'FATAL: template code leak detected in {len(leaks)} file(s): {leaks[:5]}')
+print('template leak gate: 0 leaks across', len(all_html), 'HTML files')

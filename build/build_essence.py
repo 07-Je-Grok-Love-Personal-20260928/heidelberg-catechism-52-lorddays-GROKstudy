@@ -90,10 +90,7 @@ def mermaid_cov():
 </div>'''
 
 def build():
-    hero='''<section class="hero reveal"><div class="tags"><span class="chip i">💎 本质核心</span><span class="chip d">欧陆改革宗 · 三项联合信条</span><span class="chip g">圣经神学 · 圣约神学</span></div>
-<h1>一项认信 · 一条圣约 · 一种救恩</h1>
-<p class="lead">不增加枝节，只把要理问答已经说清的事说透：教会公开认什么，圣经的故事怎样走完，圣灵怎样把基督施行在人身上。</p>
-<div class="btns" style="margin-top:16px"><a class="btn pri" href="#film">🎬 五幕记住安慰</a><a class="btn" href="maps-creeds.html#m-creeds">⛪ 信经地理</a><a class="btn" href="geo-covenant.html#m-cov">📜 圣约之路</a><a class="btn" href="maps-netherland.html#m-belgic">🛡️ 比利时信条之路</a></div></section>'''
+    hero=''
 
     body=hero
     body+=sec('film','🎬','一、三十秒记住：唯一的安慰（五幕讲解）',

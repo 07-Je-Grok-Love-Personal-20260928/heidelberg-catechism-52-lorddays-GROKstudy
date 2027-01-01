@@ -12,7 +12,7 @@ for s in D['cd']:
 for c in D['creeds']: idx.append(dict(k='普世信经',t=c['title'],x=plain(' '.join(c['text'])),u=f'texts/creeds.html#{c["slug"]}'))
 os.makedirs(SITE+'/assets/data',exist_ok=True)
 json.dump(idx,open(SITE+'/assets/data/search.json','w'),ensure_ascii=False,separators=(',',':'))
-srch=f'''<section class="hero reveal"><span class="chip">🔎 全文搜索</span><h1>搜索三项联合信条与普世信经</h1><p class="lead">在 129 个问答、37 条比利时信条、多特信经全部条文、三大信经以及本站 52 篇解读中检索。</p>
+srch=f'''<section class="card reveal">
 <input id="q" class="tocsearch" style="font-size:17px;padding:12px 16px;margin-top:10px" placeholder="例如：安慰、称义、圣餐、拣选、阿们" autofocus>
 <div class="btns" id="kinds" style="margin-top:10px"></div></section>
 <section class="sec"><h2 id="search-how"><span class="ico">🧭</span>怎样检索</h2><h3 id="search-q"><span class="ico">⌨️</span>输入关键字，结果即时过滤</h3><h4 id="search-eg"><span class="ico">💡</span>例如：安慰、称义、圣餐、拣选、阿们</h4><h3 id="search-kind"><span class="ico">🗂️</span>按文献种类筛选</h3><p class="small muted">用上方按钮限定：海德堡、比利时信条、多特信经、普世信经或解读。</p></section>
@@ -177,8 +177,19 @@ v6changes=['⚡ 流畅度重做（针对“页面有些卡顿”）：几乎移�
 '📊 新可视化：52 主日 × 信条交叉引用热力图（52 主日总览）、五个时期甘特图（历史页）、主日数据卡（问答数 / 经文组 / 信条对照 / 关键词），首页主题色板。',
 '✅ 校验：原文逐字 0 差异（2094 段 + 53 条金句）；4 个宽度无溢出；Playwright 测试；6× CPU 降速 + 手机仿真滚动帧率与 Lighthouse 的 v5 → v6 对比见 README。']
 lnk=lambda L:''.join(f'<li>{esc(t)}：<a href="{u}" target="_blank" rel="noopener">{u}</a></li>' for t,u in L)
-ch=f'''<section class="hero reveal"><span class="chip g">🆕 版本记录</span><h1>更新记录 Changelog</h1><p class="lead">当前版本：<b class="key">{VERSION}</b> · {DATE}</p></section>'''
-ch+=sec('v14','🚀',f'v14 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v14changes)}</ul><h3>🌐 v14 部署（新域名；保留 v13 及全部旧版站点）</h3>{hh(3,"v14-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V14)}<li>Release：<a href="{REL}v14">{REL}v14</a></li></ul></div>')
+ch=''
+V15_ITEMS=[
+'📐 全站 100% 横向铺满：解除问答卡片、正文段落、简介等处的窄栏 max-width 限制，文字自然铺满整行后再换行，消除右侧留白。',
+'🐛 模板代码泄漏清零与构建门禁：修复 52 主日页 w-zoom 模板表达式 与历史页 tl-gantt 模板表达式 共 53 处原始模板泄漏，并在 finalize.py 新增全站 HTML 泄漏扫描门禁。',
+'▸ 折叠图标同行合并：全站所有 details/summary 折叠三角与标题合并至同一水平行。',
+'📊 全部 Mermaid 流程图主题适配：彻底消除浅色/深色主题下的全黑节点框、不可见文字与实心黑箭头，全站 10 套主题清晰可读。',
+'🧹 清理全站冗余大横幅：移除专题、原文中心、全文、主日、地图等页顶部重复臃肿的英雄横幅，打开即直达学习内容。',
+'📚 来源说明全部沉底：移除正文中全部（ccifellowship.org 原文）等内联出处标签，统一收归页底可折叠「资料来源与说明」；信条原文仍保持 0 差异逐字校验。',
+'📱 顶部导航与结构重构：手机版顶部导航完整可用；顶栏精简为 HB / 专题 / 背景 / 相信 / 记忆 / 资料，版本号移至页脚；HB 1.1（首页）为纯粹 52 主日与 129 问总览精华，1.2 为 52 主日综合分析。',
+'🖍️ 标记体系全面升级：基于欧陆改革宗语义标注（核心/逻辑/结构/圣约/对照/回应），内置 10 套风格迥异的一键切换标记体系 + 纯净无标（共 11 项，M 键循环）。',
+]
+ch+=sec('v15','🚀',f'v15 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V15_ITEMS)}</ul></div>')
+ch+=sec('v14','📦','v14 · 2026-12-26',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v14changes)}</ul><h3>🌐 v14 部署（新域名；保留 v13 及全部旧版站点）</h3>{hh(3,"v14-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V14)}<li>Release：<a href="{REL}v14">{REL}v14</a></li></ul></div>')
 ch+=sec('v13','📦','v13 · 2026-12-11',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v13changes)}</ul><h3>🌐 v13 部署（新域名；保留 v12.3 / v12.2 / v12.1 / v12 站点）</h3>{hh(3,"v13-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V13)}<li>Release：<a href="{REL}v13">{REL}v13</a></li></ul></div>')
 ch+=sec('v12.3','🚀',f'v12.3 · 2026-12-05',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v12_3changes)}</ul><h3>🌐 v12.3 部署（新域名；保留 v12.2 / v12.1 / v12 / v11 / v10 站点）</h3>{hh(3,"v123-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V12_3)}<li>Release：<a href="{REL}v12.3">{REL}v12.3</a></li></ul></div>')
 ch+=sec('v12.2','🚀',f'v12.2 · 2026-12-05',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v12_2changes)}</ul><h3>🌐 v12.2 部署（新域名；保留 v12.1 / v12 / v11 / v10 站点）</h3>{hh(3,"v122-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V12_2)}<li>Release：<a href="{REL}v12.2">{REL}v12.2</a></li></ul></div>')

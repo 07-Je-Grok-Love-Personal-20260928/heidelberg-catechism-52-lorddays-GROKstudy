@@ -71,8 +71,7 @@ def story(paras):
     return ''.join(f'<p>{md(x)}</p>' for x in paras)
 
 def hero(t):
-    return (f'<section class="hero reveal hero-map short tp-hero" style="--c:var({t["c"]})"><span class="chip">{t["ico"]} 专题</span>'
-            f'<h1>{esc(t["title"])}</h1><p class="lead">{esc(t["lead"])}</p>{chips(t["id"])}</section>')
+    return f'<div class="ptool reveal"><h1>{t["ico"]} {esc(t["title"])}</h1>{chips(t["id"])}</div>'
 
 def thumb(t):
     """Card thumbnail: a small themed SVG (no live map)."""
@@ -841,11 +840,7 @@ def page_charts():
     return body
 
 def page_hub():
-    hero_=('<section class="hero reveal hero-map"><span class="chip d">🧩 专题 · 圣经神学 · 圣约神学</span>'
-           '<h1>圣经与圣约专题</h1>'
-           '<p class="lead">地、家族、血脉、二分、女人后裔与蛇的后裔、40、王国、从亚当到基督、苦难与安慰、重要人物，以及十诫与律法、主祷文与祷告、圣礼与各类图谱索引。</p>'
-           f'<div class="kpi"><div><b>{len(TOPICS)}</b>个专题页</div><div><b>{len(gallery_items())}</b>项专题图谱</div><div><b>{len(MD.MAPS)}</b>组地图</div></div>'
-           +chips('hub')+'</section>')
+    hero_=''
     body=hero_+S('tp-grid','🧭','选择一个专题',cards(TOPICS))
     rows=''.join(f'<li><a href="{t["file"]}">{t["ico"]} <b>{esc(t["title"])}</b></a> <span class="small muted">{esc(t["sub"])}</span></li>' for t in TOPICS)
     body+=S('tp-list','🗂️','专题一览','<div class="card reveal"><ul class="clean">'+rows+'</ul></div>')
