@@ -6,7 +6,7 @@ D=json.load(open(os.path.join(ROOT,'data.json')))
 SER=json.load(open(os.path.join(ROOT,'sermons.json')))
 from notes1 import N as _a; from notes2 import N as _b; from notes3 import N as _c
 N={**_a,**_b,**_c}
-VERSION='v16'; DATE='2027-01-01'
+VERSION='v17'; DATE='2027-01-02'
 REPO='heidelberg-catechism-52-lorddays-GROKstudy'
 CCI='https://ccifellowship.org'
 def esc(s): return html.escape(s,quote=True)
@@ -102,7 +102,7 @@ NAV_GROUPS=[
  ]),
  ('⑥','📚','资料',[
   ('6.1','sources.html','🔗','资料与说明','来源 · 参考书目 · 校验说明'),
-  ('6.2','changelog.html','🆕','版本更新','v1–v16演进记录'),
+  ('6.2','changelog.html','🆕','版本更新','v1–v17演进记录'),
  ]),
 ]
 NAV=[(it[1],it[2],it[3]) for _,_,_,items in NAV_GROUPS for it in items]
@@ -198,7 +198,7 @@ HIST_ON = [True]
 def automark(soup):
     main = soup
     # Annotate all substantive study paragraphs, list items, callouts, AND Q&A answers (never mutating text, only wrapping phrases)
-    for blk in main.select('.pan p, .pan li, .card > p, .card li, .tl .card p, .co, .qa .a p, .reading p, .tpsec p, .tpsec li'):
+    for blk in main.select('.pan p, .pan li, .card > p, .card li, .tl .card p, .co, .qa .a p, .qa-acc .a p, .reading p, .tpsec p, .tpsec li'):
         if _skip(blk) and not ('co' in (blk.get('class') or [])): continue
         used = set()
         cat_cnt = {'mk-core':0, 'mk-cov':0, 'mk-warn':0, 'mk-action':0, 'mk-struct':0, 'mk-logic':0}
@@ -680,10 +680,10 @@ def qa_html(q,c,anchor=True,tools=True,lv=None,marks=True):
     a=''.join(f'<p>{p}</p>' for p in ps)
     refs=''.join(f'<li>{esc(r)}</li>' for r in q['refs'])
     rd=f'<details><summary>📖 经文出处（{len(q["refs"])}）</summary><ol class="refs">{refs}</ol></details>' if q['refs'] else ''
-    t='<div class="tools"><button data-speak title="朗读">🔊</button><button data-copy title="复制">📋</button></div>' if tools else ''
+    t=''
     short=re.sub(r'^\d+[．.]\s*问：','',q['q'])
-    lva=f' data-lv="{lv}" data-toc="Q{n} {esc(short)}"' if lv else ''
-    return f'<div class="qa reveal" id="q{n}" style="--c:{c}"{lva}>{t}<div class="q"><span class="qn">Q{n}</span><span>{qtext}</span></div><div class="a">{a}</div>{rd}</div>'
+    lva=f' data-lv="{lv}" data-toc="第{n}问 {esc(short)}"' if lv else ''
+    return f'<div class="qa reveal" id="q{n}" style="--c:{c}"{lva}><div class="q"><span>{qtext}</span></div><div class="a">{a}</div>{rd}</div>'
 
 # ===== v5: canonical whole-Bible mapping (study labels, not confessional text) =====
 ACTS=[('cr','🌅','创造'),('fa','🍎','堕落'),('re','✝️','救赎'),('co','👑','完成'),('rs','🙌','回应')]

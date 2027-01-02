@@ -1307,3 +1307,23 @@ html[data-mks=chain] .mk-action,html[data-mks=chain] .mk-g{color:var(--mc-action
 
 @media(max-width:480px){.cfgpop{position:fixed;left:8px;right:8px;top:calc(var(--top) + 6px);width:auto;max-height:calc(100dvh - var(--top) - 16px)}}
 #srefpop{background:color-mix(in srgb,var(--card) 96%,transparent)!important}
+
+/* ===== v17: clean reading headings, in-place expandable 129 Q&A accordions on 1.1, silky scroll ===== */
+.ptext-h{margin:0 0 14px;font-size:clamp(21px,2.5vw,27px);font-family:var(--serif);line-height:1.3}
+.ld-ess{content-visibility:auto;contain-intrinsic-size:1px 190px}
+.ld-ess-ttl{font-weight:800;font-size:15.5px;color:var(--fg)}
+.ld-ess-go{font-size:12.5px;font-weight:700;color:var(--deliv);white-space:nowrap;text-decoration:none}
+.ld-ess-go:hover{text-decoration:underline}
+.ld-ess-qs{margin:4px 0 0;padding:6px 0 0;border-top:1px dashed var(--bd);display:flex;flex-direction:column;gap:5px}
+.qa-acc{border-radius:10px;background:color-mix(in srgb,var(--card2) 55%,transparent);border:1px solid transparent;transition:border-color .15s,background .15s}
+.qa-acc[open]{background:var(--card);border-color:color-mix(in srgb,var(--c,var(--deliv)) 38%,var(--bd));padding-bottom:6px}
+.qa-acc>summary.qa-acc-q{padding:6px 9px;font-size:14.5px;font-weight:700;color:var(--fg);line-height:1.5;cursor:pointer;display:flex;align-items:flex-start;gap:7px;flex-wrap:nowrap}
+.qa-acc>summary.qa-acc-q::before{margin-top:4px;color:var(--c,var(--deliv))}
+.qa-acc[open]>summary.qa-acc-q{color:var(--c,var(--deliv));border-bottom:1px dashed var(--bd)}
+.qa-acc-body{padding:8px 11px 4px}
+.qa-acc-body .a{width:100%;max-width:none;font-size:15.5px;line-height:1.8;color:var(--fg)}
+.qa-acc-body .a p{margin:0 0 .6em;width:100%;max-width:none}
+.qa-acc-body .a p:last-child{margin-bottom:0}
+.qa-refs{margin-top:8px;padding-top:6px;border-top:1px dotted var(--bd);font-size:13.5px}
+.qa-refs>summary{color:var(--muted);font-weight:600}
+.qa-refs ol.refs{margin:6px 0 2px;padding-left:20px;color:var(--muted);line-height:1.65}

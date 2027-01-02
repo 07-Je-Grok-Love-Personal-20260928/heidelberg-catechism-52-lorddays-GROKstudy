@@ -61,7 +61,7 @@ deck=[]
 for ld in D['hc']:
     c=part(ld['n'])[2]
     for q in ld['qas']:
-        deck.append(f'<div class="fc" data-p="{part(ld["n"])[0]}" data-q="{qnum(q)}" style="--c:{c}"><div class="in"><div class="f"><div class="small muted">{LDI[ld["n"]]} 主日{ld["n"]} · {esc(N[ld["n"]]["t"])}</div><div class="big">Q{qnum(q)}</div><div>{esc(re.sub(r"^\d+[．.]\s*问：","",q["q"]))}</div></div><div class="b">{"".join(f"<p>{x}</p>" for x in q["a"])}</div></div></div>')
+        deck.append(f'<div class="fc" data-p="{part(ld["n"])[0]}" data-q="{qnum(q)}" style="--c:{c}"><div class="in"><div class="f"><div class="small muted">{LDI[ld["n"]]} 主日{ld["n"]} · {esc(N[ld["n"]]["t"])}</div><div class="big">第{qnum(q)}问</div><div>{esc(re.sub(r"^\d+[．.]\s*问：","",q["q"]))}</div></div><div class="b">{"".join(f"<p>{x}</p>" for x in q["a"])}</div></div></div>')
 quiz=''.join(f'<div class="card quiz" data-p="{part(n)[0]}" data-q="{n}" data-ans="{N[n]["quiz"][2]}" data-id="ld{n}"><div class="small muted">{esc(ld_label(n))}</div><p><b>{esc(N[n]["quiz"][0])}</b></p>{"".join(f"<button class=\"opt\">{"ABCD"[i]}. {esc(o)}</button>" for i,o in enumerate(N[n]["quiz"][1]))}<p class="res key"></p></div>' for n in range(1,53))
 mrows=''.join(f'<tr><td style="color:{part(n)[2]};font-weight:800">{n}</td><td>{LDI[n]} {esc(N[n]["t"])}</td><td class="key">{esc(N[n]["k"])}</td><td>{"、".join(esc(k) for k in N[n]["kw"])}</td></tr>' for n in range(1,53))
 mem=''

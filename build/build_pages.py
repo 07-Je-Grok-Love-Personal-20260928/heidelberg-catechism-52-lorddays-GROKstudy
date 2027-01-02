@@ -145,14 +145,21 @@ page('bible.html','圣经神学与圣约神学',bib,'从整本圣经与圣约神
 # ---------------- LORDDAYS
 # v15: 1.1 52 主日总览 (index.html) — pure essence ONLY, NO hero, NO "一、全部主日" heading, directly listing all 52 LDs + every question
 def ld_essence_all():
-    grps=[('i','💜 引言（主日 1 · Q1–Q2）',range(1,2)),('m','💔 第一部分：人的愁苦（主日 2–4 · Q3–Q11）',range(2,5)),('d','✝️ 第二部分：人的得救（主日 5–31 · Q12–Q85）',range(5,32)),('g','🌿 第三部分：感恩（主日 32–52 · Q86–Q129）',range(32,53))]
-    out=['<div class="ptool reveal"><div class="btns"><button class="btn pri" data-part="all">全部 52</button><button class="btn" data-part="i">💜 引言</button><button class="btn" data-part="m">💔 愁苦</button><button class="btn" data-part="d">✝️ 得救</button><button class="btn" data-part="g">🌿 感恩</button></div><input id="ldFilter" class="tocsearch" style="max-width:280px;margin:0;margin-left:auto" placeholder="🔍 搜主日/问答/关键词"></div>']
+    grps=[('i','💜 引言（主日 1）',range(1,2)),('m','💔 第一部分：人的愁苦（主日 2–4）',range(2,5)),('d','✝️ 第二部分：人的得救（主日 5–31）',range(5,32)),('g','🌿 第三部分：感恩（主日 32–52）',range(32,53))]
+    out=[]
     for code,label,rng in grps:
         cards=[]
         for n in rng:
-            ld=D['hc'][n-1]; p=part(n); a,b=qrange(ld)
-            qitems=''.join(f'<li><a href="ld/{n:02d}.html#q{qnum(q)}"><span class="qn">Q{qnum(q)}</span>{esc(re.sub(r"^\d+\.\s*问[:：]?\s*","",q["q"]))}</a></li>' for q in ld['qas'])
-            cards.append(f'<article class="ld-ess" data-ld-card="{n}" data-p="{p[0]}" style="--c:{p[2]}"><div class="ld-ess-top"><a href="ld/{n:02d}.html">{LDI[n]} 主日 {n} · {esc(N[n]["t"])}</a><span class="ld-ess-qr">Q{a}{"–"+str(b) if b!=a else ""}</span></div><p class="ld-ess-k">{esc(N[n]["k"])}</p><ul class="ld-ess-qs">{qitems}</ul></article>')
+            ld=D['hc'][n-1]; p=part(n)
+            qblocks=[]
+            for q in ld['qas']:
+                qn=qnum(q)
+                ps=mark_answer(qn, q['a'])
+                ans=''.join(f'<p>{x}</p>' for x in ps)
+                refs=''.join(f'<li>{esc(r)}</li>' for r in q['refs'])
+                rd=f'<details class="qa-refs"><summary>📖 经文出处（{len(q["refs"])}）</summary><ol class="refs">{refs}</ol></details>' if q['refs'] else ''
+                qblocks.append(f'<details class="qa-acc" id="q{qn}"><summary class="qa-acc-q">{esc(q["q"])}</summary><div class="qa-acc-body"><div class="a">{ans}</div>{rd}</div></details>')
+            cards.append(f'<article class="ld-ess" data-ld-card="{n}" data-p="{p[0]}" style="--c:{p[2]}"><div class="ld-ess-top"><span class="ld-ess-ttl">{LDI[n]} 主日 {n} · {esc(N[n]["t"])}</span><a class="ld-ess-go" href="ld/{n:02d}.html">深度解析 →</a></div><p class="ld-ess-k">{esc(N[n]["k"])}</p><div class="ld-ess-qs">{"".join(qblocks)}</div></article>')
         out.append(f'<div class="ld-ess-grp" data-p="{code}"><h2 class="ld-ess-h" id="part-{code}">{label}</h2><div class="ld-ess-grid">{"".join(cards)}</div></div>')
     return ''.join(out)
 
@@ -163,7 +170,7 @@ page('lorddays.html','52 主日总览',home_11,'海德堡要理问答 52 主日�
 
 # v15: 1.2 52 主日分析 (analysis.html) — combined analytical content from old 1.1 + old 1.2
 lds=idx
-rows=''.join(f'<tr><td><a href="ld/{ld["n"]:02d}.html">{LDI[ld["n"]]} 主日{ld["n"]}</a></td><td>Q{qrange(ld)[0]}–{qrange(ld)[1]}</td><td><span class="chip {part(ld["n"])[0]}">{part(ld["n"])[1]}</span></td><td>{esc(" › ".join(ld["crumbs"][1:]) or "—")}</td><td>{"、".join(str(x) for x in N[ld["n"]]["bc"]) or "—"}</td><td>{len(N[ld["n"]]["cd"]) or "—"}</td><td>{"、".join(str(x) for x in N[ld["n"]]["wsc"]) or "—"}</td></tr>' for ld in D['hc'])
+rows=''.join(f'<tr><td><a href="ld/{ld["n"]:02d}.html">{LDI[ld["n"]]} 主日{ld["n"]}</a></td><td>第{qrange(ld)[0]}–{qrange(ld)[1]}问</td><td><span class="chip {part(ld["n"])[0]}">{part(ld["n"])[1]}</span></td><td>{esc(" › ".join(ld["crumbs"][1:]) or "—")}</td><td>{"、".join(str(x) for x in N[ld["n"]]["bc"]) or "—"}</td><td>{len(N[ld["n"]]["cd"]) or "—"}</td><td>{"、".join(str(x) for x in N[ld["n"]]["wsc"]) or "—"}</td></tr>' for ld in D['hc'])
 def term_bars():
     """v9: where each core doctrine word is concentrated — counted in the verbatim Q&A text, stacked by the catechism's 4 parts."""
     TERMS=['基督','信','恩典','罪','圣灵','安慰','律法','祷告','赦免','永生','福音','悔改','感恩','圣礼','洗礼','圣餐','称义','顺服','邻舍','国度','爱','救赎']

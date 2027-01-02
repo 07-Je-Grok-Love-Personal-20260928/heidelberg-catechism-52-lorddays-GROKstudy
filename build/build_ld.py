@@ -34,7 +34,7 @@ def kw_matrix(ld,no,c):
     M=[[cnt(k,q) for q in qs] for k in kws]
     if not any(any(r) for r in M): return ''
     mx=max(max(r) for r in M) or 1
-    head='<tr><th scope="col">关键词</th>'+''.join(f'<th scope="col"><a href="#q{qnum(q)}">Q{qnum(q)}</a></th>' for q in qs)+'<th scope="col">合计</th></tr>'
+    head='<tr><th scope="col">关键词</th>'+''.join(f'<th scope="col"><a href="#q{qnum(q)}">第{qnum(q)}问</a></th>' for q in qs)+'<th scope="col">合计</th></tr>'
     rows=''
     for k,r in zip(kws,M):
         cells=''.join((f'<td><i style="--v:{.35+.65*v/mx:.2f}" title="{esc(k)} · Q{qnum(q)} · {v} 次">{v}</i></td>' if v else '<td><span aria-hidden="true">·</span></td>') for v,q in zip(r,qs))
@@ -51,9 +51,9 @@ def ld_page(ld):
     crumbs=' › '.join(ld['crumbs']) or '引言'
     qr=f'第{a}{"–"+str(b) if b!=a else ""}问'
     kws=''.join(f'<span class="chip {p[0]}">🔑 {esc(k)}</span>' for k in no['kw'])
-    hero=f'''<div class="ptool reveal"><h1>{LDI[n]} 主日 {n} · {esc(no['t'])}</h1><span class="chip {p[0]}">{p[3]} {esc(p[1])}</span><span class="chip">❓ {qr}</span><div class="pt-acts"><button class="btn" id="reciteBtn">🙈 背诵</button><button class="btn" id="supBtn">🔢 脚注</button><button class="btn" id="readAll">🎧 朗读</button><button class="btn pri" id="doneBtn" data-ld="{n}">☑️ 已学</button></div></div>'''
+    hero=f'''<div class="ptool reveal"><h1>{LDI[n]} 主日 {n} · {esc(no['t'])}</h1><span class="chip {p[0]}">{p[3]} {esc(p[1])}</span><span class="chip">{qr}</span></div>'''
     # 1. essence
-    keyrefs='　'.join(f'<a href="#q{qnum(q)}" class="chip" style="white-space:nowrap">Q{qnum(q)} · {esc(q["refs"][0].split("；")[0])}</a>' for q in ld['qas'] if q['refs'])+'<span class="src">　（原文脚注首条）</span>'
+    keyrefs='　'.join(f'<a href="#q{qnum(q)}" class="chip" style="white-space:nowrap">第{qnum(q)}问 · {esc(q["refs"][0].split("；")[0])}</a>' for q in ld['qas'] if q['refs'])+'<span class="src">　（原文脚注首条）</span>'
     bridge=(f'<a class="node" href="{n-1:02d}.html">⬅ 承接<br><b>{esc(ld_label(n-1))}</b></a>' if n>1 else '<span class="node">🚪 全书开端</span>')+'<span class="arr">➜</span>'+f'<span class="node" style="border-color:{c}"><b>{esc(ld_label(n))}</b><br><span class="small">{esc(no["k"])}</span></span><span class="arr">➜</span>'+(f'<a class="node" href="{n+1:02d}.html">引出 ➡<br><b>{esc(ld_label(n+1))}</b></a>' if n<52 else '<span class="node">🙌 阿们：全书结束</span>')
     nrefs=sum(len(q['refs']) for q in ld['qas']); nx=len(no['bc'])+len(no['cd'])+len(no['wsc'])
     kpi=''.join(f'<div><b>{v}</b>{t}</div>' for v,t in [(len(ld['qas']),'问答'),(nrefs,'经文组'),(nx,'信条对照'),(len(no['kw']),'关键词')])
@@ -67,12 +67,12 @@ def ld_page(ld):
     for i,q in enumerate(ld['qas']):
         qt=re.sub(r'^\d+[．.]\s*问：','',q['q'])
         if i: chain.append('<span class="arr">➜</span>')
-        chain.append(f'<div class="node" style="--c:{c}"><b>Q{qnum(q)}</b> {esc(qt)}</div>')
+        chain.append(f'<div class="node" style="--c:{c}"><b>第{qnum(q)}问</b> {esc(qt)}</div>')
     s1=sec('text','📜','原文：中文《海德堡要理问答》',f'<details class="mklgd card" style="margin:0 0 12px;padding:8px 12px"><summary class="small">🖍️ 本主日笔记标记（数字＝本页出现次数）· 全部 / 仅核心 / 关（M）</summary>'+legend_html(False)+f'</details><div class="card reveal nolv" style="margin-bottom:12px"><b class="small muted">🔗 问题推进</b><div class="chain" style="margin-top:6px">{"".join(chain)}</div></div>'+''.join(qa_html(q,c,lv=2) for q in ld['qas']))
     # 3. whole
     act=ld_act(n)
     acts=''.join(f'<span class="act{" on" if k==act else ""}">{i} {t}</span>' for k,i,t in ACTS)
-    qchips=''.join(f'<a class="chip" href="#q{qnum(q)}">Q{qnum(q)}</a>' for q in ld['qas'])
+    qchips=''.join(f'<a class="chip" href="#q{qnum(q)}">第{qnum(q)}问</a>' for q in ld['qas'])
     rungs=[('🌍 圣经大戏',f'<div class="acts">{acts}</div>'),('🤝 圣约阶段',esc(ld_cov(n))),('🏛️ 教义主题',esc(ld_locus(n))),('📘 要理问答',f'{p[3]} {esc(p[1])}'+''.join(f' › {esc(x)}' for x in ld['crumbs'] if not x.startswith('第') or '部' not in x[:4])),('📅 本主日',f'<b>{esc(ld_label(n))}</b> — {esc(no["k"])}'),('❓ 各问',qchips)]
     zoom=f'<div class="card reveal zoom">{hh(2,"w-zoom","🔭","从整体到局部：六级缩放")}<ol class="ladder">'+''.join(f'<li style="--i:{i}"><span class="rl">{h}</span><span class="rv2">{v}</span></li>' for i,(h,v) in enumerate(rungs))+'</ol></div>'
     W=[('big','w-bible','📖','整本圣经'),('cov','w-cov','🤝','圣约神学'),('story','w-story','📚','圣经画面'),('christ','w-christ','✝️','指向基督')]
@@ -112,7 +112,7 @@ def ld_page(ld):
 <div class="tabp on">{hh(2,"app-life","✅","生活应用")}<ul class="clean">{"".join(f"<li>✅ {K(x)}</li>" for x in no["app"])}</ul></div>
 <div class="tabp">{hh(2,"app-pray","🙏","一句祷告")}<p style="font-family:var(--serif)">{esc(pr)}</p></div>
 <div class="tabp">{hh(2,"app-disc","💬","小组讨论")}<ol class="clean">{''.join(f"<li>{esc(x)}</li>" for x in dq)}</ol></div></div>''')
-    cards=''.join(f'<div class="fc" style="--c:{c}"><div class="in"><div class="f"><div class="big">Q{qnum(q)}</div><div>{esc(re.sub(r"^\d+[．.]\s*问：","",q["q"]))}</div></div><div class="b">{"".join(f"<p>{x}</p>" for x in q["a"])}</div></div></div>' for q in ld['qas'])
+    cards=''.join(f'<div class="fc" style="--c:{c}"><div class="in"><div class="f"><div class="big">第{qnum(q)}问</div><div>{esc(re.sub(r"^\d+[．.]\s*问：","",q["q"]))}</div></div><div class="b">{"".join(f"<p>{x}</p>" for x in q["a"])}</div></div></div>' for q in ld['qas'])
     qz=no['quiz']; opts=''.join(f'<button class="opt">{"ABCD"[i]}. {esc(o)}</button>' for i,o in enumerate(qz[1]))
     sortq=''
     if len(ld['qas'])>=2:

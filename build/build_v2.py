@@ -195,7 +195,13 @@ V16_ITEMS=[
 '⚙️ 右上角单一设置入口：整合主题、12 套标记体系 × 12 套独立标记配色（144 种组合 + 纯净无标）、6 圣经源与 6 项阅读辅助（字号、行距、进度条、专注阅读、默认展开经文出处、一键恢复默认）。',
 '🖍️ 标记与排版精进：全站标记启用 box-decoration-break:clone 消除多行折行截断；语义标注新增严格词边界守卫防止误标子串；右下角双圆点快捷导航优化为精致半透明若隐若现样式。',
 ]
-ch+=sec('v16','🚀',f'v16 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V16_ITEMS)}</ul></div>')
+V17_ITEMS=[
+'🧹 全面清理界面冗余：移除阅读/全文页顶部的背诵/脚注/打印/朗读工具栏、全部问答与信条卡片中的朗读(🔊)与复制(📋)图标、全部 Q1–Q129 编号药丸，以及首页顶部筛选与搜索栏，打开即直达纯净正文。',
+'📖 首页 129 问原地点击展开：52 主日总览中的全部 129 问改为原地可折叠展开手风琴，点击任一问题即在当前位置直接展开完整逐字答案、12×12 语义标记与可点击 RCUV 2010 经文出处，无需跳转；主日卡片右上保留「深度解析 →」入口。',
+'📑 全站 99 页目录与标题序号校验：修复从亚当到基督专题页跳级序号（0.1）与首页标题 Q 编号残留，全站 99 页标题序号与左侧三级目录 100% 连续无错。',
+]
+ch+=sec('v17','🚀',f'v17 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V17_ITEMS)}</ul></div>')
+ch+=sec('v16','📦','v16 · 2027-01-01',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V16_ITEMS)}</ul></div>')
 ch+=sec('v15','📦','v15 · 2026-12-31',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V15_ITEMS)}</ul></div>')
 ch+=sec('v14','📦','v14 · 2026-12-26',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v14changes)}</ul><h3>🌐 v14 部署（新域名；保留 v13 及全部旧版站点）</h3>{hh(3,"v14-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V14)}<li>Release：<a href="{REL}v14">{REL}v14</a></li></ul></div>')
 ch+=sec('v13','📦','v13 · 2026-12-11',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v13changes)}</ul><h3>🌐 v13 部署（新域名；保留 v12.3 / v12.2 / v12.1 / v12 站点）</h3>{hh(3,"v13-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V13)}<li>Release：<a href="{REL}v13">{REL}v13</a></li></ul></div>')

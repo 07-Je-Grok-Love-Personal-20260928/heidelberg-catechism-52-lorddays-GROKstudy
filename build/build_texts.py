@@ -29,7 +29,7 @@ def volnav(cur):
         q0,q1=qrange(s_,e_)
         out.append(f'<a class="hcv{" on" if i==cur else ""}" href="hc-{i}.html"{" aria-current=page" if i==cur else ""}><b>卷{i}</b><span>{t}</span><small>主日 {s_}–{e_} · 问 {q0}–{q1}</small></a>')
     return '<nav class="hcvol" aria-label="要理问答分卷">'+''.join(out)+'<a class="hcv all" href="hc-all.html"><b>📄</b><span>单页全文</span><small>打印 · 页内搜索</small></a></nav>'
-hero=lambda sub: f'<div class="ptool reveal"><h1>📜 海德堡要理问答（全文）{sub}</h1><div class="pt-acts">{tools}</div></div>'
+hero=lambda sub: f'<h1 class="ptext-h">📜 海德堡要理问答（全文）{sub}</h1>'
 for i,(s_,e_,t,d) in enumerate(VOLS,1):
     lds=[ld for ld in D['hc'] if s_<=ld['n']<=e_]; q0,q1=qrange(s_,e_)
     pv=f'<a class="btn" id="prevLd" href="hc-{i-1}.html">◀ 卷{i-1} {VOLS[i-2][2]}</a>' if i>1 else '<a class="btn" href="hc.html">◀ 分卷目录</a>'
@@ -54,7 +54,7 @@ hub=[
 note_src('本页要理问答原文一字不改地引自 <a href="%s/books/book-of-praise/confessions/heidelberg-catechism" target="_blank" rel="noopener">ccifellowship.org</a>。' % CCI)
 page('texts/hc.html','海德堡要理问答 全文阅读版（分卷）',''.join(hub),'海德堡要理问答129问全文 干净阅读背诵版 分卷',head=REDIR)
 # BC
-b=[f'<div class="ptool reveal"><h1>🛡️ 比利时信条（全文 37 条）</h1><div class="pt-acts">{tools}</div></div>']
+b=[f'<h1 class="ptext-h">🛡️ 比利时信条（全文 37 条）</h1>']
 b.append(f'<section class="sec"><h2 id="intro"><span class="ico">ℹ️</span>简介</h2><div class="card reading">{intro(D["bc_intro"])}</div></section>')
 groups=[(1,1,'论神'),(2,7,'论启示与圣经'),(8,11,'论三位一体'),(12,13,'论创造与护理'),(14,15,'论人与罪'),(16,17,'论拣选与应许'),(18,21,'论基督'),(22,26,'论救恩'),(27,32,'论教会'),(33,35,'论圣礼'),(36,36,'论政府'),(37,37,'论末后审判')]
 cols=['var(--intro)','var(--deliv)','var(--intro)','var(--gold)','var(--misery)','var(--gold)','var(--deliv)','var(--grat)','var(--deliv)','var(--grat)','var(--gold)','var(--misery)']
@@ -63,12 +63,12 @@ for gi,(s,e,t) in enumerate(groups):
     b.append(f'<section class="sec"><h2 id="g{s}" data-toc="{gi_ic} {t}（第{s}{"–"+str(e) if e!=s else ""}条）" style="color:{cols[gi]}"><span class="ico">{gi_ic}</span>{t}<span class="small muted">　第{s}{"–"+str(e) if e!=s else ""}条 · 本站分组</span></h2><div class="reading">')
     for k in range(s,e+1):
         a=BC[k]; refs=''.join(f'<li>{esc(r)}</li>' for r in a['refs'])
-        b.append(f'<div class="art reveal" style="--c:{cols[gi]}"><div class="tools" style="float:right"><button class="btn" data-speak style="padding:2px 8px">🔊</button></div><h3 id="bc{k}" data-fix="{k}"><span class="ico">{bc_icon(k)}</span>{esc(a["title"])}</h3>{"".join(f"<p>{x}</p>" for x in a["paras"])}'+(f'<details class="small muted"><summary>{hh(3,f"bc{k}r","📖",art_short(a["title"])+"：经文出处（"+str(len(a["refs"]))+"）")}</summary><ol>{refs}</ol></details>' if refs else '')+f'<p class="src"><a href="{a["url"]}" target="_blank" rel="noopener">原文出处</a></p></div>')
+        b.append(f'<div class="art reveal" style="--c:{cols[gi]}"><h3 id="bc{k}" data-fix="{k}"><span class="ico">{bc_icon(k)}</span>{esc(a["title"])}</h3>{"".join(f"<p>{x}</p>" for x in a["paras"])}'+(f'<details class="small muted"><summary>{hh(3,f"bc{k}r","📖",art_short(a["title"])+"：经文出处（"+str(len(a["refs"]))+"）")}</summary><ol>{refs}</ol></details>' if refs else '')+f'<p class="src"><a href="{a["url"]}" target="_blank" rel="noopener">原文出处</a></p></div>')
     b.append('</div></section>')
 note_src('比利时信条全文一字不改地引自 <a href="%s/books/book-of-praise/confessions/the-belgic-confession" target="_blank" rel="noopener">ccifellowship.org</a>。' % CCI)
 page('texts/bc.html','比利时信条 全文阅读版',''.join(b),'比利时信条37条全文')
 # CD
-b=[f'<div class="ptool reveal"><h1>🌷 多特信经（全文）</h1><div class="pt-acts">{tools}</div></div>']
+b=[f'<h1 class="ptext-h">🌷 多特信经（全文）</h1>']
 b.append(f'<section class="sec"><h2 id="intro"><span class="ico">ℹ️</span>简介</h2><div class="card reading">{intro(D["cd_intro"])}</div></section>')
 ccol={'section1':'var(--intro)','section2':'var(--misery)','section3-4':'var(--deliv)','section5':'var(--grat)'}
 for s in D['cd']:
@@ -83,12 +83,12 @@ note_src('多特信经全文一字不改地引自 <a href="%s/books/book-of-prai
 page('texts/cd.html','多特信经 全文阅读版',''.join(b),'多特信经全文')
 # creeds
 cc={'apostles-creed':('var(--gold)','约公元400年（罗马教会信经，可追溯更早）','西方教会洗礼认信','🕊️'),'nicene-creed':('var(--deliv)','325 尼西亚 / 381 君士坦丁堡','驳斥亚流主义，确立子与圣灵的神性','🔥'),'athanasian-creed':('var(--intro)','约6世纪上半叶（西方）','三位一体与基督神人二性的精确表述','👑')}
-b=[f'<div class="ptool reveal"><h1>⛪ 三大普世信经</h1><div class="pt-acts"><button class="btn" id="reciteBtn">🙈 背诵</button><button class="btn" onclick="window.print()">🖨️ 打印</button></div></div>',
+b=[f'<h1 class="ptext-h">⛪ 三大普世信经</h1>',
    f'<section class="sec"><h2 id="intro"><span class="ico">ℹ️</span>普世信经简介</h2><div class="card reading">{intro(D["creeds_intro"])}</div></section>']
 for cr in D['creeds']:
     c,date,aim,ic=cc[cr['slug']]
     b.append(f'<section class="sec"><h2 id="{cr["slug"]}" style="color:{c}"><span class="ico">{ic}</span>{esc(cr["title"])}</h2><div class="tags" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><span class="chip">🗓️ {date}</span><span class="chip">🎯 {aim}</span></div>'
-             f'<div class="creed reveal" data-speakbox style="border-color:color-mix(in srgb,{c} 45%,var(--bd))">{hh(2,cr["slug"]+"-text","📜",esc(cr["title"])+"：信经正文")}<div style="float:right"><button class="btn" data-speak style="padding:2px 10px">🔊 朗读</button></div>{"".join(f"<p>{x}</p>" for x in cr["text"])}</div>'
+             f'<div class="creed reveal" data-speakbox style="border-color:color-mix(in srgb,{c} 45%,var(--bd))">{hh(2,cr["slug"]+"-text","📜",esc(cr["title"])+"：信经正文")}{"".join(f"<p>{x}</p>" for x in cr["text"])}</div>'
              f'{hh(3,cr["slug"]+"-meta","🗓️",esc(cr["title"])+"：年代与宗旨")}'
              f'<details class="card" style="margin-top:12px"><summary style="cursor:pointer">{hh(2,cr["slug"]+"-intro","ℹ️","关于"+cr["title"]+"简介")}</summary><div class="reading" style="font-size:16px">{intro(cr["intro"])}</div></details><p class="src"><a href="{cr["url"]}" target="_blank" rel="noopener">📜 原文出处</a></p></section>')
 note_src('三大普世信经正文与简介一字不改地引自 <a href="%s/books/book-of-praise/creeds" target="_blank" rel="noopener">ccifellowship.org · 普世信经</a>。' % CCI)
