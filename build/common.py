@@ -6,7 +6,7 @@ D=json.load(open(os.path.join(ROOT,'data.json')))
 SER=json.load(open(os.path.join(ROOT,'sermons.json')))
 from notes1 import N as _a; from notes2 import N as _b; from notes3 import N as _c
 N={**_a,**_b,**_c}
-VERSION='v20'; DATE='2027-01-02'
+VERSION='v21'; DATE='2027-01-02'
 REPO='heidelberg-catechism-52-lorddays-GROKstudy'
 CCI='https://ccifellowship.org'
 def esc(s): return html.escape(s,quote=True)
@@ -102,7 +102,7 @@ NAV_GROUPS=[
  ]),
  ('⑥','📚','资料',[
   ('6.1','sources.html','🔗','资料与说明','来源 · 参考书目 · 校验说明'),
-  ('6.2','changelog.html','🆕','版本更新','v1–v20演进记录'),
+  ('6.2','changelog.html','🆕','版本更新','v1–v21演进记录'),
  ]),
 ]
 NAV=[(it[1],it[2],it[3]) for _,_,_,items in NAV_GROUPS for it in items]

@@ -350,8 +350,7 @@ def hc_interactive_mindmap():
             bis = ''.join(f'<div class="mmt-bi"><span class="mmt-bi-n">{"①②③④"[i]}</span><span>{hl_text(x)}</span></div>' for i, x in enumerate(cores))
             rows.append(
                 f'<tr>'
-                f'<td class="mmt-c-num"><a href="ld/{n:02d}.html" title="直达主日 {n} 正文与精讲"><b>{n}</b><span class="mmt-qtag">{qr}</span></a></td>'
-                f'<td class="mmt-c-thm"><a href="ld/{n:02d}.html">{esc(N[n]["t"])}</a><div class="mmt-ksub">{hl_text(N[n]["k"])}</div></td>'
+                f'<td class="mmt-c-thm"><a href="ld/{n:02d}.html" title="直达主日 {n} 正文与精讲"><span class="mmt-ldpill">主日 {n} · {qr}</span>{esc(N[n]["t"])}</a><div class="mmt-ksub">{hl_text(N[n]["k"])}</div></td>'
                 f'<td class="mmt-c-pts">{"".join(pts)}</td>'
                 f'<td class="mmt-c-ov"><div class="mmb-wrap">{SVG_BRACE_L}<div class="mmb-list">{bis}</div></div></td>'
                 f'</tr>'
@@ -359,12 +358,12 @@ def hc_interactive_mindmap():
         cards.append(
             f'<div class="mmt-card" id="hc-mm-g{idx+1:02d}" data-mm-card="{idx}" data-mmp="{pcode}" style="--c:{c}">'
             f'<div class="mmt-card-hd">'
-            f'<span class="mmt-hd-badge">{esc(pnm)} · {esc(rng)}</span>'
+            f'<span class="mmt-hd-badge">{esc(pnm)} · {esc(rng)}（第 {qr_all}）</span>'
             f'<span class="mmt-hd-title">{esc(gtitle)}</span>'
-            f'<span class="mmt-hd-sub">第 {qr_all} · 点击主日直达正文</span>'
+            f'<a class="mmt-hd-link" href="ld/{s_:02d}.html">前往主日 {s_} 原文 →</a>'
             f'</div>'
             f'<div class="mmt-scroll"><table class="mmt-tbl mmt-hc">'
-            f'<thead><tr><th class="th-num">主日</th><th class="th-thm">主 题</th><th class="th-pts">要 点</th><th class="th-ov">概 况</th></tr></thead>'
+            f'<thead><tr><th class="th-thm">主 题</th><th class="th-pts">要 点</th><th class="th-ov">概 况</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div>'
             f'</div>'
         )
@@ -372,7 +371,7 @@ def hc_interactive_mindmap():
     title_bar = (
         '<div class="mmv-head">'
         '<div class="mmv-head-t">《海德堡要理问答》主题 · 概况</div>'
-        '<div class="mmv-head-sub">终极精修一版（整合 07b12 / 07b13 · 保留原版四栏真大括号色块排版 · 点击主日直达正文 · 同步保留横向全景导图与动态流程图）</div>'
+        '<div class="mmv-head-sub">终极精修一版（整合 07b12 / 07b13 · 保留原版真大括号色块排版（三栏去冗余：主题｜要点｜概况） · 点击主日直达正文 · 同步保留横向全景导图与动态流程图）</div>'
         '</div>'
     )
     row1 = (
@@ -469,20 +468,19 @@ def wsc_interactive_mindmap():
             bis = ''.join(f'<div class="mmt-bi"><span>{hl_text(x)}</span></div>' for x in subs)
             rows.append(
                 f'<tr>'
-                f'<td class="mmt-c-num mmt-red"><b>{esc(qno)}</b></td>'
-                f'<td class="mmt-c-wthm">{hl_text(topic)}</td>'
+                f'<td class="mmt-c-wthm"><span class="mmt-qpill">第 {esc(qno)} 问</span>{hl_text(topic)}</td>'
                 f'<td class="mmt-c-ov"><div class="mmb-wrap"><span class="mmb-lbl">{esc(blbl)}</span>{SVG_BRACE_L}<div class="mmb-list">{bis}</div></div></td>'
                 f'</tr>'
             )
         cards.append(
             f'<div class="mmt-card" id="wsc-mm-s{idx+1:02d}" data-mm-card="{idx}" data-mmp="{pk}" style="--c:{c}">'
             f'<div class="mmt-card-hd">'
-            f'<span class="mmt-hd-badge">{part_label[pk]} · {esc(qr)}问</span>'
+            f'<span class="mmt-hd-badge">{part_label[pk]} · 第 {esc(qr)} 问</span>'
             f'<span class="mmt-hd-title">{esc(ttl)}</span>'
             f'<span class="mmt-hd-sub">{esc(summ)}</span>'
             f'</div>'
             f'<div class="mmt-scroll"><table class="mmt-tbl mmt-wsc">'
-            f'<thead><tr><th class="th-num th-red">问</th><th class="th-pts">主 题</th><th class="th-ov">概 况</th></tr></thead>'
+            f'<thead><tr><th class="th-pts">主 题</th><th class="th-ov">概 况</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div>'
             f'</div>'
         )
@@ -490,7 +488,7 @@ def wsc_interactive_mindmap():
     title_bar = (
         '<div class="mmv-head">'
         '<div class="mmv-head-t">《威斯敏斯德小要理问答》主题 · 概况</div>'
-        '<div class="mmv-head-sub">终极精修一版（整合 09b15 / 09b16 / 09b17 · 保留原版绿标三栏真大括号色块排版 · 31 专题 107 问全景覆盖）</div>'
+        '<div class="mmv-head-sub">终极精修一版（整合 09b15 / 09b16 / 09b17 · 保留原版绿标真大括号色块排版（两栏去冗余：主题｜概况） · 31 专题 107 问全景覆盖）</div>'
         '</div>'
     )
     row1 = (

@@ -171,7 +171,7 @@ page('lorddays.html','52 主日总览',home_11,'海德堡要理问答 52 主日�
 
 # v15: 1.2 52 主日分析 (analysis.html) — combined analytical content from old 1.1 + old 1.2
 lds=idx
-lds+=sec('hc-mm-v18','🧠','52 主日交互式思维导图与救赎动态流程图',hh(2,'hc-mm-flow','🌊','全书救赎结构动态流程图与 52 主日交互式思维导图（17 组 · 129 问要点）')+'<p class="muted small">点击流程图节点或下方四部分标签，即可按「引言 → 罪与愁苦 → 得救 → 感恩」聚焦展开对应分支；点击任意主日标题直接进入该主日精讲与原文页。</p>'+hc_interactive_mindmap())
+lds+=sec('hc-mm-v18','🧠','52 主日交互式思维导图与救赎动态流程图',hh(2,'hc-mm-flow','🌊','52 主日思维导图与动态流程图（17 组 · 129 问）')+'<p class="muted small">点击流程图节点或下方四部分标签，即可按「引言 → 罪与愁苦 → 得救 → 感恩」聚焦展开对应分支；点击任意主日标题直接进入该主日精讲与原文页。</p>'+hc_interactive_mindmap())
 rows=''.join(f'<tr><td><a href="ld/{ld["n"]:02d}.html">{LDI[ld["n"]]} 主日{ld["n"]}</a></td><td>第{qrange(ld)[0]}–{qrange(ld)[1]}问</td><td><span class="chip {part(ld["n"])[0]}">{part(ld["n"])[1]}</span></td><td>{esc(" › ".join(ld["crumbs"][1:]) or "—")}</td><td>{"、".join(str(x) for x in N[ld["n"]]["bc"]) or "—"}</td><td>{len(N[ld["n"]]["cd"]) or "—"}</td><td>{"、".join(str(x) for x in N[ld["n"]]["wsc"]) or "—"}</td></tr>' for ld in D['hc'])
 def term_bars():
     """v9: where each core doctrine word is concentrated — counted in the verbatim Q&A text, stacked by the catechism's 4 parts."""

@@ -1394,7 +1394,7 @@ html[data-mks=chain] .mk-action,html[data-mks=chain] .mk-g{color:var(--mc-action
 .mmt-br summary.mmt-banner .mmv-br-t{text-align:center;letter-spacing:.12em;font-size:16px}
 .mmt-scroll{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card)}
 .mmt-tbl{width:100%;min-width:680px;border-collapse:collapse;table-layout:fixed;font-size:13.8px;line-height:1.6}
-.mmt-tbl th,.mmt-tbl td{border:1px solid color-mix(in srgb,var(--line) 92%,var(--fg) 14%);padding:9px 11px;vertical-align:middle}
+.mmt-tbl th,.mmt-tbl td{border:1px solid color-mix(in srgb,var(--line) 92%,var(--fg) 14%);padding:9px 12px;vertical-align:middle;white-space:normal;overflow-wrap:anywhere;word-break:break-word;box-sizing:border-box}
 .mmt-tbl thead th{background:color-mix(in srgb,var(--bg) 72%,var(--card));font-size:14.5px;font-weight:900;letter-spacing:.14em;text-align:center;color:var(--fg)}
 .mmt-tbl thead th.th-thm,.mmt-tbl thead th.th-red{color:var(--misery)}
 .mmt-tbl thead th.th-pts{color:var(--grat)}
@@ -1477,4 +1477,17 @@ html[data-mks=chain] .mk-action,html[data-mks=chain] .mk-g{color:var(--mc-action
   .mmt-card-hd{padding:8px 10px}
   .mmt-hd-title{font-size:15px;letter-spacing:.06em}
   .mmt-hd-sub{display:none}
+}
+
+/* v21: de-duplicated 3-col HC & 2-col WSC tree-table proportions */
+.mmt-hc th.th-thm{width:186px}
+.mmt-hc th.th-pts{width:236px}
+.mmt-wsc th.th-pts{width:225px}
+.mmt-ldpill{display:block;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:2px;letter-spacing:.02em}
+.mmt-qpill{display:block;font-size:12px;font-weight:800;color:var(--misery);margin-bottom:3px}
+.mmt-hd-link{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--card) 85%,transparent);color:var(--fg);text-decoration:none;border:1px solid color-mix(in srgb,var(--c,var(--deliv)) 40%,var(--line));white-space:nowrap}
+.mmt-hd-link:hover{border-color:var(--deliv);color:var(--deliv)}
+@media (max-width:640px){
+  .mmt-tbl{min-width:560px}
+  .mmt-hd-link{display:none}
 }
