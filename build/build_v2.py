@@ -205,7 +205,12 @@ V18_ITEMS = [
   '海德堡 52 主日动态思维导图融入「1.2 52 主日分析」（analysis.html），支持四部分筛选、SVG 节点点击联动展开、直达各主日精讲页，并在「各类图谱」与「速记中心」交叉索引。',
   '威斯敏斯德小要理问答（107 问）交互式思维导图与「海德堡（欧陆改革宗）× 威斯敏斯德（长老会改革宗）结构动态对照流程图」融入「信条对照」（compare.html），所有资料来源归位页底可折叠「资料来源与说明」。',
 ]
-ch+=sec('v18','🚀',f'v18 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V18_ITEMS)}</ul></div>')
+V19_ITEMS = [
+  '海德堡（52 主日）与威斯敏斯德小要理问答（31 组 107 问）思维导图按原图版式深度重制：各整合为一个最终定版，忠实保留原图「主日｜主题｜要点｜概况」四栏与「彩底横幅＋问｜主题｜概况」三栏树状大括号排版、红绿主题要点配色与多色高亮荧光笔标注，适配全站 16 套明暗主题并保持手机端零页面溢出。',
+  '调整「1.2 52 主日分析」（analysis.html）章节顺序：将说明性质的「学习路径与使用指南」移至倒数第二节（紧邻页底「资料来源与说明」之前），确保全部核心研习与思维导图内容优先呈现，全站 99 页目录序号零错漏。',
+]
+ch+=sec('v19','🚀',f'v19 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V19_ITEMS)}</ul></div>')
+ch+=sec('v18','📦','v18 · 2027-01-02',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V18_ITEMS)}</ul></div>')
 ch+=sec('v17','📦','v17 · 2027-01-01',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V17_ITEMS)}</ul></div>')
 ch+=sec('v16','📦','v16 · 2027-01-01',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V16_ITEMS)}</ul></div>')
 ch+=sec('v15','📦','v15 · 2026-12-31',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V15_ITEMS)}</ul></div>')

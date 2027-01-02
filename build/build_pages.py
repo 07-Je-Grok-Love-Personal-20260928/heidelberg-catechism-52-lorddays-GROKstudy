@@ -54,7 +54,7 @@ idx+=sec('three','🏛️','三大支柱：信经 · 十诫 · 主祷文','''<di
 <p class="muted small">此外，圣言与圣礼（主日 25–31）把“信”连于教会生活：讲道、洗礼、圣餐、天国钥匙。古代教会的教理问答传统即以“信经—十诫—主祷文”为三大纲，海德堡继承而以“安慰”统摄。</p>''')
 idx+=sec('mindmap','🧭','思维导图：52 主日的骨架',f'<div class="card reveal mm" style="color:var(--fg)">{svgs.mindmap()}</div>')
 idx+=sec('drama','🎭','整本圣经的四幕剧',f'<div class="card reveal mm">{svgs.drama()}</div><p class="muted small">要理问答不是零散的教义清单，而是把“创造—堕落—救赎—完成”的圣经大故事，转化为一个人“或生或死”的安慰。</p>')
-idx+=sec('guide','🛤️','学习路径与使用指南',f'''<div class="grid g4">
+guide_sec=sec('guide','🛤️','学习路径与使用指南',f'''<div class="grid g4">
 <a class="card lift reveal" href="essence.html"><h3>① 💎 本质</h3><p class="muted">一项认信、一条圣约、一种救恩</p></a>
 <a class="card lift reveal" href="bible.html"><h3>② 🌍 整体</h3><p class="muted">圣经神学、圣约神学、多视角</p></a>
 <a class="card lift reveal" href="topics.html"><h3>③ 🧩 专题</h3><p class="muted">地、家族、血脉、律法、祷告、圣礼等 14 个专题</p></a>
@@ -195,6 +195,7 @@ lds+=sec('heat','🔥','交叉引用热力图：哪些主日与其他信条联�
 _qr=''.join(f'<tr><td><a href="ld/{n:02d}.html">{LDI[n]} {n}</a></td><td><span class="chip {part(n)[0]}" style="font-size:11px">{part(n)[1]}</span> {esc(E7[n]["q"])}</td>'+''.join(f'<td class="small">{esc(E7[n]["ch"][i][1])}</td>' for i in range(3))+'</tr>' for n in range(1,53))
 lds+=sec('qchain','❓','52 个问题 · 圣约链一览',hh(2,'qc-how','🧬','怎么读这张表')+hh(3,'qc-cols','📑','五栏：主日 · 问题 · 应许 · 成全 · 今天')+f'<p class="muted small">每个主日回答一个问题；右边三栏是该主日“圣约链”的经文：📜 旧约应许 → ✝️ 在基督里成全 → ⛪ 今天的教会与我。</p><div class="tbl qct"><table><thead><tr><th>主日</th><th>本主日回答的问题</th><th>📜 应许</th><th>✝️ 成全</th><th>⛪ 今天</th></tr></thead><tbody>{_qr}</tbody></table></div>')
 lds+=sec('table','📊','总表：结构与信条对照',f'<div class="tbl"><table><thead><tr><th>主日</th><th>问答</th><th>部分</th><th>子目</th><th>比利时信条</th><th>多特</th><th>WSC</th></tr></thead><tbody>{rows}</tbody></table></div>')
+lds+=guide_sec
 note_src('本页「圣约链」三栏为本站学习笔记，用以帮助记忆与对照圣经，并非要理问答原文的结构。本页「52 主日交互式思维导图与救赎动态流程图」参考整理自个人知识库《全年【海德堡问答】之「思维导图」全文上线 / 更新版》（主日—主题—要点—概况脉络），并结合本站 52 主日结构重制为原生交互矢量图。')
 page('analysis.html','52 主日分析',lds,'海德堡要理问答 52 主日分析 · 精华、结构、思维导图与对照总表')
 print('pages part1 done')

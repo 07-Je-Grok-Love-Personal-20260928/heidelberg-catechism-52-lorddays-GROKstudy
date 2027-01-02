@@ -1388,3 +1388,49 @@ html[data-mks=chain] .mk-action,html[data-mks=chain] .mk-g{color:var(--mc-action
 @media (prefers-reduced-motion:reduce){
   .mmv-edge{animation:none!important}
 }
+
+/* v19: faithful original tree-table mind-map layout & colors */
+.mmt-br summary.mmt-banner{background:color-mix(in srgb,var(--c,var(--grat)) 22%,var(--card));border-bottom:1px solid color-mix(in srgb,var(--c,var(--grat)) 36%,var(--line));justify-content:center}
+.mmt-br summary.mmt-banner .mmv-br-t{text-align:center;letter-spacing:.12em;font-size:16px}
+.mmt-scroll{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;background:var(--card)}
+.mmt-tbl{width:100%;min-width:680px;border-collapse:collapse;table-layout:fixed;font-size:13.8px;line-height:1.6}
+.mmt-tbl th,.mmt-tbl td{border:1px solid color-mix(in srgb,var(--line) 92%,var(--fg) 14%);padding:9px 11px;vertical-align:middle}
+.mmt-tbl thead th{background:color-mix(in srgb,var(--bg) 72%,var(--card));font-size:14.5px;font-weight:900;letter-spacing:.14em;text-align:center;color:var(--fg)}
+.mmt-tbl thead th.th-thm,.mmt-tbl thead th.th-red{color:var(--misery)}
+.mmt-tbl thead th.th-pts{color:var(--grat)}
+.mmt-hc colgroup,.mmt-hc th.th-num{width:64px}
+.mmt-hc th.th-thm{width:136px}
+.mmt-hc th.th-pts{width:230px}
+.mmt-wsc th.th-num{width:76px}
+.mmt-wsc th.th-pts{width:190px}
+.mmt-c-num{text-align:center;font-weight:900;font-size:17px;color:var(--fg)}
+.mmt-c-num a{display:flex;flex-direction:column;align-items:center;gap:2px;color:inherit;text-decoration:none}
+.mmt-c-num a:hover{color:var(--deliv)}
+.mmt-c-num.mmt-red b{color:var(--misery);font-size:16px}
+.mmt-qtag{font-size:11px;font-weight:700;color:var(--muted)}
+.mmt-c-thm{text-align:center}
+.mmt-c-thm a{display:block;font-size:16px;font-weight:900;color:var(--misery);text-decoration:none;margin-bottom:4px}
+.mmt-c-thm a:hover{text-decoration:underline}
+.mmt-ksub{font-size:12px;color:var(--muted);line-height:1.45}
+.mmt-c-wthm{text-align:center;font-size:15px;font-weight:800;color:var(--grat);line-height:1.5}
+.mmt-c-pts{vertical-align:middle}
+.mmt-pt{color:var(--grat);font-weight:700;font-size:13.2px;line-height:1.55;padding:3px 0}
+.mmt-pn{font-weight:900;margin-right:2px}
+.mmt-c-ov{vertical-align:middle;padding:8px 12px}
+.mmt-brace{position:relative;padding-left:14px;border-left:2.5px solid color-mix(in srgb,var(--c,var(--deliv)) 62%,var(--line));border-top-left-radius:10px;border-bottom-left-radius:10px;display:flex;flex-direction:column;gap:5px}
+.mmt-brace::before{content:'';position:absolute;left:-7px;top:50%;width:7px;height:2.5px;background:color-mix(in srgb,var(--c,var(--deliv)) 62%,var(--line));transform:translateY(-50%)}
+.mmt-bi{display:flex;align-items:baseline;gap:6px;line-height:1.58;color:var(--fg)}
+.mmt-bi-n{flex:0 0 auto;font-weight:800;color:var(--deliv);font-size:13px}
+.mmt-sublbl{flex:0 0 auto;font-weight:800;font-size:12.5px;color:var(--deliv);white-space:nowrap}
+.mmt-sublbl::after{content:' → ';color:var(--muted);font-weight:600}
+/* Original-style pastel/jewel highlighter pills (theme-adaptive across all 16 themes!) */
+.mmt-hl{color:var(--fg);padding:1px 5px;border-radius:4px;font-weight:700;background:color-mix(in srgb,var(--gold) 32%,transparent)}
+.mmt-hl.hl-y{background:color-mix(in srgb,#facc15 36%,transparent)}
+.mmt-hl.hl-p{background:color-mix(in srgb,var(--misery) 22%,transparent)}
+.mmt-hl.hl-b{background:color-mix(in srgb,var(--deliv) 22%,transparent)}
+.mmt-hl.hl-g{background:color-mix(in srgb,var(--grat) 24%,transparent)}
+.mmt-tbl tbody tr:hover{background:color-mix(in srgb,var(--c,var(--deliv)) 6%,transparent)}
+@media (max-width:640px){
+  .mmt-tbl{min-width:640px;font-size:13px}
+  .mmt-tbl th,.mmt-tbl td{padding:7px 8px}
+}
