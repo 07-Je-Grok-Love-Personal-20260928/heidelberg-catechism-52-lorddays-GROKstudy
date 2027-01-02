@@ -63,23 +63,33 @@ V9T=open('v9_test_result.txt').read().strip() if os.path.exists('v9_test_result.
 V8T=open('v8_test_result.txt').read().strip() if os.path.exists('v8_test_result.txt') else ''
 REL='https://github.com/07-Je-Grok-Love-Personal-20260928/heidelberg-catechism-52-lorddays-GROKstudy/releases/tag/'
 L=lambda key:'\n'.join(f'| {t} | {u} |' for t,u in V[key])
-md=f'''# heidelberg-catechism-52-lorddays-20270102-v21-GROKstudy
+RECENT=[(22, '20270102', '移除思维导图卡片中重复的分部文字，统一圆角绿色标题栏并将跳转链接置于右侧；全站卡片、排版、标记与设置面板细节优化，减少滚动渲染开销。'),(21, '20270102', '海德堡导图精简为三栏（主题｜要点｜概况），威斯敏斯德小要理问答导图精简为两栏（主题｜概况）；全站标题与目录细化。'),(20, '20270102', '三视图控制条、单图聚焦、步进切换与专题快跳；修复全站重复 ID、错误链接与锚点。'),(19, '20270102', '还原原图树状表格版式与配色；「学习路径与使用指南」移至倒数第二节。'),(18, '20270102', '海德堡与威斯敏斯德小要理问答思维导图转化为原生交互动态图。'),(17, '20270102', '移除阅读工具栏与题号徽章；首页 129 问改为原地展开。'),(16, '20270101', 'RCUV 2010 经文弹窗、6 种圣经来源、16 套主题与统一设置面板。'),(15, '20261231', '全文宽排版、主题自适应图示、零模板泄露与移动端导航优化。')]
+RECENT_REL=' · '.join(f'[v{i}]({REL}v{i})' for i in range(22,13,-1))
+RECENT_MD="\n\n".join(
+ f"<details><summary>v{i} · {d[:4]}-{d[4:6]}-{d[6:]}</summary>\n\n{t}\n\n[Release]({REL}v{i}) · [Surge](https://heidelberg-catechism-52-lorddays-{d}-v{i}-grokstudy.surge.sh/) · [Netlify](https://heidelberg-catechism-52-lorddays-{d}-v{i}-grokstudy.netlify.app/)\n\n</details>"
+ for i,d,t in RECENT)
+md=f'''# heidelberg-catechism-52-lorddays-20270102-v22-GROKstudy
 
 > 《海德堡要理问答》52 主日全景深度解析：简体中文深度学习网站，共 129 问，持守欧陆改革宗立场（三项联合信条 + 三大普世信经）。
 
-## 🌐 当前在线访问（v14）
+## 🌐 当前在线访问（{VERSION}）
 
 | 平台 | 链接 |
 |---|---|
 | GitHub Pages | https://07-je-grok-love-personal-20260928.github.io/heidelberg-catechism-52-lorddays-GROKstudy/ |
-| Surge | https://heidelberg-catechism-52-lorddays-20270102-v21-grokstudy.surge.sh |
-| Netlify | https://heidelberg-catechism-52-lorddays-20270102-v21-grokstudy.netlify.app |
+| Surge | https://heidelberg-catechism-52-lorddays-20270102-v22-grokstudy.surge.sh |
+| Netlify | https://heidelberg-catechism-52-lorddays-20270102-v22-grokstudy.netlify.app |
 
 📦 源码仓库：https://github.com/07-Je-Grok-Love-Personal-20260928/{REPO}
-🏷️ Release：[v13]({REL}v13) · [v12.3]({REL}v12.3) · [v12.2]({REL}v12.2) · [v12.1]({REL}v12.1) · [v12]({REL}v12) · [v11]({REL}v11) · [v10.1]({REL}v10.1) · [v10]({REL}v10) · [v9]({REL}v9) · [v8]({REL}v8) · [v7]({REL}v7) · [v6]({REL}v6) · [v5]({REL}v5) · [v4]({REL}v4) · [v3]({REL}v3) · [v2]({REL}v2) · [v1]({REL}v1)
+🏷️ Release：{RECENT_REL} · [v13]({REL}v13) · [v12.3]({REL}v12.3) · [v12.2]({REL}v12.2) · [v12.1]({REL}v12.1) · [v12]({REL}v12) · [v11]({REL}v11) · [v10.1]({REL}v10.1) · [v10]({REL}v10) · [v9]({REL}v9) · [v8]({REL}v8) · [v7]({REL}v7) · [v6]({REL}v6) · [v5]({REL}v5) · [v4]({REL}v4) · [v3]({REL}v3) · [v2]({REL}v2) · [v1]({REL}v1)
 📝 更新记录页：`changelog.html`（站内顶栏版本徽章）
 
-## 🆕 更新说明（v13 · {DATE}）
+## 🆕 更新说明（{VERSION} · {DATE}）
+
+- 移除思维导图卡片中重复的分部文字，统一圆角绿色标题栏并将跳转链接置于右侧；全站卡片、排版、标记与设置面板细节优化，减少滚动渲染开销。
+- 补全 README 版本历史；所有旧版本站点与标签继续保留。
+
+## 旧版更新说明（v13）
 
 ''' + '\n'.join(f'- {x}' for x in V['changes_v13']) + f'''
 
@@ -279,6 +289,13 @@ netlify deploy --prod --dir site --site {open('netlify_v13_id.txt').read().strip
 ```
 
 ## 🗂️ 版本历史
+
+{RECENT_MD}
+
+### v14 · 2026-12-26 · [Release]({REL}v14)
+导航与分组目录重构；首页内容优先；新增三个欧陆改革宗专题。
+
+[Surge](https://heidelberg-catechism-52-lorddays-20261226-v14-grokstudy.surge.sh/) · [Netlify](https://heidelberg-catechism-52-lorddays-20261226-v14-grokstudy.netlify.app/)
 
 ### v13 · {DATE} · [Release]({REL}v13)
 新增「专题」总览与 11 个专题页；新的 Surge / Netlify 域名；GitHub Pages 更新为 v13。v12.3 / v12.2 / v12.1 / v12 的 Surge 与 Netlify 保留；既有 tag 不移动。

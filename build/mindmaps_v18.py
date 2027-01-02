@@ -6,7 +6,7 @@ from common import D, N, LDI, GROUPS, part, qrange, esc
 
 SVG_BRACE_L = (
     '<svg class="mmb-brace" viewBox="0 0 18 100" preserveAspectRatio="none" aria-hidden="true">'
-    '<path d="M16,2 C7,2 9,46 2,50 C9,54 7,98 16,98" fill="none" stroke="currentColor" '
+    '<path d="M16,3 C9,3 11,9 10,20 C9,39 10,46 2,50 C10,54 9,61 10,80 C11,91 9,97 16,97" fill="none" stroke="currentColor" '
     'stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 )
 
@@ -266,6 +266,15 @@ def _wsc_panorama_svg():
     )
 
 
+def _wsc_hc(qr):
+    """Choose the Heidelberg Lord's Day corresponding to a WSC topic."""
+    preferred={'1–3':1,'4–6':8,'7–8':10,'9–10':9,'32–36':23,'82–84':4,'100–107':45}
+    if qr in preferred: return preferred[qr]
+    a,b=(int(x) for x in qr.split('–'))
+    qs=set(range(a,b+1))
+    return max(range(1,53),key=lambda n:(len(qs.intersection(N[n]['wsc'])),-n))
+
+
 def hc_interactive_mindmap():
     """Heidelberg Catechism v20: Wes3-style 3-Row Control Bar + 3 Views (📖 原版排版导图 | 🌳 横向全景导图 | 🔄 动态流程图)."""
     flow_svg = '''<div class="mmv-flow-wrap">
@@ -350,17 +359,16 @@ def hc_interactive_mindmap():
             bis = ''.join(f'<div class="mmt-bi"><span class="mmt-bi-n">{"①②③④"[i]}</span><span>{hl_text(x)}</span></div>' for i, x in enumerate(cores))
             rows.append(
                 f'<tr>'
-                f'<td class="mmt-c-thm"><a href="ld/{n:02d}.html" title="直达主日 {n} 正文与精讲"><span class="mmt-ldpill">主日 {n} · {qr}</span>{esc(N[n]["t"])}</a><div class="mmt-ksub">{hl_text(N[n]["k"])}</div></td>'
+                f'<td class="mmt-c-thm"><a href="ld/{n:02d}.html" title="直达主日 {n} 正文与精讲">{f'<span class="mmt-ldpill">主日 {n} · {qr}</span>' if s_ != e_ else ''}{esc(N[n]["t"])}</a><div class="mmt-ksub">{hl_text(N[n]["k"])}</div></td>'
                 f'<td class="mmt-c-pts">{"".join(pts)}</td>'
                 f'<td class="mmt-c-ov"><div class="mmb-wrap">{SVG_BRACE_L}<div class="mmb-list">{bis}</div></div></td>'
                 f'</tr>'
             )
         cards.append(
             f'<div class="mmt-card" id="hc-mm-g{idx+1:02d}" data-mm-card="{idx}" data-mmp="{pcode}" style="--c:{c}">'
-            f'<div class="mmt-card-hd">'
-            f'<span class="mmt-hd-badge">{esc(pnm)} · {esc(rng)}（第 {qr_all}）</span>'
-            f'<span class="mmt-hd-title">{esc(gtitle)}</span>'
-            f'<a class="mmt-hd-link" href="ld/{s_:02d}.html">前往主日 {s_} 原文 →</a>'
+            f'<div class="mmt-card-hd mmt-sub">'
+            f'<span class="mmt-hd-title">主日 {s_}{f"–{e_}" if s_ != e_ else ""}（第 {q1}{f"–{q2}" if q1 != q2 else ""} 问） · {esc(gtitle)}</span>'
+            f'<a class="mmt-hd-link" href="ld/{s_:02d}.html">第 {s_} 主日原文 →</a>'
             f'</div>'
             f'<div class="mmt-scroll"><table class="mmt-tbl mmt-hc">'
             f'<thead><tr><th class="th-thm">主 题</th><th class="th-pts">要 点</th><th class="th-ov">概 况</th></tr></thead>'
@@ -474,10 +482,9 @@ def wsc_interactive_mindmap():
             )
         cards.append(
             f'<div class="mmt-card" id="wsc-mm-s{idx+1:02d}" data-mm-card="{idx}" data-mmp="{pk}" style="--c:{c}">'
-            f'<div class="mmt-card-hd">'
-            f'<span class="mmt-hd-badge">{part_label[pk]} · 第 {esc(qr)} 问</span>'
-            f'<span class="mmt-hd-title">{esc(ttl)}</span>'
-            f'<span class="mmt-hd-sub">{esc(summ)}</span>'
+            f'<div class="mmt-card-hd mmt-sub">'
+            f'<span class="mmt-hd-title">{esc(ttl)} · 第 {esc(qr)} 问</span>'
+            f'<a class="mmt-hd-link" href="ld/{_wsc_hc(qr):02d}.html">对照海德堡第 {_wsc_hc(qr)} 主日 →</a>'
             f'</div>'
             f'<div class="mmt-scroll"><table class="mmt-tbl mmt-wsc">'
             f'<thead><tr><th class="th-pts">主 题</th><th class="th-ov">概 况</th></tr></thead>'

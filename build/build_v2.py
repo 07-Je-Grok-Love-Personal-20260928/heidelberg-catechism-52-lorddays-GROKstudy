@@ -217,7 +217,13 @@ V21_ITEMS = [
   '思维导图表格去冗余精修：海德堡 52 主日导图移除左侧重复「主日」列，精简为三栏（主题｜要点｜概况）并直达各主日原文；威斯敏斯德小要理问答 31 专题导图移除左侧重复「问」列，精简为两栏（主题｜概况），全部清除表头冗长括注与英文 Q/LD 缩写，释放横向空间给大括号逻辑树。',
   '全站 99 页二轮结构与标题细化巡检：精简 analysis.html 过长二级标题、统一 memory.html 中文问号表述，保持 99 页 0 重复 ID、0 断链、0 坏锚点、0 目录序号错漏与全端零横向溢出。',
 ]
-ch+=sec('v21','🚀',f'v21 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V21_ITEMS)}</ul></div>')
+V22_ITEMS = [
+  '海德堡 52 主日及威斯敏斯德小要理问答 31 专题思维导图：删除每张卡片中重复的分部说明，每张卡片直接以与卡片圆角一致的绿色标题开始，原文或对照链接置于标题栏右侧，手机端亦可点击；保留原版排版、横向全景导图与动态流程图三种视图。',
+  '全站 99 页细节与流畅度优化：统一思维导图边框与大括号线条，提高各主题笔记标记的对比度，深色主题保留不同标记配色；手机端思维导图完整显示全部内容，无需横向滑动。首页与大型导图记住已渲染尺寸，按需渲染屏幕外内容，减少模糊效果，滚动时暂停装饰动画。',
+  '恢复并补全 README 中 v14–v22 的版本历史与各版本线上链接，保留所有旧版本站点与标签。',
+]
+ch+=sec('v22','🚀',f'v22 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V22_ITEMS)}</ul></div>')
+ch+=sec('v21','📦','v21 · 2027-01-02',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V21_ITEMS)}</ul></div>')
 ch+=sec('v20','📦','v20 · 2027-01-02',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V20_ITEMS)}</ul></div>')
 ch+=sec('v19','📦','v19 · 2027-01-02',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V19_ITEMS)}</ul></div>')
 ch+=sec('v18','📦','v18 · 2027-01-02',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V18_ITEMS)}</ul></div>')

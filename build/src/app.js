@@ -38,7 +38,7 @@ ready(()=>{
  /* v9: idle pre-layout — render content-visibility sections one at a time while the reader is NOT scrolling, nearest-below first,
     so a scroll never has to lay out a fresh section mid-gesture (the main source of 40–90 ms frames at 6× CPU) */
  let PL=0;const pick=()=>{const vh=innerHeight;let best=null,bd=1e9;
-  for(const s of document.querySelectorAll('main section.sec:not(.ncv):not(.pld)')){
+  for(const s of document.querySelectorAll('main :is(section.sec,.mmt-card,.ld-ess):not(.ncv):not(.pld)')){
    const r=s.getBoundingClientRect();/* only sections wholly below the viewport: laying out one on/above screen can shift visible content (CLS) */if(r.top<vh+40)continue;const d=r.top;if(d<bd){bd=d;best=s}}return best};
  /* v9.1: lay out as many sections as fit in the idle deadline, then hand each back to content-visibility:auto
     (layout is kept, so it is skipped for paint/layerize while off-screen; keeping it 'visible' made Layerize 3–4× on long pages) */
@@ -78,7 +78,7 @@ addEventListener('load',()=>{if(!document.body.classList.contains('cv-off'))setT
   const l=e.target.closest('[data-lh-set]');if(l){setLh(l.dataset.lhSet);return}
  });
  /* ---------- anchor jumps that survive content-visibility size estimates ---------- */
- const jump=(el,push)=>{if(!el)return;const far=Math.abs(el.getBoundingClientRect().top)>innerHeight*1.5;el.scrollIntoView({block:'start',behavior:far?'instant':'smooth'});
+ const jump=(el,push)=>{if(!el)return;for(let d=el.parentElement;d;d=d.parentElement){if(d.tagName==='DETAILS')d.open=true;}const far=Math.abs(el.getBoundingClientRect().top)>innerHeight*1.5;el.scrollIntoView({block:'start',behavior:far?'instant':'smooth'});
   if(push)history.pushState(null,'','#'+el.id);let k=0,stable=0;const want=()=>parseFloat(getComputedStyle(el).scrollMarginTop)||0;
   const fix=()=>{const d=el.getBoundingClientRect().top-want();if(Math.abs(d)>3){stable=0;el.scrollIntoView({block:'start',behavior:'instant'})}else stable++;if(stable<2&&k++<12)setTimeout(()=>requestAnimationFrame(fix),far?60:260)};
   setTimeout(()=>requestAnimationFrame(fix),far?30:420)};
@@ -453,7 +453,7 @@ addEventListener('load',()=>{if(!document.body.classList.contains('cv-off'))setT
     pop.innerHTML='<div class="sref-hd"><span id="sref-title">'+(bits.map(b=>b.label).join('；')||'经文')+'</span><span class="sref-ed">'+BSRC_META[curSrc].short+'</span><button type="button" class="sref-x" aria-label="关闭">×</button></div><div class="sref-body"><p class="sref-load">载入中…</p></div>';
     place(el);
     if(!mobile()){onScroll=()=>{if(performance.now()<ignoreScroll)return; close()}; addEventListener('scroll',onScroll,{passive:true,capture:true})}
-    else if(window.visualViewport){onScroll=()=>place(el); visualViewport.addEventListener('resize',onScroll); visualViewport.addEventListener('scroll',onScroll)}
+    else if(window.visualViewport){onScroll=()=>place(el); visualViewport.addEventListener('resize',onScroll,{passive:true}); visualViewport.addEventListener('scroll',onScroll,{passive:true})}
     const chunks=[]; let lastBadge=BSRC_META[curSrc].short;
     for(const b of bits){
       const {verses:chap,badge}=await loadChap(b.book,b.chap);
@@ -534,7 +534,7 @@ addEventListener('load',()=>{if(!document.body.classList.contains('cv-off'))setT
     const render = (scrollToActive)=>{
       viewBtns.forEach(b=> b.classList.toggle('on', b.dataset.mmView===curView));
       panes.forEach(p=> p.classList.toggle('on', p.dataset.mmPane===curView));
-      if(stepper) stepper.style.opacity = (curView==='orig') ? '1' : '.45';
+      if(stepper) stepper.style.opacity = '1';
       partBtns.forEach(b=> b.classList.toggle('on', b.dataset.mmf===curPart));
 
       const vis = visibleIndices();
@@ -559,7 +559,11 @@ addEventListener('load',()=>{if(!document.body.classList.contains('cv-off'))setT
         focusBtn.textContent = focusMode ? '📚 全部平铺' : '📌 单图聚焦';
       }
       if(scrollToActive && curView==='orig' && cards[curIdx]){
-        cards[curIdx].scrollIntoView({behavior:'smooth', block:'start'});
+        {
+          const card=cards[curIdx],top=card.getBoundingClientRect().top;
+          const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+          card.scrollIntoView({behavior:(reduce||Math.abs(top)>innerHeight*1.5)?'instant':'smooth',block:'start'});
+        }
       }
     };
 
