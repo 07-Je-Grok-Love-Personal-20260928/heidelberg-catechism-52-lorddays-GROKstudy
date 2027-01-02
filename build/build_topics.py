@@ -833,7 +833,10 @@ def page_charts():
         f'<a class="card lift tpg" href="{BM.map_href(m["id"])}"><span class="ai">{m["ico"]}</span><b>{esc(m["short"])}</b><span class="small muted">🗺️ 示意图 + 实时地图</span></a>' for m in MD.MAPS)+'</div>'
     body+=S('ch-maps','🗺️','地图集 · '+str(len(MD.MAPS))+' 组',mp)
     body+=S('ch-site','🔗','站内其他图谱','<div class="grid g3 tp-gal">'
-        '<a class="card lift tpg" href="index.html"><span class="ai">🧭</span><b>首页思维导图：52 主日的骨架</b><span class="small muted">首页</span></a>'
+        '<a class="card lift tpg" href="analysis.html#hc-mindmap"><span class="ai">🧠</span><b>海德堡 52 主日交互式动态思维导图与流程图</b><span class="small muted">52 主日分析 · 交互动态图</span></a>'
+        '<a class="card lift tpg" href="compare.html#wsc-mindmap"><span class="ai">🌊</span><b>威斯敏斯德小要理问答（107 问）交互式动态思维导图</b><span class="small muted">信条对照 · 31 组 107 问</span></a>'
+        '<a class="card lift tpg" href="compare.html#hc-wsc-flow"><span class="ai">⚖️</span><b>海德堡 × 威斯敏斯德结构动态对照流程图</b><span class="small muted">信条对照 · 欧陆 × 长老会</span></a>'
+        '<a class="card lift tpg" href="index.html"><span class="ai">🧭</span><b>首页 52 主日总览：129 问原地展开</b><span class="small muted">首页</span></a>'
         '<a class="card lift tpg" href="essence.html"><span class="ai">💎</span><b>本质核心：三项信条交叠图 · 救恩次序 · 流程图</b><span class="small muted">本质核心</span></a>'
         '<a class="card lift tpg" href="bible.html"><span class="ai">📖</span><b>圣经与圣约：圣约链与流程图</b><span class="small muted">圣经与圣约</span></a>'
         '<a class="card lift tpg" href="history.html"><span class="ai">🏰</span><b>历史地理：时间线</b><span class="small muted">历史</span></a></div>')

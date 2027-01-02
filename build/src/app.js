@@ -501,3 +501,42 @@ addEventListener('load',()=>{if(!document.body.classList.contains('cv-off'))setT
  });
 });
 })();
+
+/* v18: interactive mind maps */
+(function(){
+  const roots = document.querySelectorAll('[data-mm-root]');
+  if(!roots.length) return;
+  const io = ('IntersectionObserver' in window) ? new IntersectionObserver(es=>{
+    es.forEach(e=>e.target.classList.toggle('mmv-off', !e.isIntersecting));
+  }, {rootMargin:'80px'}) : null;
+  roots.forEach(root=>{
+    if(io) io.observe(root);
+    const tabs = root.querySelectorAll('[data-mmf]');
+    const brs = root.querySelectorAll('.mmv-br');
+    const applyFilter = (f)=>{
+      tabs.forEach(b=>b.classList.toggle('on', b.dataset.mmf===f));
+      brs.forEach(d=>{
+        const show = (f==='all' || d.dataset.mmp===f);
+        d.classList.toggle('mmv-hide', !show);
+        if(f!=='all' && show) d.open = true;
+      });
+    };
+    tabs.forEach(b=>b.addEventListener('click', ()=>applyFilter(b.dataset.mmf)));
+    root.querySelectorAll('[data-mm-jump]').forEach(g=>{
+      const act = ()=>{
+        const f = g.dataset.mmJump;
+        applyFilter(f);
+        const first = root.querySelector('.mmv-br:not(.mmv-hide)');
+        if(first){ first.open = true; first.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+      };
+      g.addEventListener('click', act);
+      g.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); act(); } });
+    });
+    root.querySelectorAll('[data-mm-exp]').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const open = b.dataset.mmExp === '1';
+        brs.forEach(d=>{ if(!d.classList.contains('mmv-hide')) d.open = open; });
+      });
+    });
+  });
+})();

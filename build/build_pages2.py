@@ -1,4 +1,5 @@
 from common import *
+from mindmaps_v18 import wsc_interactive_mindmap, hc_vs_wsc_flowchart
 import svgs
 # ---------------- COMPARE
 cmp_rows=[('📅 年代','1563','1561（多特大会 1619 年修订确认）','1618–1619'),
@@ -54,7 +55,8 @@ HC --> U
 cp+=sec('matrix','🗺️','五、教义主题对照矩阵',mt)
 cp+=sec('creeds','⛪','六、三大普世信经对比',crt+'''<div class="grid g2" style="margin-top:16px"><div class="card pan why reveal"><h3>❓ 为什么需要三份信经？</h3><p><b>使徒信经</b>给出最简洁的“信仰骨架”，便于洗礼认信与背诵；<b>尼西亚信经</b>在亚流争论中精确界定子与圣灵的神性（“与父同质”）；<b>亚他那修信经</b>进一步用精细的语言同时防守三一论与基督论两条战线（防形态论、三神论、聂斯脱利、欧迪奇）。三份信经是同一信仰面对逐步加深的异端时的逐步澄清。</p></div>
 <div class="card pan cov reveal"><h3>🔗 与三项联合信条的关系</h3><p>比利时信条第9条称这三大信经为“我们甘愿接受”的信经。海德堡要理问答以使徒信经为第二部的主干。欧陆改革宗并不另创三一论，而是站在大公教会的肩膀上。</p></div></div><p><a class="btn pri" href="texts/creeds.html">📖 阅读三大信经原文</a></p>''')
-note_src('本页「与三项联合信条的关系」所述比利时信条第9条“我们甘愿接受”三大信经，依据 ccifellowship.org 普世信经简介与比利时信条正文（一字不改引自该站）。对照矩阵的分组与统计为本站学习笔记，并非信条原文结构。')
+cp+=sec('wsc-mm','🧠','七、威斯敏斯德小要理问答（107 问）动态思维导图与海德堡对照',hh(2,'wsc-mm-tree','🌊','威斯敏斯德小要理问答（107 问）信仰与本分交互式思维导图')+'<p class="muted small">按「引言（第1–3问）→ 第一部：人对神当信的真理（第4–38问，12组）→ 第二部：神要人当尽的本分与蒙恩之道（第39–107问，19组）」完整梳理全书 31 组 107 问；点击流程图或上方标签即可筛选与展开。</p>'+wsc_interactive_mindmap()+hh(2,'hc-wsc-cmp','⚖️','海德堡（欧陆改革宗）× 威斯敏斯德（长老会改革宗）结构动态对照流程图')+hc_vs_wsc_flowchart())
+note_src('本页「与三项联合信条的关系」所述比利时信条第9条“我们甘愿接受”三大信经，依据 ccifellowship.org 普世信经简介与比利时信条正文（一字不改引自该站）。对照矩阵的分组与统计为本站学习笔记，并非信条原文结构。本页「威斯敏斯德小要理问答（107 问）交互式思维导图」参考整理自个人知识库《威斯敏斯德小要理问答「思维导图」全文上线 / 更新版》（31 组 107 问主题与概况），并以欧陆改革宗三项联合信条立场重制为原生动态矢量流程图与交互树。')
 page('compare.html','三项联合信条与普世信经对比',cp,'三项联合信条深度对比：为什么三份而不是一份')
 # ---------------- MEMORY
 deck=[]
@@ -72,7 +74,7 @@ pbars=''.join(f'<div class="pbar" data-pbar="{s_}-{e_}"><span class="small">{ic}
 mem+=sec('progress','📈','我的学习进度',f'<div class="card reveal"><div class="ringw">{ring}<div style="flex:1;min-width:220px">{pbars}<p class="small muted">在每个主日页面点“☑️ 标记已学完”即可累计。</p></div></div></div>')
 mem+=sec('game','🎲','归属挑战：这一问属于哪个主日？',f'<div class="card reveal" id="ldgame"><p class="gstat small muted"></p><p class="gq"></p><div class="gopts quiz"></div><script type="application/json" id="ldgame-data">{GD}</script><script type="application/json" id="ldgame-labels">{GL}</script></div>')
 mem+=sec('frame','🏗️','第一步：记住骨架（数字记忆）',hh(2,'frame-how','🔢','四个数字块')+'''<div class="grid g4"><div class="card reveal" style="border-top:4px solid var(--intro)">'''+hh(3,'frame-1','💜','主日 1：安慰与三件事')+'''<p>引言：主日 1（Q1–2）安慰与三件事</p></div><div class="card reveal" style="border-top:4px solid var(--misery)">'''+hh(3,'frame-24','💔','主日 2–4：罪与愁苦')+'''<p>罪与愁苦：律法 → 堕落 → 公义（Q3–11）</p></div><div class="card reveal" style="border-top:4px solid var(--deliv)">'''+hh(3,'frame-531','✝️','主日 5–31：得救')+'''<p>得救：中保 5–6 · 信心 7 · 信经 8–22 · 称义 23–24 · 圣言圣礼 25–30 · 钥匙 31（Q12–85）</p></div><div class="card reveal" style="border-top:4px solid var(--grat)">'''+hh(3,'frame-3252','🌿','主日 32–52：感恩')+'''<p>感恩：归正 32–33 · 十诫 34–44 · 主祷文 45–52（Q86–129）</p></div></div>
-<div class="card reveal" style="margin-top:14px"><p class="mn">🔢 “1·3·27·21”：一安慰、三愁苦、廿七得救、廿一感恩。</p><p class="mn">🔢 信经 8–22 的“三一三段”：父 9–10 · 子 11–19 · 灵 20–22。</p><p class="mn">🔢 十诫 34–44：每主日约一诫（第3诫加“起誓”主日37，第10诫加律法功用）。</p><p class="mn">🔢 主祷文 45–52：45 总论 · 46 称呼 · 47–52 六个祈求（52 含结语与阿们）。</p></div>''')
+<div class="card reveal" style="margin-top:14px"><p class="mn">🔢 “1·3·27·21”：一安慰、三愁苦、廿七得救、廿一感恩。</p><p class="mn">🔢 信经 8–22 的“三一三段”：父 9–10 · 子 11–19 · 灵 20–22。</p><p class="mn">🔢 十诫 34–44：每主日约一诫（第3诫加“起誓”主日37，第10诫加律法功用）。</p><p class="mn">🔢 主祷文 45–52：45 总论 · 46 称呼 · 47–52 六个祈求（52 含结语与阿们）。</p><p style="margin:10px 0 0"><a class="btn pri" href="analysis.html#hc-mindmap">🧠 打开 52 主日交互式动态思维导图</a></p></div>''')
 mem+=sec('mnemonics','🔑','第二步：52 条口诀表',f'<div class="tbl"><table><thead><tr><th>主日</th><th>主题</th><th>口诀</th><th>关键词</th></tr></thead><tbody>{mrows}</tbody></table></div>')
 mem+=sec('cards','🃏','第三步：129 张问答卡片',f'<div class="paged" data-size="12" data-parts="1" data-shuffle="1" data-jump="1" data-unit="问"><div class="pgctl btns"></div><div class="grid pg-out" id="deck"></div><template>{"".join(deck)}</template></div><p class="small muted">每页 12 张（只渲染当前页，页面更轻快）；可按四部分筛选、随机打乱或输入问号直接跳转。</p>')
 mem+=sec('quiz','🎯','第四步：52 题小测验',f'<div class="paged" data-size="8" data-parts="1" data-jump="1" data-unit="主日"><div class="pgctl btns"></div><div class="grid pg-out"></div><template>{quiz}</template></div>')

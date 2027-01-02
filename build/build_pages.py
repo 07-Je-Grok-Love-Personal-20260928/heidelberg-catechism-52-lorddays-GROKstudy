@@ -1,4 +1,5 @@
 from common import *
+from mindmaps_v18 import hc_interactive_mindmap
 import svgs
 def ldgrid_groups():
     out=[]
@@ -170,6 +171,7 @@ page('lorddays.html','52 主日总览',home_11,'海德堡要理问答 52 主日�
 
 # v15: 1.2 52 主日分析 (analysis.html) — combined analytical content from old 1.1 + old 1.2
 lds=idx
+lds+=sec('hc-mm-v18','🧠','52 主日交互式思维导图与救赎动态流程图',hh(2,'hc-mm-flow','🌊','全书救赎结构动态流程图与 52 主日交互式思维导图（17 组 · 129 问要点）')+'<p class="muted small">点击流程图节点或下方四部分标签，即可按「引言 → 罪与愁苦 → 得救 → 感恩」聚焦展开对应分支；点击任意主日标题直接进入该主日精讲与原文页。</p>'+hc_interactive_mindmap())
 rows=''.join(f'<tr><td><a href="ld/{ld["n"]:02d}.html">{LDI[ld["n"]]} 主日{ld["n"]}</a></td><td>第{qrange(ld)[0]}–{qrange(ld)[1]}问</td><td><span class="chip {part(ld["n"])[0]}">{part(ld["n"])[1]}</span></td><td>{esc(" › ".join(ld["crumbs"][1:]) or "—")}</td><td>{"、".join(str(x) for x in N[ld["n"]]["bc"]) or "—"}</td><td>{len(N[ld["n"]]["cd"]) or "—"}</td><td>{"、".join(str(x) for x in N[ld["n"]]["wsc"]) or "—"}</td></tr>' for ld in D['hc'])
 def term_bars():
     """v9: where each core doctrine word is concentrated — counted in the verbatim Q&A text, stacked by the catechism's 4 parts."""
@@ -193,6 +195,6 @@ lds+=sec('heat','🔥','交叉引用热力图：哪些主日与其他信条联�
 _qr=''.join(f'<tr><td><a href="ld/{n:02d}.html">{LDI[n]} {n}</a></td><td><span class="chip {part(n)[0]}" style="font-size:11px">{part(n)[1]}</span> {esc(E7[n]["q"])}</td>'+''.join(f'<td class="small">{esc(E7[n]["ch"][i][1])}</td>' for i in range(3))+'</tr>' for n in range(1,53))
 lds+=sec('qchain','❓','52 个问题 · 圣约链一览',hh(2,'qc-how','🧬','怎么读这张表')+hh(3,'qc-cols','📑','五栏：主日 · 问题 · 应许 · 成全 · 今天')+f'<p class="muted small">每个主日回答一个问题；右边三栏是该主日“圣约链”的经文：📜 旧约应许 → ✝️ 在基督里成全 → ⛪ 今天的教会与我。</p><div class="tbl qct"><table><thead><tr><th>主日</th><th>本主日回答的问题</th><th>📜 应许</th><th>✝️ 成全</th><th>⛪ 今天</th></tr></thead><tbody>{_qr}</tbody></table></div>')
 lds+=sec('table','📊','总表：结构与信条对照',f'<div class="tbl"><table><thead><tr><th>主日</th><th>问答</th><th>部分</th><th>子目</th><th>比利时信条</th><th>多特</th><th>WSC</th></tr></thead><tbody>{rows}</tbody></table></div>')
-note_src('本页「圣约链」三栏为本站学习笔记，用以帮助记忆与对照圣经，并非要理问答原文的结构。')
+note_src('本页「圣约链」三栏为本站学习笔记，用以帮助记忆与对照圣经，并非要理问答原文的结构。本页「52 主日交互式思维导图与救赎动态流程图」参考整理自个人知识库《全年【海德堡问答】之「思维导图」全文上线 / 更新版》（主日—主题—要点—概况脉络），并结合本站 52 主日结构重制为原生交互矢量图。')
 page('analysis.html','52 主日分析',lds,'海德堡要理问答 52 主日分析 · 精华、结构、思维导图与对照总表')
 print('pages part1 done')

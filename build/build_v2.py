@@ -200,7 +200,13 @@ V17_ITEMS=[
 '📖 首页 129 问原地点击展开：52 主日总览中的全部 129 问改为原地可折叠展开手风琴，点击任一问题即在当前位置直接展开完整逐字答案、12×12 语义标记与可点击 RCUV 2010 经文出处，无需跳转；主日卡片右上保留「深度解析 →」入口。',
 '📑 全站 99 页目录与标题序号校验：修复从亚当到基督专题页跳级序号（0.1）与首页标题 Q 编号残留，全站 99 页标题序号与左侧三级目录 100% 连续无错。',
 ]
-ch+=sec('v17','🚀',f'v17 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V17_ITEMS)}</ul></div>')
+V18_ITEMS = [
+  '知识库 5 份思维导图原生重制：完整转化《海德堡要理问答》（52 主日 17 组 129 问）与《威斯敏斯德小要理问答》（31 组 107 问）思维导图为 16 主题自适应的原生交互动态 SVG 流程图与可展开思维导图树（零静态截图）。',
+  '海德堡 52 主日动态思维导图融入「1.2 52 主日分析」（analysis.html），支持四部分筛选、SVG 节点点击联动展开、直达各主日精讲页，并在「各类图谱」与「速记中心」交叉索引。',
+  '威斯敏斯德小要理问答（107 问）交互式思维导图与「海德堡（欧陆改革宗）× 威斯敏斯德（长老会改革宗）结构动态对照流程图」融入「信条对照」（compare.html），所有资料来源归位页底可折叠「资料来源与说明」。',
+]
+ch+=sec('v18','🚀',f'v18 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V18_ITEMS)}</ul></div>')
+ch+=sec('v17','📦','v17 · 2027-01-01',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V17_ITEMS)}</ul></div>')
 ch+=sec('v16','📦','v16 · 2027-01-01',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V16_ITEMS)}</ul></div>')
 ch+=sec('v15','📦','v15 · 2026-12-31',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V15_ITEMS)}</ul></div>')
 ch+=sec('v14','📦','v14 · 2026-12-26',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v14changes)}</ul><h3>🌐 v14 部署（新域名；保留 v13 及全部旧版站点）</h3>{hh(3,"v14-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V14)}<li>Release：<a href="{REL}v14">{REL}v14</a></li></ul></div>')

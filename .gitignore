@@ -3,3 +3,5 @@ src/*.html
 __pycache__/
 .netlify/
 site/CNAME
+qa-v18/
+build/cache/yinxiang/
