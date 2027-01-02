@@ -11,15 +11,21 @@ const ready=f=>document.readyState==='loading'?document.addEventListener('DOMCon
 ready(()=>{
  const b=document.body;const mobile=()=>innerWidth<=1024;
  if(new URLSearchParams(location.search).has('cv0'))b.classList.add('cv-off');
- /* ---------- v6: theme picker (5 themes, persisted, applied pre-paint by the head script) ---------- */
- const TN={night:'🌌 深夜星空',dawn:'🌅 晨曦米白',forest:'🌲 翡翠森林',grape:'🍇 葡萄紫金',ocean:'🌊 海洋蓝',sakura:'🌸 樱花粉霞',citrus:'🍋 柠檬薄荷',ember:'🔥 暮光琥珀',aurora:'🌠 极光青紫',sumi:'🖋️ 水墨朱砂'};
+ /* ---------- v16: Unified Top-Right Settings Panel (16 themes, 12x12 marks, 6 Bible sources, reading aids) ---------- */
+ const TN={dawn:'🌅 晨曦米白',parchment:'📜 羊皮纸',ivory:'🪶 象牙宣纸',mist:'🌫️ 青岚雾白',sakura:'🌸 樱雪粉雾',citrus:'🍋 柑橘晨光',sage:'🌿 松烟青纸',porcelain:'🏺 天青瓷韵',ocean:'🌊 海雾晴蓝',sumi:'🖋️ 水墨朱砂',night:'🌌 深夜星空',forest:'🌲 密林墨绿',grape:'🍇 葡萄夜韵',ember:'🔥 琥珀余烬',aurora:'🌠 极光夜幕',slate:'🪨 曜石深蓝'};
  const syncTheme=()=>$$('[data-theme-set]').forEach(x=>x.setAttribute('aria-checked',x.dataset.themeSet===root.dataset.theme?'true':'false'));
- const setTheme=t=>{if(!TN[t])return;if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!setTheme._vt){setTheme._vt=1;try{document.startViewTransition(()=>setTheme(t)).finished.finally(()=>{setTheme._vt=0})}catch(e){setTheme._vt=0;setTheme(t)}return}root.dataset.theme=t;LS.set('hc-theme',t);syncTheme();const mc=$('meta[name=theme-color]');if(mc)mc.content=getComputedStyle(root).getPropertyValue('--bg').trim();document.dispatchEvent(new CustomEvent('hctheme',{detail:t}));toast('🎨 '+TN[t])};
+ const setTheme=t=>{if(!TN[t])return;root.dataset.theme=t;LS.set('hc-theme',t);syncTheme();const mc=$('meta[name=theme-color]');if(mc)mc.content=getComputedStyle(root).getPropertyValue('--bg').trim();document.dispatchEvent(new CustomEvent('hctheme',{detail:t}));toast('🎨 '+TN[t])};
  window.hcSetTheme=setTheme;syncTheme();
- const thp=$('#thp'),thb=$('#themeBtn');
- thb?.addEventListener('click',e=>{e.stopPropagation();const o=thp.classList.toggle('open');thb.setAttribute('aria-expanded',o)});
- document.addEventListener('click',e=>{const t=e.target.closest('[data-theme-set]');if(t){setTheme(t.dataset.themeSet);if(t.closest('#thp')){thp.classList.remove('open');thb.setAttribute('aria-expanded','false')}return}if(thp&&!e.target.closest('#thp'))thp.classList.remove('open')});
- addEventListener('keydown',e=>{if(e.key==='Escape'&&thp?.classList.contains('open')){thp.classList.remove('open');thb.focus()}});
+ const cfgp=$('#cfgp'),cfgb=$('#cfgBtn');
+ const closeCfg=()=>{if(cfgp){cfgp.classList.remove('open');cfgb?.setAttribute('aria-expanded','false')}};
+ cfgb?.addEventListener('click',e=>{e.stopPropagation();const o=cfgp.classList.toggle('open');cfgb.setAttribute('aria-expanded',String(o))});
+ document.addEventListener('click',e=>{
+  const tb=e.target.closest('[data-cfgtab]');
+  if(tb){const k=tb.dataset.cfgtab;$$('[data-cfgtab]').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.cfgtab===k)));$$('[data-cfgpane]').forEach(x=>x.classList.toggle('on',x.dataset.cfgpane===k));return}
+  const t=e.target.closest('[data-theme-set]');if(t){setTheme(t.dataset.themeSet);return}
+  if(cfgp&&!e.target.closest('#cfgp'))closeCfg();
+ });
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&cfgp?.classList.contains('open')){closeCfg();cfgb?.focus()}});
  /* ---------- v7: one scroll-state helper. During a scroll the ONLY work is a flag + timer; everything else waits for scrollend ---------- */
  const SMIL=[...document.querySelectorAll('svg')].filter(s=>s.querySelector('animateMotion,animate,animateTransform')); const sky=$('.sky');const SC={on:false,t:0,q:[]};const HAS_END='onscrollend' in window;
  const scEnd=()=>{clearTimeout(SC.t);SC.t=0;if(!SC.on)return;SC.on=false;root.classList.remove('scr');const nvc=document.getElementById('navc');if(nvc)nvc.classList.remove('dim');if(sky&&!document.hidden)sky.classList.remove('paused');SMIL.forEach(s=>{try{s.unpauseAnimations()}catch(_){}});const q=SC.q;SC.q=[];q.forEach(f=>f());if(typeof schedPL==='function')setTimeout(schedPL,600)};
@@ -42,21 +48,35 @@ ready(()=>{
  const schedPL=()=>{if(PL)return;PL=1;if('requestIdleCallback' in window)requestIdleCallback(dl=>{if(SC.on){PL=0;SC.q.push(schedPL)}else preLay(dl)},{timeout:1500});else setTimeout(()=>afterScroll(()=>preLay(null)),120)};
 addEventListener('load',()=>{if(!document.body.classList.contains('cv-off'))setTimeout(schedPL,300)},{once:true});
  document.addEventListener('visibilitychange',()=>{if(sky)sky.classList.toggle('paused',document.hidden||SC.on)});
- /* ---------- v15: 11-style Marking System picker (10 distinct visual systems + off) ---------- */
- const MK_LIST=['pastel','ink','pill','editorial','pen','typo','morandi','flash','rubric','glow','off'];
- const MK_NAME={pastel:'🌸 清雅荧光',ink:'🖋️ 神学彩墨',pill:'💊 结构胶囊',editorial:'📰 双色底纹',pen:'✏️ 手账划线',typo:'🔠 层级缩放',morandi:'🎨 日系莫兰迪',flash:'⚡ 高对比速背',rubric:'📜 古卷朱批',glow:'✨ 极简微光',off:'🧽 纯净无标'};
+ /* ---------- v16: 13 Marking Systems x 12 Marking Palettes + Reading Aids ---------- */
+ const MK_LIST=['pastel','ink','pill','editorial','pen','typo','morandi','flash','rubric','glow','block','chain','off'];
+ const MK_NAME={pastel:'🌸 清雅荧光',ink:'🖋️ 神学彩墨',pill:'💊 结构胶囊',editorial:'📰 双色底纹',pen:'✏️ 手账划线',typo:'🔠 层级缩放',morandi:'🎨 日系莫兰迪',flash:'⚡ 高对比速背',rubric:'📜 古卷朱批',glow:'✨ 极简微光',block:'🧱 重点区块',chain:'🔗 逻辑箭链',off:'🧽 纯净无标'};
+ const MKC_LIST=['reformed','gold','rhine','pfalz','geneva','coral','sepia','morandi','pine','sakura','jewel','inkwash'];
  const getRev=()=>root.classList.contains('mkrev');
  const setRev=(on,say)=>{root.classList.toggle('mkrev',!!on);LS.set('hc-mkrev',!!on);$$('[data-mk-rev]').forEach(b=>b.setAttribute('aria-pressed',String(!!on)));if(say)toast(on?'🎯 复习模式：未标记文字已淡化（再按 Shift+M 退出）':'🎯 已退出复习模式')};
  if(LS.get('hc-mkrev')===true)setRev(true);
  const getMks=()=>MK_LIST.includes(root.dataset.mks)?root.dataset.mks:'pastel';
- const syncMks=m=>{$$('[data-mks-set]').forEach(x=>x.setAttribute('aria-checked',x.dataset.mksSet===m?'true':'false'));const mb=$('#marksBtn');if(mb){mb.dataset.mks=m;mb.title='标记体系：'+(MK_NAME[m]||m)+' · M 键切换'}};
- const setMks=(m,say)=>{if(!MK_LIST.includes(m))m='pastel';root.dataset.mks=m;root.classList.toggle('mkoff',m==='off');root.classList.remove('mkcore');LS.set('hc-mks',m);syncMks(m);if(say)toast('🖍️ '+MK_NAME[m])};
- window.hcSetMks=setMks;
- setMks(getMks(),false);
- const mkp=$('#mkp'),mkb=$('#marksBtn');
- mkb?.addEventListener('click',e=>{e.stopPropagation();const o=mkp.classList.toggle('open');mkb.setAttribute('aria-expanded',String(o));if(o&&thp)thp.classList.remove('open')});
- document.addEventListener('click',e=>{const r=e.target.closest('[data-mk-rev]');if(r){setRev(!getRev(),1);return}const s=e.target.closest('[data-mks-set]');if(s){setMks(s.dataset.mksSet,1);if(mkp){mkp.classList.remove('open');mkb?.setAttribute('aria-expanded','false')}return}if(mkp&&!e.target.closest('#mkp')){mkp.classList.remove('open');mkb?.setAttribute('aria-expanded','false')}});
- addEventListener('keydown',e=>{if(e.key==='Escape'&&mkp?.classList.contains('open')){mkp.classList.remove('open');mkb?.setAttribute('aria-expanded','false');mkb?.focus()}});
+ const syncMks=m=>$$('[data-mks-set]').forEach(x=>x.setAttribute('aria-checked',x.dataset.mksSet===m?'true':'false'));
+ const setMks=(m,say)=>{if(!MK_LIST.includes(m))m='pastel';root.dataset.mks=m;root.classList.toggle('mkoff',m==='off');root.classList.remove('mkcore');LS.set('hc-mks',m);syncMks(m);if(say)toast('✏️ '+MK_NAME[m])};
+ window.hcSetMks=setMks; setMks(getMks(),false);
+ const setMkc=(c,say)=>{if(!MKC_LIST.includes(c))c='reformed';root.dataset.mkc=c;LS.set('hc-mkc',c);$$('[data-mkc-set]').forEach(x=>x.setAttribute('aria-checked',x.dataset.mkcSet===c?'true':'false'));if(say)toast('🎨 标记配色已切换')};
+ window.hcSetMkc=setMkc; setMkc(root.dataset.mkc||'reformed',false);
+ const setFs=v=>{root.dataset.fs=v;LS.set('hc-fs',v);$$('[data-fs-set]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.fsSet===v)))};
+ const setLh=v=>{root.dataset.lh=v;LS.set('hc-lh',v);$$('[data-lh-set]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.lhSet===v)))};
+ setFs(LS.get('hc-fs','md')); setLh(LS.get('hc-lh','normal'));
+ const optProg=$('#optProg'),optFocus=$('#optFocus'),optRefOpen=$('#optRefOpen');
+ if(optProg){optProg.checked=LS.get('hc-prog',true)!==false;optProg.addEventListener('change',()=>{root.classList.toggle('noprog',!optProg.checked);LS.set('hc-prog',optProg.checked)})}
+ if(optFocus){optFocus.checked=LS.get('hc-focus',false)===true;optFocus.addEventListener('change',()=>{root.classList.toggle('focusread',optFocus.checked);LS.set('hc-focus',optFocus.checked)})}
+ const applyRefOpen=on=>{$$('.qa details').forEach(d=>{if(on)d.setAttribute('open','');else d.removeAttribute('open')})};
+ if(optRefOpen){optRefOpen.checked=LS.get('hc-refopen',false)===true;if(optRefOpen.checked)applyRefOpen(true);optRefOpen.addEventListener('change',()=>{LS.set('hc-refopen',optRefOpen.checked);applyRefOpen(optRefOpen.checked)})}
+ $('#cfgReset')?.addEventListener('click',()=>{setTheme('dawn');setMks('pastel',0);setMkc('reformed',0);setFs('md');setLh('normal');if(optProg){optProg.checked=true;root.classList.remove('noprog');LS.set('hc-prog',true)}if(optFocus){optFocus.checked=false;root.classList.remove('focusread');LS.set('hc-focus',false)}if(optRefOpen){optRefOpen.checked=false;LS.set('hc-refopen',false);applyRefOpen(false)}window.hcSetBsrc&&window.hcSetBsrc('rcuv_local',0);toast('↺ 已恢复默认阅读设置')});
+ document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-mk-rev]');if(r){setRev(!getRev(),1);return}
+  const s=e.target.closest('[data-mks-set]');if(s){setMks(s.dataset.mksSet,1);return}
+  const c=e.target.closest('[data-mkc-set]');if(c){setMkc(c.dataset.mkcSet,1);return}
+  const f=e.target.closest('[data-fs-set]');if(f){setFs(f.dataset.fsSet);return}
+  const l=e.target.closest('[data-lh-set]');if(l){setLh(l.dataset.lhSet);return}
+ });
  /* ---------- anchor jumps that survive content-visibility size estimates ---------- */
  const jump=(el,push)=>{if(!el)return;const far=Math.abs(el.getBoundingClientRect().top)>innerHeight*1.5;el.scrollIntoView({block:'start',behavior:far?'instant':'smooth'});
   if(push)history.pushState(null,'','#'+el.id);let k=0,stable=0;const want=()=>parseFloat(getComputedStyle(el).scrollMarginTop)||0;
@@ -340,13 +360,59 @@ addEventListener('load',()=>{if(!document.body.classList.contains('cv-off'))setT
    if(navigator.serviceWorker&&navigator.serviceWorker.controller)fetch(u,{credentials:'same-origin'}).catch(()=>{});else{const l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l)}};
   document.addEventListener('pointerover',pf,{passive:true});document.addEventListener('touchstart',pf,{passive:true});document.addEventListener('focusin',pf)}
 
- /* ---------- v12: RCUV (和合本修订版) scripture popover ---------- */
+ /* ---------- v16: Multi-Source Bible Scripture Popover (6 switchable sources, instant RCUV/CUV fallback) ---------- */
  (function(){
   const pop=$('#srefpop'); if(!pop) return;
-  const cache={};
-  const load=book=>{
-    if(!cache[book]) cache[book]=fetch(ROOT+'assets/data/rcuv/'+encodeURIComponent(book)+'.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
-    return cache[book];
+  const BNUM={'创':1,'出':2,'利':3,'民':4,'申':5,'书':6,'士':7,'得':8,'撒上':9,'撒下':10,'王上':11,'王下':12,'代上':13,'代下':14,'拉':15,'尼':16,'斯':17,'伯':18,'诗':19,'箴':20,'传':21,'歌':22,'赛':23,'耶':24,'哀':25,'结':26,'但':27,'何':28,'珥':29,'摩':30,'俄':31,'拿':32,'弥':33,'鸿':34,'哈':35,'番':36,'该':37,'亚':38,'玛':39,'太':40,'可':41,'路':42,'约':43,'徒':44,'罗':45,'林前':46,'林后':47,'加':48,'弗':49,'腓':50,'西':51,'帖前':52,'帖后':53,'提前':54,'提后':55,'多':56,'门':57,'来':58,'雅':59,'彼前':60,'彼后':61,'约一':62,'约二':63,'约三':64,'犹':65,'启':66};
+  const BSRC_META={
+   rcuv_local:{name:'和合本修订版 2010',short:'和合本修订版 2010'},
+   fhl_rcuv:{name:'FHL · 和合本修订版',short:'FHL 和合本修订版'},
+   fhl_unv:{name:'FHL · 和合本简体',short:'FHL 和合本'},
+   bolls_cuvs:{name:'Bolls · 和合本 CUVS',short:'Bolls 和合本'},
+   bolls_cnvs:{name:'Bolls · 新译本 CNVS',short:'Bolls 新译本'},
+   cuv_local:{name:'本地和合本（离线）',short:'和合本（离线）'}
+  };
+  let curSrc=LS.get('hc-bsrc','rcuv_local'); if(!BSRC_META[curSrc]) curSrc='rcuv_local';
+  const syncBsrc=()=>$$('[data-bsrc-set]').forEach(x=>x.setAttribute('aria-checked',String(x.dataset.bsrcSet===curSrc)));
+  const setBsrc=(k,say)=>{if(!BSRC_META[k])k='rcuv_local';curSrc=k;LS.set('hc-bsrc',k);syncBsrc();if(say)toast('📖 经文源：'+BSRC_META[k].name)};
+  window.hcSetBsrc=setBsrc; syncBsrc();
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-bsrc-set]');if(b){setBsrc(b.dataset.bsrcSet,1)}});
+
+  const localCache={rcuv:{},cuv:{}}, remoteCache={};
+  const loadLocal=(dir,book)=>{
+   if(!localCache[dir][book]) localCache[dir][book]=fetch(ROOT+'assets/data/'+dir+'/'+encodeURIComponent(book)+'.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+   return localCache[dir][book];
+  };
+  const fetchJsonTO=(url,ms=3200)=>{
+   const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),ms);
+   return fetch(url,{signal:ac.signal}).then(r=>r.ok?r.json():Promise.reject(r.status)).finally(()=>clearTimeout(tm));
+  };
+  const stripHtml=t=>String(t||'').replace(/<[^>]+>/g,'').replace(/[\u3000　]+/g,'').trim();
+  const loadChap=async(book,chap)=>{
+   const key=curSrc+':'+book+':'+chap;
+   if(remoteCache[key]) return remoteCache[key];
+   const getLocal=async(dir)=>{const d=await loadLocal(dir,book); return (d||{})[String(chap)]||{}};
+   let res=null, badge=BSRC_META[curSrc].short;
+   try{
+    if(curSrc==='rcuv_local'){res=await getLocal('rcuv')}
+    else if(curSrc==='cuv_local'){res=await getLocal('cuv'); if(!Object.keys(res).length){res=await getLocal('rcuv'); badge='和合本修订版 2010（回退）'}}
+    else if(curSrc==='fhl_rcuv'||curSrc==='fhl_unv'){
+     const ver=curSrc==='fhl_rcuv'?'rcuv':'unv';
+     const j=await fetchJsonTO('https://bible.fhl.net/json/qb.php?chineses='+encodeURIComponent(book)+'&chap='+chap+'&gb=1&version='+ver);
+     const rec=j&&j.record||[]; if(rec.length){res={}; rec.forEach(r=>{res[String(r.sec)]=stripHtml(r.bible_text)})}
+    }else if(curSrc==='bolls_cuvs'||curSrc==='bolls_cnvs'){
+     const tr=curSrc==='bolls_cuvs'?'CUVS':'CNVS', bn=BNUM[book];
+     if(bn){const arr=await fetchJsonTO('https://bolls.life/get-text/'+tr+'/'+bn+'/'+chap+'/'); if(Array.isArray(arr)&&arr.length){res={}; arr.forEach(r=>{res[String(r.verse)]=stripHtml(r.text)})}}
+    }
+   }catch(_){}
+   if(!res||!Object.keys(res).length){
+    res=await getLocal(curSrc.includes('cuv')||curSrc==='fhl_unv'?'cuv':'rcuv');
+    if(!Object.keys(res).length) res=await getLocal('rcuv');
+    if(curSrc!=='rcuv_local') badge='和合本修订版 2010（离线兜底）';
+   }
+   const out={verses:res,badge};
+   remoteCache[key]=out;
+   return out;
   };
   const parse=ref=>(ref||'').split('|').filter(Boolean).map(bit=>{
     const p=bit.split('.'), book=p[0], chap=+p[1];
@@ -368,14 +434,8 @@ addEventListener('load',()=>{if(!document.body.classList.contains('cv-off'))setT
       const limit=(vv?vv.offsetTop+vv.height:innerHeight);
       pop.style.left='0px'; pop.style.right='0px'; pop.style.top='auto';
       pop.style.maxHeight=Math.max(160, Math.min(vh*0.7, 560, limit-8))+'px';
-      const dock=()=>{
-        const r=pop.getBoundingClientRect(), over=r.bottom-limit, cur=parseFloat(pop.style.bottom)||pad;
-        if(Math.abs(over)>1) pop.style.bottom=Math.max(0, cur+over)+'px';
-      };
-      pop.style.bottom=pad+'px';
-      dock();
-      requestAnimationFrame(dock);
-      return
+      const dock=()=>{const r=pop.getBoundingClientRect(), over=r.bottom-limit, curB=parseFloat(pop.style.bottom)||pad; if(Math.abs(over)>1) pop.style.bottom=Math.max(0, curB+over)+'px'};
+      pop.style.bottom=pad+'px'; dock(); requestAnimationFrame(dock); return
     }
     const r=anchor.getBoundingClientRect(), w=pop.offsetWidth||360, h=pop.offsetHeight||160;
     let l=Math.min(Math.max(12, r.left), Math.max(12, innerWidth-w-12));
@@ -386,35 +446,28 @@ addEventListener('load',()=>{if(!document.body.classList.contains('cv-off'))setT
   };
   const open=async el=>{
     if(cur===el){close(); return}
-    close();
-    cur=el; el.setAttribute('aria-expanded','true');
+    close(); cur=el; el.setAttribute('aria-expanded','true');
     const bits=parse(el.dataset.ref);
     pop.hidden=false; pop.classList.add('open');
-    {
-      const ar=el.getBoundingClientRect();
-      if(ar.bottom<48 || ar.top>innerHeight-48){
-        ignoreScroll=performance.now()+700;
-        try{el.scrollIntoView({block:'nearest',behavior:'instant'})}catch(e){}
-      }
-    }
-    pop.innerHTML='<div class="sref-hd"><span id="sref-title">'+(bits.map(b=>b.label).join('；')||'经文')+'</span><span class="sref-ed">和合本修订版</span><button type="button" class="sref-x" aria-label="关闭">×</button></div><div class="sref-body"><p class="sref-load">载入中…</p></div>';
+    {const ar=el.getBoundingClientRect(); if(ar.bottom<48||ar.top>innerHeight-48){ignoreScroll=performance.now()+700; try{el.scrollIntoView({block:'nearest',behavior:'instant'})}catch(e){}}}
+    pop.innerHTML='<div class="sref-hd"><span id="sref-title">'+(bits.map(b=>b.label).join('；')||'经文')+'</span><span class="sref-ed">'+BSRC_META[curSrc].short+'</span><button type="button" class="sref-x" aria-label="关闭">×</button></div><div class="sref-body"><p class="sref-load">载入中…</p></div>';
     place(el);
     if(!mobile()){onScroll=()=>{if(performance.now()<ignoreScroll)return; close()}; addEventListener('scroll',onScroll,{passive:true,capture:true})}
     else if(window.visualViewport){onScroll=()=>place(el); visualViewport.addEventListener('resize',onScroll); visualViewport.addEventListener('scroll',onScroll)}
-    const chunks=[];
+    const chunks=[]; let lastBadge=BSRC_META[curSrc].short;
     for(const b of bits){
-      const data=await load(b.book);
-      const chap=(data||{})[String(b.chap)]||{};
+      const {verses:chap,badge}=await loadChap(b.book,b.chap);
+      lastBadge=badge;
       const nums=b.vs && b.vs.length ? b.vs : Object.keys(chap).map(Number).sort((a,c)=>a-c);
       const html=nums.map(v=>{
         const tx=chap[String(v)];
-        return tx ? '<p><sup class="sref-vn">'+v+'</sup>'+tx+'</p>' : '<p class="sref-err">'+b.book+' '+b.chap+':'+v+' 在和合本修订版无独立经文（或并于邻近经节）。</p>';
-      }).join('');
-      chunks.push((bits.length>1?'<h3 class="sref-ref">'+b.label+'</h3>':'')+html);
+        return tx ? '<p><sup class="sref-vn">'+v+'</sup>'+tx+'</p>' : '';
+      }).filter(Boolean).join('');
+      chunks.push((bits.length>1?'<h3 class="sref-ref">'+b.label+'</h3>':'')+(html||'<p class="sref-err">'+b.label+' 暂无经文。</p>'));
     }
     if(cur!==el) return;
-    const body=pop.querySelector('.sref-body');
-    if(body) body.innerHTML=chunks.join('')||'<p class="sref-err">未能载入经文。</p>';
+    const ed=pop.querySelector('.sref-ed'); if(ed) ed.textContent=lastBadge;
+    const body=pop.querySelector('.sref-body'); if(body) body.innerHTML=chunks.join('')||'<p class="sref-err">未能载入经文。</p>';
     place(el);
   };
   document.addEventListener('click',e=>{
@@ -429,7 +482,6 @@ addEventListener('load',()=>{if(!document.body.classList.contains('cv-off'))setT
   });
  })();
 
- 
  /* ---------- v12.1: film explainer (paused while scrolling / reduced motion) ---------- */
  (function(){
   const root=document.querySelector('[data-film]'); if(!root) return;

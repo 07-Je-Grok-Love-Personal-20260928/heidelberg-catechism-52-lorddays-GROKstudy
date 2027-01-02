@@ -188,7 +188,15 @@ V15_ITEMS=[
 '📱 顶部导航与结构重构：手机版顶部导航完整可用；顶栏精简为 HB / 专题 / 背景 / 相信 / 记忆 / 资料，版本号移至页脚；HB 1.1（首页）为纯粹 52 主日与 129 问总览精华，1.2 为 52 主日综合分析。',
 '🖍️ 标记体系全面升级：基于欧陆改革宗语义标注（核心/逻辑/结构/圣约/对照/回应），内置 10 套风格迥异的一键切换标记体系 + 纯净无标（共 11 项，M 键循环）。',
 ]
-ch+=sec('v15','🚀',f'v15 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V15_ITEMS)}</ul></div>')
+V16_ITEMS=[
+'📖 100% 圣经经文弹出（含单章与多章引用）：全面支持单章（如创3、罗8、诗23）、多章（如创1-3、罗1–11、创15、17章）与节段引用；解决林后13:14与路23:17节号差异，全站99页经文解析率100%（0未解析）。',
+'🔄 6 个可切换圣经来源 + 自动兜底：支持本地和合本修订版 2010（默认极速）、信望爱 FHL RCUV / 和合本、Bolls.life CUVS / 新译本 CNVS 及本地和合本离线备源，在线超时自动无缝回退，永不加载失败。',
+'🎨 16 套精致 WCAG-AA 配色主题（默认晨曦米白浅色）：含 10 套浅色雅致（晨曦米白/羊皮纸/象牙宣纸/青岚雾白/樱雪粉雾/柑橘晨光/松烟青纸/天青瓷韵/海雾晴蓝/水墨朱砂）与 6 套深色护眼，每枚主题按钮以自身配色着色，全数通过 WCAG AA 校验（0失败）。',
+'⚙️ 右上角单一设置入口：整合主题、12 套标记体系 × 12 套独立标记配色（144 种组合 + 纯净无标）、6 圣经源与 6 项阅读辅助（字号、行距、进度条、专注阅读、默认展开经文出处、一键恢复默认）。',
+'🖍️ 标记与排版精进：全站标记启用 box-decoration-break:clone 消除多行折行截断；语义标注新增严格词边界守卫防止误标子串；右下角双圆点快捷导航优化为精致半透明若隐若现样式。',
+]
+ch+=sec('v16','🚀',f'v16 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V16_ITEMS)}</ul></div>')
+ch+=sec('v15','📦','v15 · 2026-12-31',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V15_ITEMS)}</ul></div>')
 ch+=sec('v14','📦','v14 · 2026-12-26',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v14changes)}</ul><h3>🌐 v14 部署（新域名；保留 v13 及全部旧版站点）</h3>{hh(3,"v14-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V14)}<li>Release：<a href="{REL}v14">{REL}v14</a></li></ul></div>')
 ch+=sec('v13','📦','v13 · 2026-12-11',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v13changes)}</ul><h3>🌐 v13 部署（新域名；保留 v12.3 / v12.2 / v12.1 / v12 站点）</h3>{hh(3,"v13-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V13)}<li>Release：<a href="{REL}v13">{REL}v13</a></li></ul></div>')
 ch+=sec('v12.3','🚀',f'v12.3 · 2026-12-05',f'<div class="card pan core reveal"><ul class="clean">{''.join(f"<li>{esc(x)}</li>" for x in v12_3changes)}</ul><h3>🌐 v12.3 部署（新域名；保留 v12.2 / v12.1 / v12 / v11 / v10 站点）</h3>{hh(3,"v123-go","🔗","GitHub Pages · Surge · Netlify")}<ul class="clean">{lnk(V12_3)}<li>Release：<a href="{REL}v12.3">{REL}v12.3</a></li></ul></div>')

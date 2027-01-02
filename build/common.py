@@ -6,7 +6,7 @@ D=json.load(open(os.path.join(ROOT,'data.json')))
 SER=json.load(open(os.path.join(ROOT,'sermons.json')))
 from notes1 import N as _a; from notes2 import N as _b; from notes3 import N as _c
 N={**_a,**_b,**_c}
-VERSION='v15'; DATE='2026-12-31'
+VERSION='v16'; DATE='2027-01-01'
 REPO='heidelberg-catechism-52-lorddays-GROKstudy'
 CCI='https://ccifellowship.org'
 def esc(s): return html.escape(s,quote=True)
@@ -98,11 +98,11 @@ NAV_GROUPS=[
  ('⑤','🧠','记忆',[
   ('5.1','memory.html','🧠','速记中心','骨架 · 口诀 · 卡片 · 测验 · 朗读'),
   ('5.2','search.html','🔎','全文搜索','跨全站即时检索'),
-  ('5.3','marks.html','🖍️','标记体系','10套视觉标记与语义说明'),
+  ('5.3','marks.html','🖍️','标记体系','12套标记体系 × 12套配色'),
  ]),
  ('⑥','📚','资料',[
   ('6.1','sources.html','🔗','资料与说明','来源 · 参考书目 · 校验说明'),
-  ('6.2','changelog.html','🆕','版本更新','v1–v15演进记录'),
+  ('6.2','changelog.html','🆕','版本更新','v1–v16演进记录'),
  ]),
 ]
 NAV=[(it[1],it[2],it[3]) for _,_,_,items in NAV_GROUPS for it in items]
@@ -187,7 +187,7 @@ for _w, _c in SEM_TERMS:
     _SEM_MAP.setdefault(_w, _c)
 SEM_RE = re.compile('|'.join(sorted((re.escape(w) for w in _SEM_MAP), key=len, reverse=True)))
 REFRE = re.compile(r'(?<![\u4e00-\u9fa5])(?:创|出|利|民|申|书|士|得|撒上|撒下|王上|王下|代上|代下|拉|尼|斯|伯|诗|箴|传|歌|赛|耶|哀|结|但|何|珥|摩|俄|拿|弥|鸿|哈|番|该|亚|玛|太|可|路|约|徒|罗|林前|林后|加|弗|腓|西|帖前|帖后|提前|提后|多|门|来|雅|彼前|彼后|约壹|约贰|约叁|犹|启)\s?\d+[:：]\d+(?:[\-–,，]\d+)*')
-SKIP_ANC = {'cmap','stops','rtl','lmbar','ldlinks','tlm','sortq','clozebox','creed','fc','verb','co-gold','tbl','chip','mn','src','toc','gnav','nomk','legend','mermaid','tools','opt','ld','tabs','srcbox','src-common','src-list'}
+SKIP_ANC = {'refs','srcdetails','cmap','stops','rtl','lmbar','ldlinks','tlm','sortq','clozebox','creed','fc','verb','co-gold','tbl','chip','mn','src','toc','gnav','nomk','legend','mermaid','tools','opt','ld','tabs','srcbox','src-common','src-list'}
 def _skip(el):
     for p in el.parents:
         if p.name in ('a','h1','h2','h3','h4','script','style','svg','button','summary','blockquote','code','mark'): return True
@@ -220,6 +220,17 @@ def automark(soup):
                 if kind == 'r':
                     c = 'mk-ref'
                 else:
+                    # v16: strict word-boundary guards to prevent substring mis-marking
+                    nxt = s[m.end():m.end()+2]
+                    prv = s[max(0, m.start()-2):m.start()]
+                    if w == '中保' and nxt[:1] in ('存','护','留','证','持','守'): continue
+                    if w == '基督' and nxt[:1] in ('徒','教'): continue
+                    if w == '约' and nxt[:1] in ('主','公','百','千','万','有','占','莫','略','定'): continue
+                    if w == '教会' and prv.endswith('天主'): continue
+                    if w == '圣灵' and nxt[:1] in ('感','恩') and False: continue
+                    if w == '平安' and nxt[:1] in ('夜',): continue
+                    if w == '安慰' and prv.endswith('假'): continue
+                    if w in ('第一','第二','第三','第四','第五','第六') and nxt[:1] in ('天','日','年','月','次','章','节','卷','代','位','个','回','步','层'): continue
                     c = _SEM_MAP[w]
                     cat = c.split()[-1]
                     if w in used or cat_cnt[cat] >= BUDGET[cat]: continue
@@ -358,13 +369,42 @@ def gnav(pre,path):
             out.append(f'<a href="{pre}ld/{n:02d}.html" class="{"on" if n==cur else ""}" title="{n}. {esc(ld_label(n))}"><span class="no">{n}.</span> {esc(ld_label(n))}</a>')
     out.append('</div></details>')
     return ''.join(out)
-THEMES=[('night','🌌','深夜星空','#0b1020','#60a5fa','#fbbf24','#0b1020'),('dawn','🌅','晨曦米白','#f6f1e7','#1d4ed8','#a15c07','#f6f1e7'),('forest','🌲','翡翠森林','#08160f','#6ee7b7','#fde047','#08160f'),('grape','🍇','葡萄紫金','#140c22','#d8b4fe','#fbbf24','#140c22'),('ocean','🌊','海洋蓝','#eaf4fa','#0461a8','#0e7490','#eaf4fa'),
- ('sakura','🌸','樱花粉霞','#fdf2f5','#a3195b','#7c3aed','#fdf2f5'),('citrus','🍋','柠檬薄荷','#f4f9ec','#166534','#d9e021','#f4f9ec'),('ember','🔥','暮光琥珀','#170d08','#fdba74','#fb7185','#170d08'),('aurora','🌠','极光青紫','#05161b','#67e8f9','#c4b5fd','#05161b'),('sumi','🖋️','水墨朱砂','#f4f2ec','#1c1b19','#b91c1c','#f4f2ec')]
-THEME_DARK={'night','forest','grape','ember','aurora'}
-THEME_CARD={'night':'#131c36','dawn':'#fffdf8','forest':'#11281e','grape':'#22173a','ocean':'#ffffff','sakura':'#fffafc','citrus':'#ffffff','ember':'#28180f','aurora':'#0b2830','sumi':'#fcfbf7'}
-THEME_FG={'night':'#e9edf8','dawn':'#2b2418','forest':'#e4f3ea','grape':'#f3edfc','ocean':'#0e2436','sakura':'#2e1520','citrus':'#17240f','ember':'#fbeee4','aurora':'#e3f7f8','sumi':'#1c1b19'}
+THEMES=[
+ # 9 Refined Light Themes (default: dawn 晨曦米白)
+ ('dawn','🌅','晨曦米白','#f6f1e7','#1d4ed8','#a15c07','#f6f1e7'),
+ ('parchment','📜','羊皮纸','#f3ead8','#7c2d12','#92400e','#f3ead8'),
+ ('ivory','🪶','象牙宣纸','#faf8f3','#1e3a8a','#9a3412','#faf8f3'),
+ ('mist','🌫️','青岚雾白','#eef4f6','#0f4c81','#0e7490','#eef4f6'),
+ ('sakura','🌸','樱雪粉雾','#fdf2f5','#a3195b','#7c3aed','#fdf2f5'),
+ ('citrus','🍋','柑橘晨光','#f4f9ec','#166534','#a16207','#f4f9ec'),
+ ('sage','🌿','松烟青纸','#edf3ee','#1b5e20','#2e6b4f','#edf3ee'),
+ ('porcelain','🏺','天青瓷韵','#eef3f8','#1d4f91','#0f766e','#eef3f8'),
+ ('slate','🪨','曜石深蓝','#0d1420','#7dd3fc','#fbbf24','#0d1420'),
+ # 7 Refined Dark Themes
+ ('night','🌌','深夜星空','#0b1020','#60a5fa','#fbbf24','#0b1020'),
+ ('forest','🌲','密林墨绿','#08160f','#6ee7b7','#fde047','#08160f'),
+ ('grape','🍇','葡萄夜韵','#140c22','#d8b4fe','#fbbf24','#140c22'),
+ ('ocean','🌊','海雾晴蓝','#eaf4fa','#0461a8','#0c6a83','#eaf4fa'),
+ ('ember','🔥','琥珀余烬','#170d08','#fdba74','#fb7185','#170d08'),
+ ('aurora','🌠','极光夜幕','#05161b','#67e8f9','#c4b5fd','#05161b'),
+ ('sumi','🖋️','水墨朱砂','#f4f2ec','#9f1d14','#7d5a14','#f4f2ec'),
+]
+THEME_DARK={'night','forest','grape','ember','aurora','slate'}
+THEME_CARD={
+ 'dawn':'#fffdf8','parchment':'#fcf6e9','ivory':'#ffffff','mist':'#f9fcfd','sakura':'#fffafc','citrus':'#ffffff','sage':'#f8fbf8','porcelain':'#f9fbfd','slate':'#152033',
+ 'night':'#131c36','forest':'#11281e','grape':'#22173a','ocean':'#ffffff','ember':'#28180f','aurora':'#0b2830','sumi':'#fcfbf7'
+}
+THEME_FG={
+ 'dawn':'#2b2418','parchment':'#302315','ivory':'#1f232b','mist':'#152834','sakura':'#2e1520','citrus':'#17240f','sage':'#1a2b1e','porcelain':'#162638','slate':'#e7eef8',
+ 'night':'#e9edf8','forest':'#e4f3ea','grape':'#f3edfc','ocean':'#0e2436','ember':'#fbeee4','aurora':'#e3f7f8','sumi':'#1c1b19'
+}
 def theme_buttons(cls=''):
-    return ''.join(f'<button type="button" role="radio" aria-checked="false" data-theme-set="{k}"{cls}><span class="sw" style="--a:{a};--b:{b};--c2:{c};--cd:{THEME_CARD[k]};--tf:{THEME_FG[k]}"><b>Aa</b><i></i><i></i></span><span class="tn">{i} {t}</span></button>' for k,i,t,a,b,c,_ in THEMES)
+    return ''.join(
+        f'<button type="button" role="radio" aria-checked="false" data-theme-set="{k}" class="thc" '
+        f'style="--tbg:{a};--tcd:{THEME_CARD[k]};--tfg:{THEME_FG[k]};--tac:{b};--tac2:{c}"{cls}>'
+        f'<span class="thdot"><i></i><i></i></span><span class="tn">{i} {t}</span></button>'
+        for k,i,t,a,b,c,_ in THEMES
+    )
 MK_STYLES=[
  ('pastel','🌸','清雅荧光','柔和水彩底色 + 清爽彩字'),
  ('ink','🖋️','神学彩墨','宝石色文字 + 精细下划线'),
@@ -376,17 +416,91 @@ MK_STYLES=[
  ('flash','⚡','高对比速背','强视觉区分 · 适合快读速背'),
  ('rubric','📜','古卷朱批','改教古卷朱红/靛青/古铜批注'),
  ('glow','✨','极简微光','核心半底荧光 + 轻柔文字着色'),
+ ('block','🧱','重点区块','柔和色块包裹核心与圣约概念'),
+ ('chain','🔗','逻辑箭链','突出逻辑连接词与因果脉络'),
  ('off','🧽','纯净无标','关闭全部标记，纯净阅读'),
+]
+MK_PALETTES=[
+ ('reformed','改革宗典雅','#b45309','#1d4ed8','#0f766e','#7c3aed','#be123c','#15803d'),
+ ('gold','海德堡暖金','#a16207','#1e40af','#0e7490','#6d28d9','#b91c1c','#166534'),
+ ('rhine','莱茵翡翠','#047857','#0369a1','#0f766e','#4f46e5','#be123c','#15803d'),
+ ('pfalz','普法尔茨深蓝','#1d4ed8','#4338ca','#0284c7','#7e22ce','#be185d','#0d9488'),
+ ('geneva','日内瓦紫罗兰','#7c3aed','#2563eb','#0891b2','#9333ea','#e11d48','#059669'),
+ ('coral','晨曦珊瑚','#c2410c','#0369a1','#0d9488','#7c3aed','#be123c','#15803d'),
+ ('sepia','羊皮纸棕','#92400e','#78350f','#0f766e','#6b21a8','#991b1b','#3f6212'),
+ ('morandi','莫兰迪柔雾','#8c6d46','#4a6b82','#4d7c74','#7a6385','#9e5858','#557a5c'),
+ ('pine','高山松青','#1b5e20','#006064','#2e7d32','#4527a0','#ad1457','#33691e'),
+ ('sakura','樱粉雾蓝','#be185d','#1d4ed8','#0e7490','#7e22ce','#c2410c','#15803d'),
+ ('jewel','宝石高对比','#d97706','#2563eb','#0d9488','#7c3aed','#dc2626','#16a34a'),
+ ('inkwash','水墨丹青','#991b1b','#1e3a5f','#335c67','#4a4e69','#7f1d1d','#2d6a4f'),
+]
+BIBLE_SOURCES=[
+ ('rcuv_local','和合本修订版 2010（本地极速·主源）','离线预置 · 零延迟 · 100%可用'),
+ ('fhl_rcuv','信望爱 FHL · 和合本修订版 2010','在线实时 · 失败自动回退本地 RCUV'),
+ ('fhl_unv','信望爱 FHL · 和合本简体','在线实时 · 失败自动回退本地和合本'),
+ ('bolls_cuvs','Bolls.life · 和合本（CUVS）','在线实时 · 失败自动回退本地和合本'),
+ ('bolls_cnvs','Bolls.life · 新译本（CNVS）','在线实时 · 失败自动回退本地 RCUV'),
+ ('cuv_local','本地和合本（离线备源）','离线预置 · 传统和合本简体'),
 ]
 def mk_buttons():
     return ''.join(f'<button type="button" role="radio" aria-checked="false" data-mks-set="{k}"><span class="mki">{ic}</span><span class="mkt"><b>{esc(nm)}</b><small>{esc(desc)}</small></span></button>' for k,ic,nm,desc in MK_STYLES)
-MKPICK='<div class="mkp" id="mkp"><button class="ibtn" id="marksBtn" aria-haspopup="true" aria-expanded="false" aria-controls="mkpop" title="标记体系（10套风格+关 · M键切换）" aria-label="标记体系">🖍️</button><div class="mkpop" id="mkpop" role="radiogroup" aria-label="标记体系"><h5>🖍️ 标记体系 · 10套风格一键切换</h5>'+mk_buttons()+'</div></div>'
-THPICK='<div class="thp" id="thp"><button class="ibtn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="thpop" title="配色主题（10 套）" aria-label="配色主题">🎨</button><div class="thpop" id="thpop" role="radiogroup" aria-label="配色主题"><h5>🎨 配色主题 · 自动保存</h5>'+theme_buttons()+'</div></div>'
+def mkc_buttons():
+    return ''.join(
+        f'<button type="button" role="radio" aria-checked="false" data-mkc-set="{k}" class="mkcc">'
+        f'<span class="mkcd"><i style="background:{c1}"></i><i style="background:{c2}"></i><i style="background:{c3}"></i><i style="background:{c5}"></i></span>'
+        f'<span class="mkcn">{esc(nm)}</span></button>'
+        for k,nm,c1,c2,c3,c4,c5,c6 in MK_PALETTES
+    )
+def bsrc_buttons():
+    return ''.join(
+        f'<button type="button" role="radio" aria-checked="false" data-bsrc-set="{k}" class="bsb">'
+        f'<b>{esc(nm)}</b><small>{esc(sub)}</small></button>'
+        for k,nm,sub in BIBLE_SOURCES
+    )
+CFGPICK=(
+ '<div class="cfgp" id="cfgp">'
+ '<button class="ibtn" id="cfgBtn" aria-haspopup="true" aria-expanded="false" aria-controls="cfgpop" title="主题 · 标记 · 经文来源 · 阅读辅助" aria-label="设置与主题">⚙️</button>'
+ '<div class="cfgpop" id="cfgpop" role="dialog" aria-label="阅读设置">'
+ '<div class="cfgtabs" role="tablist">'
+ '<button type="button" role="tab" aria-selected="true" data-cfgtab="theme">🎨 主题 (16)</button>'
+ '<button type="button" role="tab" aria-selected="false" data-cfgtab="marks">✏️ 标记 (12×12)</button>'
+ '<button type="button" role="tab" aria-selected="false" data-cfgtab="read">📖 经文与辅助</button>'
+ '</div>'
+ '<div class="cfgpane on" data-cfgpane="theme">'
+ '<h5>☀️ 浅色雅致（默认晨曦米白） · 🌙 深色护眼</h5>'
+ '<div class="thgrid" role="radiogroup" aria-label="16套配色主题">'+theme_buttons()+'</div>'
+ '</div>'
+ '<div class="cfgpane" data-cfgpane="marks">'
+ '<h5>✏️ 标记体系（12 套风格 + 纯净无标 · M 键循环）</h5>'
+ '<div class="mkgrid" role="radiogroup" aria-label="标记体系">'+mk_buttons()+'</div>'
+ '<h5 style="margin-top:10px">🎨 标记配色（12 套独立色盘 · 自由组合）</h5>'
+ '<div class="mkcgrid" role="radiogroup" aria-label="标记配色">'+mkc_buttons()+'</div>'
+ '</div>'
+ '<div class="cfgpane" data-cfgpane="read">'
+ '<h5>📖 圣经经文弹出源（6 源可切 · 自动兜底）</h5>'
+ '<div class="bslist" role="radiogroup" aria-label="圣经经文来源">'+bsrc_buttons()+'</div>'
+ '<h5 style="margin-top:10px">🛠️ 阅读辅助</h5>'
+ '<div class="raids">'
+ '<div class="raid-row"><span>字号</span><div class="seg"><button type="button" data-fs-set="sm">小</button><button type="button" data-fs-set="md">标准</button><button type="button" data-fs-set="lg">大</button><button type="button" data-fs-set="xl">特大</button></div></div>'
+ '<div class="raid-row"><span>行距</span><div class="seg"><button type="button" data-lh-set="tight">紧凑</button><button type="button" data-lh-set="normal">舒适</button><button type="button" data-lh-set="loose">宽松</button></div></div>'
+ '<label class="raid-chk"><input type="checkbox" id="optProg" checked><span>顶部阅读进度条</span></label>'
+ '<label class="raid-chk"><input type="checkbox" id="optFocus"><span>专注阅读（柔和聚焦当前段，全文可见）</span></label>'
+ '<label class="raid-chk"><input type="checkbox" id="optRefOpen"><span>默认展开经文出处列表</span></label>'
+ '<div class="raid-row" style="margin-top:6px"><button type="button" class="btn" id="cfgReset" style="width:100%;justify-content:center">↺ 恢复默认设置</button></div>'
+ '</div>'
+ '</div>'
+ '</div></div>'
+)
 _TC=json.dumps({k:tc for k,_,_,_,_,_,tc in THEMES})
-HEADJS=('try{var d=document.documentElement,L=localStorage,n=navigator,q=location.search,M=function(x){return matchMedia(x).matches};'
- 'var mks=JSON.parse(L.getItem("hc-mks"));if(!/^(pastel|ink|pill|editorial|pen|typo|morandi|flash|rubric|glow|off)$/.test(mks||""))mks="pastel";d.dataset.mks=mks;if(mks==="off")d.classList.add("mkoff");'
+HEADJS=('try{var d=document.documentElement,L=localStorage,n=navigator,q=location.search;'
+ 'var mks=JSON.parse(L.getItem("hc-mks"));if(!/^(pastel|ink|pill|editorial|pen|typo|morandi|flash|rubric|glow|block|chain|off)$/.test(mks||""))mks="pastel";d.dataset.mks=mks;if(mks==="off")d.classList.add("mkoff");'
+ 'var mkc=JSON.parse(L.getItem("hc-mkc"));if(!/^(reformed|gold|rhine|pfalz|geneva|coral|sepia|morandi|pine|sakura|jewel|inkwash)$/.test(mkc||""))mkc="reformed";d.dataset.mkc=mkc;'
+ 'var fs=JSON.parse(L.getItem("hc-fs"));if(/^(sm|md|lg|xl)$/.test(fs||""))d.dataset.fs=fs;'
+ 'var lh=JSON.parse(L.getItem("hc-lh"));if(/^(tight|normal|loose)$/.test(lh||""))d.dataset.lh=lh;'
+ 'if(L.getItem("hc-prog")==="false")d.classList.add("noprog");'
+ 'if(L.getItem("hc-focus")==="true")d.classList.add("focusread");'
  'var t=JSON.parse(L.getItem("hc-theme"));t={dark:"night",light:"dawn"}[t]||t;'
- 'if(!/^('+'|'.join(t[0] for t in THEMES)+')$/.test(t||""))t=M("(prefers-color-scheme: light)")?"dawn":"night";d.dataset.theme=t;'
+ 'if(!/^('+'|'.join(t[0] for t in THEMES)+')$/.test(t||""))t="dawn";d.dataset.theme=t;'
  'var TC='+_TC+';document.querySelector("meta[name=theme-color]").content=TC[t];'
  'var c=n.hardwareConcurrency||4,m=n.deviceMemory||8,sd=n.connection&&n.connection.saveData;'
  'var lite=/[?&]full/.test(q)?false:(/[?&]lite/.test(q)||M("(max-width:1024px)")||M("(pointer:coarse)")||M("(prefers-reduced-motion: reduce)")||sd||c<=4||m<=4);'
@@ -539,13 +653,13 @@ def page(path,title,body,desc='',head=''):
 <link rel="icon" href="data:image/svg+xml,{esc(LOGO.replace('class="logo" ','').replace('#','%23'))}">
 <link rel="stylesheet" href="{pre}assets/css/style.css"><script type="speculationrules">{{"prefetch":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"selector_matches":"a[href^='#'],a[target=_blank],a[download]"}}}}]}},"eagerness":"moderate"}}],"prerender":[{{"where":{{"and":[{{"href_matches":"/*"}},{{"not":{{"selector_matches":"a[href^='#'],a[target=_blank],a[download]"}}}}]}},"eagerness":"conservative"}}]}}</script>{head}</head><body>
 <div class="sky" aria-hidden="true"><i></i></div>
-<header class="topbar"><button class="ibtn" id="tocBtn" title="显示/隐藏目录 (T)" aria-label="目录">☰</button><a class="brand" href="{pre}index.html" title="52 主日总览" aria-label="52 主日总览">{LOGO}</a><nav class="nav" aria-label="全站导航">{navh}</nav>{MKPICK}{THPICK}</header>
+<header class="topbar"><button class="ibtn" id="tocBtn" title="显示/隐藏目录 (T)" aria-label="目录">☰</button><a class="brand" href="{pre}index.html" title="52 主日总览" aria-label="52 主日总览">{LOGO}</a><nav class="nav" aria-label="全站导航">{navh}</nav>{CFGPICK}</header>
 <div class="progress"></div><div class="backdrop"></div>
 <div class="layout"><aside class="side" id="side"><div class="scroll"><div class="toch"><h4>📑 本页目录</h4><button type="button" class="tocx" id="tocClose" aria-label="隐藏目录" title="隐藏目录 (T)">✕</button></div><div class="toclv" role="group" aria-label="目录展开层级"><span>展开</span><button type="button" id="tocCollapse" data-lv="1" aria-pressed="false" title="只看一级">1级</button><button type="button" data-lv="2" aria-pressed="false" title="展开到二级">2级</button><button type="button" data-lv="3" aria-pressed="false" title="展开到三级">3级</button><button type="button" id="tocExpand" data-lv="9" aria-pressed="false" title="全部展开">全部</button></div><input id="tocSearch" class="tocsearch" placeholder="🔍 过滤目录与全站页面…" aria-label="过滤目录"><nav id="toc" class="toc" aria-label="本页目录">{tochtml}</nav><hr class="sdiv">{gnav(pre,path)}</div><div class="resizer" id="resizer" role="separator" aria-orientation="vertical" aria-label="拖动调整目录宽度" tabindex="0" title="拖动调整宽度（双击恢复默认）"></div></aside>
 <main id="main"><div class="wrap">{body}
 <footer class="foot"><a href="#srcnotes">📚 资料来源与说明</a> · <a href="{pre}sources.html">资料中心</a> · <a class="vbadge foot-vb" href="{pre}changelog.html" title="版本更新记录">{VERSION} · {DATE}</a> · <a href="https://github.com/07-Je-Grok-Love-Personal-20260928/{REPO}">GitHub 源码</a></footer>
 </div></main></div>
-<nav class="fab navc" id="navc" aria-label="快捷导航"><div class="nv-items" id="nvItems"><button type="button" class="nb" data-nv="back" title="后退 ( [ )" aria-label="后退">←</button><button type="button" class="nb" data-nv="fwd" title="前进 ( ] )" aria-label="前进">→</button><a class="nb" href="{pre}index.html" data-nv="home" title="主页 (H)" aria-label="主页">⌂</a><button type="button" class="nb" id="topBtn" data-nv="top" title="到顶部 (G)" aria-label="到顶部">↑</button><button type="button" class="nb" data-nv="bottom" title="到底部 (Shift+G)" aria-label="到底部">↓</button><button type="button" class="nb" data-nv="help" title="快捷键 (?)" aria-label="快捷键说明">⌨</button></div><button type="button" class="nb nv-tg" id="nvTg" aria-expanded="false" aria-controls="nvItems" title="快捷导航 (N)" aria-label="快捷导航">🧭</button></nav>
+<nav class="fab navc" id="navc" aria-label="快捷导航"><div class="nv-items" id="nvItems"><button type="button" class="nb" data-nv="back" title="后退 ( [ )" aria-label="后退">←</button><button type="button" class="nb" data-nv="fwd" title="前进 ( ] )" aria-label="前进">→</button><a class="nb" href="{pre}index.html" data-nv="home" title="主页 (H)" aria-label="主页">⌂</a><button type="button" class="nb" id="topBtn" data-nv="top" title="到顶部 (G)" aria-label="到顶部">↑</button><button type="button" class="nb" data-nv="bottom" title="到底部 (Shift+G)" aria-label="到底部">↓</button><button type="button" class="nb" data-nv="help" title="快捷键 (?)" aria-label="快捷键说明">⌨</button></div><button type="button" class="nb nv-tg" id="nvTg" aria-expanded="false" aria-controls="nvItems" title="快捷导航 (N)" aria-label="快捷导航"><span class="dots2" aria-hidden="true"><i></i><i></i></span></button></nav>
 <div id="srefpop" role="dialog" aria-modal="true" aria-labelledby="sref-title" hidden></div>
 <script src="{pre}assets/js/app.js" defer data-root="{pre}"></script></body></html>'''
     fp=os.path.join(SITE,path); os.makedirs(os.path.dirname(fp),exist_ok=True)

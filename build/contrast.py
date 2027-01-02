@@ -8,7 +8,7 @@ def block(sel):
         j=css.index('}',i); out.update(dict(re.findall(r'--([\w-]+):(#[0-9a-fA-F]{6})',css[i:j]))); i=css.find(sel,j)
     return out
 base=block(':root{'); T={'night':base}
-for t in ['dawn','forest','grape','ocean','sakura','citrus','ember','aurora','sumi']: T[t]={**base,**block(f'html[data-theme={t}]')}
+for t in ['dawn','parchment','ivory','mist','sakura','citrus','sage','porcelain','ocean','sumi','forest','grape','ember','aurora','slate']: T[t]={**base,**block(f'html[data-theme={t}]')}
 def L(h):
     c=[int(h[i:i+2],16)/255 for i in (1,3,5)]; c=[x/12.92 if x<=.03928 else ((x+.055)/1.055)**2.4 for x in c]
     return .2126*c[0]+.7152*c[1]+.0722*c[2]
