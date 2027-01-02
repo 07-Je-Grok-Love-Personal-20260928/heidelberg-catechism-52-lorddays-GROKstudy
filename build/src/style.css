@@ -1434,3 +1434,47 @@ html[data-mks=chain] .mk-action,html[data-mks=chain] .mk-g{color:var(--mc-action
   .mmt-tbl{min-width:640px;font-size:13px}
   .mmt-tbl th,.mmt-tbl td{padding:7px 8px}
 }
+
+/* v20: Wes3-style 3-row mindmap control bar & true SVG curly braces */
+[id]{scroll-margin-top:76px}
+.mmv-head{text-align:center;margin-bottom:12px}
+.mmv-head-t{font-size:19px;font-weight:900;color:var(--fg);letter-spacing:.06em}
+.mmv-head-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+.mmv-ctrl{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--bg) 68%,var(--card));border:1px solid var(--line);margin-bottom:14px}
+.mmv-r1{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.mmv-views,.mmv-stepper,.mmv-r2{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mmv-views button,.mmv-stepper button,.mmv-r2 button{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.mmv-views button.on,.mmv-r2 button.on,.mmv-focus-btn.on{background:var(--deliv);border-color:var(--deliv);color:var(--ink)}
+.mmv-views button:hover:not(.on),.mmv-stepper button:hover:not(.on),.mmv-r2 button:hover:not(.on){border-color:var(--deliv);color:var(--deliv)}
+.mmv-cnt{font-size:13px;font-weight:800;color:var(--fg);padding:0 6px;min-width:52px;text-align:center}
+.mmv-r3{display:flex;flex-wrap:wrap;gap:5px;padding-top:6px;border-top:1px dashed color-mix(in srgb,var(--line) 80%,transparent)}
+.mmv-chip{font:inherit;font-size:12px;font-weight:700;padding:4px 9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;transition:all .14s}
+.mmv-chip.pc-i,.mmv-chip.pc-intro{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));background:color-mix(in srgb,var(--gold) 12%,var(--card))}
+.mmv-chip.pc-m{border-color:color-mix(in srgb,var(--misery) 45%,var(--line));background:color-mix(in srgb,var(--misery) 9%,var(--card))}
+.mmv-chip.pc-d,.mmv-chip.pc-believe{border-color:color-mix(in srgb,var(--deliv) 45%,var(--line));background:color-mix(in srgb,var(--deliv) 9%,var(--card))}
+.mmv-chip.pc-g,.mmv-chip.pc-duty1{border-color:color-mix(in srgb,var(--grat) 45%,var(--line));background:color-mix(in srgb,var(--grat) 9%,var(--card))}
+.mmv-chip.pc-duty2{border-color:color-mix(in srgb,var(--intro) 45%,var(--line));background:color-mix(in srgb,var(--intro) 10%,var(--card))}
+.mmv-chip.on{background:var(--deliv);border-color:var(--deliv);color:var(--ink);box-shadow:0 2px 6px color-mix(in srgb,var(--deliv) 28%,transparent)}
+.mmv-chip.mmv-hide{display:none}
+.mmv-pane{display:none}
+.mmv-pane.on{display:block}
+.mmv-pano-svg{max-height:none!important}
+.mmt-stack{display:flex;flex-direction:column;gap:14px}
+.mmt-card{border:1px solid color-mix(in srgb,var(--c,var(--grat)) 42%,var(--line));border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 10px color-mix(in srgb,var(--fg) 4%,transparent)}
+.mmt-card.mmv-hide{display:none}
+.mmt-card-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:color-mix(in srgb,var(--c,var(--grat)) 24%,var(--card));border-bottom:1px solid color-mix(in srgb,var(--c,var(--grat)) 42%,var(--line))}
+.mmt-hd-badge{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--card) 82%,transparent);color:var(--fg);border:1px solid color-mix(in srgb,var(--c,var(--grat)) 35%,var(--line))}
+.mmt-hd-title{font-size:16.5px;font-weight:900;color:var(--fg);letter-spacing:.14em;text-align:center;flex:1 1 auto}
+.mmt-hd-sub{font-size:12px;font-weight:600;color:var(--muted)}
+.mmb-wrap{display:flex;align-items:stretch;gap:6px}
+.mmb-lbl{flex:0 0 auto;align-self:center;font-weight:800;font-size:13px;color:var(--deliv);white-space:nowrap;padding-right:2px}
+.mmb-brace{flex:0 0 14px;width:14px;height:auto;min-height:36px;color:color-mix(in srgb,var(--fg) 58%,var(--deliv))}
+.mmb-list{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:4px}
+@media (max-width:640px){
+  .mmv-ctrl{padding:10px 8px}
+  .mmv-r1{flex-direction:column;align-items:stretch}
+  .mmv-stepper{justify-content:space-between}
+  .mmt-card-hd{padding:8px 10px}
+  .mmt-hd-title{font-size:15px;letter-spacing:.06em}
+  .mmt-hd-sub{display:none}
+}

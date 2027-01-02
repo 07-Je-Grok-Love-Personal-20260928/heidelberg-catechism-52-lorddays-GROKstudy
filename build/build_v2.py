@@ -209,7 +209,12 @@ V19_ITEMS = [
   '海德堡（52 主日）与威斯敏斯德小要理问答（31 组 107 问）思维导图按原图版式深度重制：各整合为一个最终定版，忠实保留原图「主日｜主题｜要点｜概况」四栏与「彩底横幅＋问｜主题｜概况」三栏树状大括号排版、红绿主题要点配色与多色高亮荧光笔标注，适配全站 16 套明暗主题并保持手机端零页面溢出。',
   '调整「1.2 52 主日分析」（analysis.html）章节顺序：将说明性质的「学习路径与使用指南」移至倒数第二节（紧邻页底「资料来源与说明」之前），确保全部核心研习与思维导图内容优先呈现，全站 99 页目录序号零错漏。',
 ]
-ch+=sec('v19','🚀',f'v19 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V19_ITEMS)}</ul></div>')
+V20_ITEMS = [
+  '思维导图交互控制条全面升级（海德堡 17 组 52 主日 & 威敏小问答 31 专题 107 问）：新增顶部三视图切换（📖 原版排版导图 · 🌳 横向全景导图 · 🔄 动态流程图）、单图步进器（◀ 上一图｜N/总数｜下一图 ▶）与 📌 单图聚焦模式、分部筛选与全量专题彩色快跳胶囊索引，同时完整保留全景横向思维导图与真 SVG 大括号排版。',
+  '全站 99 页结构、一二三级目录与逻辑深度巡检修复：修复 marks.html 重复 ID（#lg），修正 compare.html / topic-forty.html / topic-seed.html 共 5 处错位主日锚点链接，统一优化全站锚点跳转顶栏避让（scroll-margin-top），实现 99 页 0 断链、0 重复 ID、0 目录序号错漏。',
+]
+ch+=sec('v20','🚀',f'v20 · {DATE}',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V20_ITEMS)}</ul></div>')
+ch+=sec('v19','📦','v19 · 2027-01-02',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V19_ITEMS)}</ul></div>')
 ch+=sec('v18','📦','v18 · 2027-01-02',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V18_ITEMS)}</ul></div>')
 ch+=sec('v17','📦','v17 · 2027-01-01',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V17_ITEMS)}</ul></div>')
 ch+=sec('v16','📦','v16 · 2027-01-01',f'<div class="card pan core reveal"><ul class="clean">{"".join(f"<li>{esc(x)}</li>" for x in V16_ITEMS)}</ul></div>')

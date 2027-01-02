@@ -502,7 +502,7 @@ addEventListener('load',()=>{if(!document.body.classList.contains('cv-off'))setT
 });
 })();
 
-/* v18: interactive mind maps */
+/* v20: interactive 3-view mind maps with focus mode, stepper & quick-jump pills */
 (function(){
   const roots = document.querySelectorAll('[data-mm-root]');
   if(!roots.length) return;
@@ -511,32 +511,84 @@ addEventListener('load',()=>{if(!document.body.classList.contains('cv-off'))setT
   }, {rootMargin:'80px'}) : null;
   roots.forEach(root=>{
     if(io) io.observe(root);
-    const tabs = root.querySelectorAll('[data-mmf]');
-    const brs = root.querySelectorAll('.mmv-br');
-    const applyFilter = (f)=>{
-      tabs.forEach(b=>b.classList.toggle('on', b.dataset.mmf===f));
-      brs.forEach(d=>{
-        const show = (f==='all' || d.dataset.mmp===f);
-        d.classList.toggle('mmv-hide', !show);
-        if(f!=='all' && show) d.open = true;
+    const viewBtns = root.querySelectorAll('[data-mm-view]');
+    const panes = root.querySelectorAll('[data-mm-pane]');
+    const partBtns = root.querySelectorAll('[data-mmf]');
+    const chips = Array.from(root.querySelectorAll('[data-mm-idx]'));
+    const cards = Array.from(root.querySelectorAll('[data-mm-card]'));
+    const prevBtn = root.querySelector('[data-mm-prev]');
+    const nextBtn = root.querySelector('[data-mm-next]');
+    const cntEl = root.querySelector('[data-mm-cnt]');
+    const focusBtn = root.querySelector('[data-mm-focus]');
+    const stepper = root.querySelector('.mmv-stepper');
+
+    let curView = 'orig';
+    let curPart = 'all';
+    let focusMode = false;
+    let curIdx = 0;
+
+    const visibleIndices = ()=> cards
+      .map((c, i)=> (curPart==='all' || c.dataset.mmp===curPart) ? i : -1)
+      .filter(i=> i>=0);
+
+    const render = (scrollToActive)=>{
+      viewBtns.forEach(b=> b.classList.toggle('on', b.dataset.mmView===curView));
+      panes.forEach(p=> p.classList.toggle('on', p.dataset.mmPane===curView));
+      if(stepper) stepper.style.opacity = (curView==='orig') ? '1' : '.45';
+      partBtns.forEach(b=> b.classList.toggle('on', b.dataset.mmf===curPart));
+
+      const vis = visibleIndices();
+      if(!vis.includes(curIdx) && vis.length) curIdx = vis[0];
+
+      chips.forEach((ch, i)=>{
+        const ok = (curPart==='all' || ch.dataset.mmp===curPart);
+        ch.classList.toggle('mmv-hide', !ok);
+        ch.classList.toggle('on', i===curIdx);
       });
+      cards.forEach((card, i)=>{
+        const ok = (curPart==='all' || card.dataset.mmp===curPart);
+        const show = ok && (!focusMode || i===curIdx);
+        card.classList.toggle('mmv-hide', !show);
+      });
+      if(cntEl){
+        const pos = vis.indexOf(curIdx);
+        cntEl.textContent = (pos>=0 ? (pos+1) : 1) + ' / ' + (vis.length || cards.length);
+      }
+      if(focusBtn){
+        focusBtn.classList.toggle('on', focusMode);
+        focusBtn.textContent = focusMode ? '📚 全部平铺' : '📌 单图聚焦';
+      }
+      if(scrollToActive && curView==='orig' && cards[curIdx]){
+        cards[curIdx].scrollIntoView({behavior:'smooth', block:'start'});
+      }
     };
-    tabs.forEach(b=>b.addEventListener('click', ()=>applyFilter(b.dataset.mmf)));
-    root.querySelectorAll('[data-mm-jump]').forEach(g=>{
-      const act = ()=>{
-        const f = g.dataset.mmJump;
-        applyFilter(f);
-        const first = root.querySelector('.mmv-br:not(.mmv-hide)');
-        if(first){ first.open = true; first.scrollIntoView({behavior:'smooth', block:'nearest'}); }
-      };
-      g.addEventListener('click', act);
-      g.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); act(); } });
+
+    viewBtns.forEach(b=> b.addEventListener('click', ()=>{ curView = b.dataset.mmView; render(false); }));
+    partBtns.forEach(b=> b.addEventListener('click', ()=>{ curPart = b.dataset.mmf; curView = 'orig'; render(false); }));
+    chips.forEach((ch, i)=> ch.addEventListener('click', ()=>{ curIdx = i; curView = 'orig'; render(!focusMode); }));
+    if(focusBtn) focusBtn.addEventListener('click', ()=>{ focusMode = !focusMode; curView = 'orig'; render(false); });
+    if(prevBtn) prevBtn.addEventListener('click', ()=>{
+      const vis = visibleIndices(); if(!vis.length) return;
+      const p = vis.indexOf(curIdx);
+      curIdx = vis[(p - 1 + vis.length) % vis.length];
+      curView = 'orig'; render(!focusMode);
     });
-    root.querySelectorAll('[data-mm-exp]').forEach(b=>{
-      b.addEventListener('click', ()=>{
-        const open = b.dataset.mmExp === '1';
-        brs.forEach(d=>{ if(!d.classList.contains('mmv-hide')) d.open = open; });
-      });
+    if(nextBtn) nextBtn.addEventListener('click', ()=>{
+      const vis = visibleIndices(); if(!vis.length) return;
+      const p = vis.indexOf(curIdx);
+      curIdx = vis[(p + 1) % vis.length];
+      curView = 'orig'; render(!focusMode);
     });
+    root.querySelectorAll('[data-mm-part-jump]').forEach(el=>{
+      const go = ()=>{ curPart = el.dataset.mmPartJump; curView = 'orig'; render(false); };
+      el.addEventListener('click', go);
+      el.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
+    });
+    root.querySelectorAll('[data-mm-idx-jump]').forEach(el=>{
+      const go = ()=>{ curPart = 'all'; curIdx = parseInt(el.dataset.mmIdxJump, 10) || 0; focusMode = true; curView = 'orig'; render(false); };
+      el.addEventListener('click', go);
+      el.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
+    });
+    render(false);
   });
 })();
